@@ -1,0 +1,11 @@
+{
+  "name": "claude-video-skills",
+  "owner": { "name": "Rumel Ahmed", "url": "https://github.com/mrrajrumel" },
+  "plugins": [
+    {
+      "name": "claude-video-skills",
+      "source": "./",
+      "description": "35 video skills in one install: download, transcribe, edit, reels, Three.js, HyperFrames and motion graphics."
+    }
+  ]
+}
