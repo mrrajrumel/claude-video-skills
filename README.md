@@ -6,9 +6,11 @@
 
 Download · transcribe · edit · reels &amp; shorts · 3D · HTML-to-video · motion graphics
 
+**Works with** Claude · ChatGPT &amp; Codex · Gemini CLI · Antigravity · GitHub Copilot · Cursor · VS Code, and any agent that reads [Agent Skills](https://agentskills.io)
+
 [![Skills](https://img.shields.io/badge/skills-35-FFD84D?style=for-the-badge&labelColor=141414)](#-skills-at-a-glance) [![Licence](https://img.shields.io/badge/licence-MIT-FFD84D?style=for-the-badge&labelColor=141414)](LICENSE) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-FFD84D?style=for-the-badge&labelColor=141414)](#-install) [![Stars](https://img.shields.io/github/stars/mrrajrumel/claude-video-skills?style=for-the-badge&color=FFD84D&labelColor=141414)](https://github.com/mrrajrumel/claude-video-skills/stargazers)
 
-**[Install](#-install)** &nbsp;·&nbsp; **[Demos](#-demo-videos)** &nbsp;·&nbsp; **[Skills](#-skills-at-a-glance)** &nbsp;·&nbsp; **[Which skill?](#-which-skill-should-i-use)** &nbsp;·&nbsp; **[Credits](#-credits)**
+**[Works with](#-works-with)** &nbsp;·&nbsp; **[Install](#-install)** &nbsp;·&nbsp; **[Demos](#-demo-videos)** &nbsp;·&nbsp; **[Skills](#-skills-at-a-glance)** &nbsp;·&nbsp; **[Which skill?](#-which-skill-should-i-use)** &nbsp;·&nbsp; **[Credits](#-credits)**
 
 Curated, packaged and maintained by **[Rumel Ahmed](https://github.com/mrrajrumel)**
 
@@ -22,7 +24,7 @@ Curated, packaged and maintained by **[Rumel Ahmed](https://github.com/mrrajrume
 npx skills add mrrajrumel/claude-video-skills
 ```
 
-Then just ask Claude: *"Download this video and cut 3 shorts from it."* The right skill takes it from there.
+Then just ask your AI: *"Download this video and cut 3 shorts from it."* The right skill takes it from there. Using a chat app instead (claude.ai, ChatGPT)? See [Option 4](#-install).
 
 > [!TIP]
 > **Like it? Give it a ⭐.** Stars help other creators find this collection, and they tell me which skills to add next. [Star the repo →](https://github.com/mrrajrumel/claude-video-skills/stargazers)
@@ -39,33 +41,56 @@ Every skill is bundled in full here (scripts, references, engines, templates and
 
 The demos were made with skills from this collection (the explainer and sound-effects skills): the motion is code-rendered and the sounds are recorded CC0 effects from the bundled library, credited in [`demos/CREDITS.txt`](demos/CREDITS.txt). The example prompts show the kind of request that triggers each skill; what you get depends on your footage and setup.
 
+## 🤝 Works with
+
+Every skill uses the open **[Agent Skills](https://agentskills.io)** format (a folder with a `SKILL.md`), so the same files work across AI tools.
+
+| AI tool | How to install | Skills folder it reads |
+|---|---|---|
+| **Claude Code** | `npx skills add mrrajrumel/claude-video-skills` · plugin · `install.sh` | `~/.claude/skills/` |
+| **Claude apps** (claude.ai, desktop, mobile) | Upload ZIPs: Customize → Skills → + → Upload a skill | — |
+| **ChatGPT** | Upload ZIPs: Skills → Create → Upload from your computer | — |
+| **OpenAI Codex** | `npx skills add … -a codex` · `install.sh --agent codex` | `~/.codex/skills/` |
+| **Gemini CLI** | `npx skills add … -a gemini-cli` · `install.sh --agent gemini` | `~/.gemini/skills/` |
+| **Google Antigravity** | `npx skills add … -a antigravity` · `install.sh --agent antigravity` | `~/.gemini/config/skills/` (app), `.agents/skills/` (project) |
+| **GitHub Copilot / VS Code** | `npx skills add … -a github-copilot` · `install.sh --agent copilot` | `~/.copilot/skills/`, `.agents/skills/` |
+| **Cursor** | `npx skills add … -a cursor` · `install.sh --agent cursor` | `~/.cursor/skills/` |
+| **Any other agent** | `install.sh --agent universal` or `--dest <its skills folder>` | `~/.agents/skills/` |
+
+> [!NOTE]
+> **Chat apps vs. coding agents.** Instruction-only skills (the 13 Three.js skills, `ffmpeg-usage`, `yt-dlp`, `whisper-transcribe`) work everywhere. Skills that run scripts on your footage (FFmpeg editing, reels, HyperFrames, motion graphics) work best in a coding agent on your own computer, where FFmpeg, Node.js and Python are installed; in a chat app's sandbox they can be limited by missing tools or blocked downloads.
+
+### Just ask your AI to import it
+
+In an agent that can run commands, you can simply say: *"Install the skills from https://github.com/mrrajrumel/claude-video-skills"*. The repo includes an [`AGENTS.md`](AGENTS.md) that tells any AI how to install them in its own environment, and a [`skills.json`](skills.json) index of every skill. In a chat app, the AI can read the skills but usually can't install them for you; it will point you to the upload ZIPs instead.
+
 ## 📦 Install
 
 Five ways, pick one. **Option 1** is the quickest.
 
 <details open>
-<summary><b>Option 1 · the skills CLI (Claude Code and other agents)</b></summary>
+<summary><b>Option 1 · the skills CLI (any coding agent)</b></summary>
 
 ```bash
 npx skills add mrrajrumel/claude-video-skills
 ```
 
-Pick the skills you want, or all of them.
-
+It finds the AI tools you have installed and asks which to add the skills to. Pick the skills you want, or all of them. Target one tool with `-a`, for example `-a codex`, `-a gemini-cli`, `-a antigravity`, `-a cursor` or `-a claude-code`.
 </details>
 
 <details>
-<summary><b>Option 2 · install script</b></summary>
+<summary><b>Option 2 · install script (no Node needed)</b></summary>
 
 ```bash
 git clone https://github.com/mrrajrumel/claude-video-skills
 cd claude-video-skills
-bash install.sh              # all skills into ~/.claude/skills
-bash install.sh --project    # into ./.claude/skills of the current project
-bash install.sh --with-toolkits   # also pre-download the motion-video-director original
-bash install.sh threejs-fundamentals hyperframes   # only the named skills
+bash install.sh                      # Claude Code: ~/.claude/skills
+bash install.sh --agent codex        # or gemini, antigravity, antigravity-cli, copilot, cursor, universal
+bash install.sh --agent all          # every supported agent at once
+bash install.sh --project            # only the current project
+bash install.sh ghost-editor shorts  # only the named skills
+bash install.sh --uninstall          # remove them again
 ```
-
 </details>
 
 <details>
@@ -79,20 +104,20 @@ bash install.sh threejs-fundamentals hyperframes   # only the named skills
 </details>
 
 <details>
-<summary><b>Option 4 · Claude apps (claude.ai, desktop, mobile)</b></summary>
+<summary><b>Option 4 · chat apps: Claude apps and ChatGPT (upload ZIPs)</b></summary>
 
-1. Make sure code execution is on: **Settings → Capabilities** (Free, Pro, Max) or **Organization settings** (Team, Enterprise).
-2. Zip one skill folder from `skills/`. The folder itself must be the top level of the ZIP (`ghost-editor/SKILL.md`, not `SKILL.md`).
-3. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and choose the ZIP. One skill per ZIP.
+Download the ZIP for each skill you want from the **[latest release](https://github.com/mrrajrumel/claude-video-skills/releases/latest)** (`claude-video-skills-app-uploads.zip` holds all 35). Each one is ready to upload: the skill folder is at the top level and its description fits the 200-character limit chat apps use.
 
-> **Note:** claude.ai accepts skill descriptions of up to 200 characters. Most skills in this collection were written for Claude Code and have longer descriptions, so shorten the `description:` line in `SKILL.md` before zipping if the upload is refused. Options 1–3 and 5 have no such limit.
+- **Claude apps (claude.ai, desktop, mobile):** turn on code execution in **Settings → Capabilities**, then go to **Customize → Skills → + → Create skill → Upload a skill**.
+- **ChatGPT:** go to **Skills → Create → Upload from your computer**. ChatGPT scans each skill before it becomes available.
 
+One skill per ZIP. To rebuild the ZIPs yourself: `python3 tools/build-app-zips.py`.
 </details>
 
 <details>
 <summary><b>Option 5 · by hand</b></summary>
 
-Copy any folder from `skills/` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+Copy any folder from `skills/` into your agent's skills folder (see [Works with](#-works-with)), for example `~/.claude/skills/` for every Claude Code project or `.claude/skills/` for one.
 
 </details>
 
