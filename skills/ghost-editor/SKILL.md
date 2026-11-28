@@ -3,14 +3,13 @@ name: "ghost-editor"
 description: "Turns a raw talking-head phone recording into a finished vertical 1080x1920 reel (Instagram, TikTok, Shorts): best takes, pause trimming, captions, motion scenes, SFX, B-roll, 19 named styles. Not for landscape screen recordings."
 ---
 
-> Imported from github.com/kurbaitaev/ghost-editor (MIT). This file is the skill's instructions only: the scripts, recipes, references, templates and media library live in the repository and must be fetched before use (see Setup).
+> From github.com/kurbaitaev/ghost-editor (MIT), bundled in full: the scripts, recipes, references, templates, styles and media library are in this skill's folder.
 
-## Setup: find or fetch the toolkit (do this first)
+## Setup (do this first)
 
-1. Look for `scripts/build.mjs` in `~/.claude/skills/ghost-editor` and `~/ghost-editor`. The folder that has it is `$S`.
-2. If neither has it, clone it: `git clone --depth 1 https://github.com/kurbaitaev/ghost-editor ~/ghost-editor` (so `$S` is `~/ghost-editor`), then follow its `docs/INSTALL.md` and run `python3 $S/scripts/library_restore.py` (SFX, memes, music and animated emoji are not in git).
-3. If the clone or install can't run (no network), say the toolkit isn't available here and stop; don't rebuild the scripts by hand.
-4. Built and tested on macOS (Apple silicon). Needs ffmpeg, Node, Python, whisper, and a GEMINI_API_KEY for the B-roll checks; `bash $S/scripts/doctor.sh` reports what is missing.
+1. `$S` is the folder this SKILL.md is in (it contains `scripts/build.mjs`), e.g. `~/.claude/skills/ghost-editor`.
+2. On first use, follow `$S/docs/INSTALL.md`, then run `python3 $S/scripts/library_restore.py` to download the extra SFX, memes, music and animated emoji the author keeps outside git.
+3. Built and tested on macOS (Apple silicon). Needs ffmpeg, Node, Python, whisper, and a GEMINI_API_KEY for the B-roll checks; `bash $S/scripts/doctor.sh` reports what is missing.
 
 # ghost-editor
 

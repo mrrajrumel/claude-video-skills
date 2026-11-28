@@ -4,7 +4,7 @@
 #   bash install.sh                    install every skill into ~/.claude/skills
 #   bash install.sh --project          install into ./.claude/skills (current project)
 #   bash install.sh --dest DIR         install into DIR
-#   bash install.sh --with-toolkits    also pre-download the upstream toolkits
+#   bash install.sh --with-toolkits    also pre-download the motion-video-director original (the only skill not bundled)
 #   bash install.sh NAME [NAME...]     install only the named skills
 #   bash install.sh --list             list the skills
 #   bash install.sh --uninstall [NAME...]  remove installed skills
@@ -59,14 +59,9 @@ echo "Installed $count skill(s) into $DEST"
 if [ "$TOOLKITS" -eq 1 ]; then
   command -v git >/dev/null || { echo "git is needed for --with-toolkits" >&2; exit 1; }
   fetch() { # url dir
-    if [ -d "$2/.git" ]; then echo "toolkit present: $2"; else git clone --depth 1 "$1" "$2" && echo "fetched $2"; fi
+    if [ -d "$2/.git" ]; then echo "already present: $2"; else git clone --depth 1 "$1" "$2" && echo "fetched $2"; fi
   }
   want() { for n in "${NAMES[@]}"; do case "$n" in $1) return 0 ;; esac; done; return 1; }
-  want "ffmpeg-skill" && fetch https://github.com/kajisho5/ffmpeg-skill "$HOME/ffmpeg-skill"
-  want "ghost-editor" && fetch https://github.com/kurbaitaev/ghost-editor "$HOME/ghost-editor" && echo "ghost-editor: now follow ~/ghost-editor/docs/INSTALL.md and run python3 ~/ghost-editor/scripts/library_restore.py"
-  want "shorts" && fetch https://github.com/agricidaniel/claude-shorts "$HOME/claude-shorts"
-  want "hyperframes*|media-use|figma|remotion-to-hyperframes|reverse-any-video|slideshow|style-sampling" && fetch https://github.com/heygen-com/hyperframes "$HOME/hyperframes-skills"
-  want "motion-broll|sound-effects" && fetch https://github.com/Barty-Bart/motion-graphics "$HOME/motion-graphics"
   want "motion-video-director" && fetch https://github.com/mattypark/Motion-graphics-skill "$HOME/Motion-graphics-skill"
 fi
 

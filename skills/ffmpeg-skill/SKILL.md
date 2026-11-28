@@ -3,19 +3,17 @@ name: "ffmpeg-skill"
 description: "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUFS or ffmpeg, even without saying \"edit\"."
 ---
 
-> Imported from github.com/kajisho5/ffmpeg-skill (v4.7.0, MIT). This file is the skill's instructions only: the 42 tool scripts and the `references/` docs live in the repository and must be fetched before use (see Setup).
+> From github.com/kajisho5/ffmpeg-skill (v4.7.0, MIT), bundled in full: the 42 tool scripts, `references/` and `templates/` are in this skill's folder.
 
 # ffmpeg-skill
 
-## Setup: find or fetch the toolkit (do this first)
+## Setup (do this first)
 
 Needs FFmpeg 6.1+ and Python 3.10+ (standard library only, no cloud).
 
-1. Look for an existing copy: a folder containing `scripts/cut.py` and `references/workflow.md`, e.g. `~/.claude/skills/ffmpeg-skill`, `~/.agents/skills/ffmpeg-skill`, or `~/ffmpeg-skill`. That folder is `<skill-dir>` below.
-2. If none exists, fetch it: `git clone --depth 1 https://github.com/kajisho5/ffmpeg-skill ~/ffmpeg-skill` (or `npx ffmpeg-skill setup`, which also installs FFmpeg if missing). Use `~/ffmpeg-skill` as `<skill-dir>`.
-3. If neither works (no network), say the toolkit is not available here and stop; don't try to rebuild the scripts by hand.
-4. Every plain path below (`scripts/...`, `references/...`, `templates/...`) is under `<skill-dir>`.
-5. Captions from speech (`--transcribe`) need a local speech engine; `pip install faster-whisper` is the simplest.
+1. `<skill-dir>` is the folder this SKILL.md is in (it contains `scripts/cut.py` and `references/workflow.md`), e.g. `~/.claude/skills/ffmpeg-skill`.
+2. Every plain path below (`scripts/...`, `references/...`, `templates/...`) is under `<skill-dir>`.
+3. Captions from speech (`--transcribe`) need a local speech engine; `pip install faster-whisper` is the simplest.
 
 ## Quick start
 

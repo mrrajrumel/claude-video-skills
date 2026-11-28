@@ -3,7 +3,7 @@ name: "shorts"
 description: "Interactive longform-to-shortform video creator: extracts scored, captioned vertical clips (YouTube Shorts, TikTok, Reels) from a long video. Use for \"shorts\", \"short clips\", \"extract clips\", \"reels from video\", \"vertical clips\"."
 ---
 
-> Imported from github.com/agricidaniel/claude-shorts (MIT). This file is the skill's instructions only: the scripts, the Remotion project and the references live in the repository and must be fetched before use (see Pre-Flight).
+> From github.com/agricidaniel/claude-shorts (MIT), bundled in full: the scripts, the Remotion project and the references are in this skill's folder.
 
 # shorts — Interactive Shortform Video Creator
 
@@ -29,14 +29,12 @@ if [ -z "$SHORTS_ROOT" ]; then
 fi
 ```
 
-**If the root is not found, fetch it:**
+The root is normally this skill's own folder (e.g. `~/.claude/skills/shorts`). **On first use, run its setup once:**
 ```bash
-git clone --depth 1 https://github.com/agricidaniel/claude-shorts "$HOME/claude-shorts"
-cd "$HOME/claude-shorts" && bash setup.sh   # Python venv (~/.shorts-skill) + Remotion node_modules
-SHORTS_ROOT="$HOME/claude-shorts"
+cd "$SHORTS_ROOT" && bash setup.sh   # Python venv (~/.shorts-skill) + Remotion node_modules
 ```
 Needs FFmpeg, Python 3.10+ and Node.js 18+; an NVIDIA GPU is recommended but not required.
-If the clone or setup can't run (no network), say the toolkit isn't available here and stop;
+If setup can't run (no network for packages), say so and stop;
 don't rebuild the scripts by hand.
 
 Set up the temp directory (configurable via `SHORTS_TMP` environment variable):

@@ -3,14 +3,13 @@ name: "reverse-any-video"
 description: "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video."
 ---
 
-> Imported from github.com/heygen-com/hyperframes. This file holds the instructions only; the CLI launcher, references, scripts and assets live in the repository.
+> From github.com/heygen-com/hyperframes (Apache-2.0), bundled in full: the CLI launcher, references, scripts and assets are in this folder and its sibling HyperFrames skill folders.
 
 ## Setup: locate `<SKILLS>` first
 
-1. `<SKILLS>` is a folder containing `hyperframes/scripts/plugin-cli.mjs`. Look in `~/.claude/skills`, `~/.agents/skills` and `~/hyperframes-skills/skills`.
-2. If none has it: `git clone --depth 1 https://github.com/heygen-com/hyperframes ~/hyperframes-skills` and use `~/hyperframes-skills/skills` as `<SKILLS>`.
-3. Relative paths below (`references/...`) resolve under `<SKILLS>/reverse-any-video/`; `../hyperframes/...` under `<SKILLS>/hyperframes/`.
-4. If the clone can't run (no network), say the toolkit isn't available here and stop.
+1. `<SKILLS>` is the folder that holds this skill's own folder (the parent of the folder this SKILL.md is in, e.g. `~/.claude/skills`). It also holds `hyperframes/scripts/plugin-cli.mjs`; install the whole collection so the sibling HyperFrames skills are there too.
+2. Relative paths below (`references/...`) resolve under `<SKILLS>/reverse-any-video/`; `../hyperframes/...` under `<SKILLS>/hyperframes/`.
+3. Needs Node.js 22+ and FFmpeg.
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
 

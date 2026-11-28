@@ -3,13 +3,12 @@ name: "sound-effects"
 description: "Add a measured sound pass to a motion-graphics video (HyperFrames, Remotion, GSAP, Claude Motion or motion-broll): cue list, beat-grid check, real CC0 sound effects per cue, mix to -16 LUFS with true peaks below -4 dBFS, plus 5 timestamps to check by ear. Use when someone wants sound effects or sound design added to a motion-graphics video."
 ---
 
-> Imported from github.com/Barty-Bart/motion-graphics (skills/sound-effects). This file holds the instructions only; the sound library (`sfx/`), `scripts/sound_pass.py`, `MUSIC.md`, `TOP-PICKS.md` and `LICENSES.md` live in the repository.
+> From github.com/Barty-Bart/motion-graphics (skills/sound-effects, MIT), bundled in full: the sound library (`sfx/`), `scripts/sound_pass.py`, `MUSIC.md`, `TOP-PICKS.md` and `LICENSES.md` are in this skill's folder.
 
 ## Setup: locate the skill folder first
 
-1. The skill folder contains `sfx/manifest.json` and `scripts/sound_pass.py`. Look in `~/.claude/skills/sound-effects` and `~/motion-graphics/skills/sound-effects`.
-2. If neither exists: `git clone --depth 1 https://github.com/Barty-Bart/motion-graphics ~/motion-graphics` and use `~/motion-graphics/skills/sound-effects`.
-3. Every relative path below (`sfx/...`, `scripts/...`, `MUSIC.md`) is under that folder. If the clone can't run (no network), say the library isn't available here and stop.
+1. The skill folder is the folder this SKILL.md is in (it contains `sfx/manifest.json` and `scripts/sound_pass.py`).
+2. Every relative path below (`sfx/...`, `scripts/...`, `MUSIC.md`) is under that folder.
 
 # Sound effects
 

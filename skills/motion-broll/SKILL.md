@@ -3,13 +3,11 @@ name: "motion-broll"
 description: "Turn a talking-head video and its transcript into motion-graphic B-roll timed to the speaker's words, in a continuous one-shape style (one element that morphs and never cuts, driven by a cursor, spring motion). Use when someone gives a video (and ideally a transcript) and asks for motion graphics, B-roll, animated cutaways or overlays."
 ---
 
-> Imported from github.com/Barty-Bart/motion-graphics (skills/motion-broll). This file holds the instructions only; the engine, scripts, reference and examples live in the repository.
+> From github.com/Barty-Bart/motion-graphics (skills/motion-broll, MIT), bundled in full: the engine, scripts, reference and examples are in this skill's folder.
 
 ## Setup: locate `$SKILL` first
 
-1. `$SKILL` is a folder containing `engine/motion.js` and `reference/engine-api.md`. Look in `~/.claude/skills/motion-broll` and `~/motion-graphics/skills/motion-broll`.
-2. If neither exists: `git clone --depth 1 https://github.com/Barty-Bart/motion-graphics ~/motion-graphics` and use `~/motion-graphics/skills/motion-broll` as `$SKILL`.
-3. If the clone can't run (no network), say the toolkit isn't available here and stop; don't rebuild the engine by hand.
+1. `$SKILL` is the folder this SKILL.md is in (it contains `engine/motion.js` and `reference/engine-api.md`), e.g. `~/.claude/skills/motion-broll`.
 
 # Motion B-roll
 
