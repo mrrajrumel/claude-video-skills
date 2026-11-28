@@ -6,11 +6,11 @@
 
 Download · transcribe · edit · reels &amp; shorts · 3D · HTML-to-video · motion graphics
 
-[![Skills](https://img.shields.io/badge/skills-35-FFD84D?style=for-the-badge&labelColor=141414)](#-skills) [![Licence](https://img.shields.io/badge/licence-MIT-FFD84D?style=for-the-badge&labelColor=141414)](LICENSE) [![Agent Skills](https://img.shields.io/badge/format-Agent_Skills-FFD84D?style=for-the-badge&labelColor=141414)](https://agentskills.io) [![Stars](https://img.shields.io/github/stars/mrrajrumel/claude-video-skills?style=for-the-badge&color=FFD84D&labelColor=141414)](https://github.com/mrrajrumel/claude-video-skills/stargazers)
+[![Skills](https://img.shields.io/badge/skills-35-FFD84D?style=for-the-badge&labelColor=141414)](#-skills) [![Licence](https://img.shields.io/badge/licence-MIT-FFD84D?style=for-the-badge&labelColor=141414)](LICENSE) [![Agent Skills](https://img.shields.io/badge/format-Agent_Skills-FFD84D?style=for-the-badge&labelColor=141414)](https://agentskills.io/specification) [![For AI agents](https://img.shields.io/badge/for_AI_agents-AGENTS.md-FFD84D?style=for-the-badge&labelColor=141414)](AGENTS.md) [![Stars](https://img.shields.io/github/stars/mrrajrumel/claude-video-skills?style=for-the-badge&color=FFD84D&labelColor=141414)](https://github.com/mrrajrumel/claude-video-skills/stargazers)
 
 Works with **Claude** · **ChatGPT &amp; Codex** · **Gemini CLI** · **Antigravity** · **GitHub Copilot** · **Cursor** · **VS Code**
 
-[Quick start](#-quick-start) · [Demos](#-demos) · [Install](#-install) · [Skills](#-skills) · [Which skill?](#-which-skill-should-i-use) · [Credits](#-credits--licences) · [Connect](#-about-the-author)
+[Quick start](#-quick-start) · [Demos](#-demos) · [Install](#-install) · [Skills](#-skills) · [Which skill?](#-which-skill-should-i-use) · [Credits](#-credits--licences) · [For AI agents](AGENTS.md) · [Connect](#-about-the-author)
 
 </div>
 
@@ -37,7 +37,7 @@ Then just ask: *"Download this video and cut 3 shorts from it."* Your AI picks t
 
 ## 📦 Install
 
-All skills use the open **[Agent Skills](https://agentskills.io)** format (a folder with a `SKILL.md`), so the same files work in every tool below.
+All skills use the open **[Agent Skills](https://agentskills.io/specification)** format (a folder with a `SKILL.md`), so the same files work in every tool below. AI assistants: see **[AGENTS.md](AGENTS.md)** for install instructions.
 
 | Your AI tool | Install with |
 |---|---|
@@ -105,7 +105,8 @@ Copy any folder from `skills/` into your tool's skills folder, e.g. `~/.claude/s
 > [!NOTE]
 > **Chat apps vs. coding agents.** The 13 Three.js skills, `ffmpeg-usage`, `yt-dlp` and `whisper-transcribe` are instructions only and work anywhere. Skills that process your footage need FFmpeg, Node.js or Python, so they work best in a coding agent on your own computer.
 
-Prefer to ask? Tell your coding agent *"Install the skills from https://github.com/mrrajrumel/claude-video-skills"*. [`AGENTS.md`](AGENTS.md) tells it how.
+> [!TIP]
+> **Prefer to just ask?** Tell your AI: *"Install the skills from https://github.com/mrrajrumel/claude-video-skills"*. The repo's **[🤖 AGENTS.md](AGENTS.md)** tells any AI assistant how to install them in its own environment.
 
 ## 🗂 Skills
 
