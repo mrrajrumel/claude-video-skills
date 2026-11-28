@@ -3,7 +3,9 @@ MIT License
 Copyright (c) 2026 Rumel Ahmed (https://github.com/mrrajrumel)
 
 This licence covers the collection's own files: README.md, NOTICE.md,
-install.sh, .claude-plugin/*, and the "Setup" sections added to skills.
+install.sh, .claude-plugin/*, the "Setup" sections added to skills, the
+yt-dlp and whisper-transcribe skills written for this collection, and the
+motion-video-director loader.
 Every skill keeps its original author's copyright and licence; see
 NOTICE.md and the LICENSES/ folder.
 

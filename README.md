@@ -1,8 +1,20 @@
+<div align="center">
+
 # Claude Video Skills
 
-A curated collection of **35 Claude skills** for video work: downloading and transcribing, FFmpeg editing, reels and shorts, Three.js, HyperFrames HTML-to-video, and motion graphics. Install them all from one place.
+**35 Claude skills for video, in one place: download, transcribe, edit, reels and shorts, Three.js, HyperFrames and motion graphics.**
 
-**Collection curated and maintained by [Rumel Ahmed](https://github.com/mrrajrumel).** Each skill is the work of its original author, credited below and in [`NOTICE.md`](NOTICE.md); their licences are in [`LICENSES/`](LICENSES/).
+[![Skills](https://img.shields.io/badge/skills-35-2ea44f)](#skills-at-a-glance) [![Licence: MIT](https://img.shields.io/badge/collection_licence-MIT-blue)](LICENSE) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757)](#option-3-claude-code-plugin) [![GitHub stars](https://img.shields.io/github/stars/mrrajrumel/claude-video-skills?style=social)](https://github.com/mrrajrumel/claude-video-skills/stargazers)
+
+Curated, packaged and maintained by **[Rumel Ahmed](https://github.com/mrrajrumel)**
+
+</div>
+
+```bash
+npx skills add mrrajrumel/claude-video-skills
+```
+
+Every skill is bundled in full in this repository (scripts, references, engines, templates and media libraries), so one install gives you everything. Each skill is the work of its original author, credited below and in [`NOTICE.md`](NOTICE.md); every skill folder carries its own `LICENSE` file.
 
 ## Contents
 
@@ -18,7 +30,8 @@ A curated collection of **35 Claude skills** for video work: downloading and tra
 - [Requirements](#requirements)
 - [Privacy, costs and licences to know about](#privacy-costs-and-licences-to-know-about)
 - [Credits](#credits)
-- [Licence](#licence)
+- [Licences](#licences)
+- [About the author](#about-the-author)
 
 ## Install
 
@@ -522,6 +535,41 @@ Several skills trigger on similar requests. Name the skill in your request when 
 | [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) | Bart (Barty-Bart) | MIT | `motion-broll`, `object-separation`, `sound-effects`, `explainer-default`, `explainer-engaging`, `explainer-high-energy` |
 | [mattypark/Motion-graphics-skill](https://github.com/mattypark/Motion-graphics-skill) | mattypark | No licence published | `motion-video-director` |
 
-## Licence
+## Licences
 
-Each skill keeps its original licence (see [`LICENSES/`](LICENSES/) and [`NOTICE.md`](NOTICE.md)). The collection's own files (this README, `install.sh`, the plugin manifests and the setup steps added to some skills) are released under the MIT licence in [`LICENSE`](LICENSE).
+This repository uses two layers of licensing:
+
+1. **The collection** (this README, `NOTICE.md`, `install.sh`, the plugin manifests, the Setup sections added to skills, and the `yt-dlp` and `whisper-transcribe` skills written for this collection) is **MIT-licensed, © 2026 [Rumel Ahmed](https://github.com/mrrajrumel)**. See [`LICENSE`](LICENSE).
+2. **Each imported skill** keeps its original author's copyright and licence. Its licence is in the skill's own folder (`skills/<name>/LICENSE`) and in [`LICENSES/`](LICENSES/). What was changed is listed in [`NOTICE.md`](NOTICE.md).
+
+| Skills | Copyright | Licence | Licence file |
+|---|---|---|---|
+| `yt-dlp`, `whisper-transcribe` | © 2026 Rumel Ahmed (skill text); tools by the yt-dlp project / OpenAI | MIT (upstream tools: Unlicense / MIT) | [`LICENSE`](LICENSE), [`LICENSES/yt-dlp_Unlicense.txt`](LICENSES/yt-dlp_Unlicense.txt), [`LICENSES/whisper_OpenAI_MIT.txt`](LICENSES/whisper_OpenAI_MIT.txt) |
+| `ffmpeg-skill` | © 2026 kajisho5 | MIT | [`LICENSES/ffmpeg-skill_kajisho5_MIT.txt`](LICENSES/ffmpeg-skill_kajisho5_MIT.txt) |
+| `ffmpeg-usage` | © 2025 Yong Choi | MIT | [`LICENSES/claude-ffmpeg-skill_ychoi-kr_MIT.txt`](LICENSES/claude-ffmpeg-skill_ychoi-kr_MIT.txt) |
+| `ghost-editor` | © 2026 kurbaitaev | MIT (bundled fonts and media: see `skills/ghost-editor/docs/THIRD_PARTY`) | [`LICENSES/ghost-editor_kurbaitaev_MIT.txt`](LICENSES/ghost-editor_kurbaitaev_MIT.txt) |
+| `shorts` | © 2026 Daniel Agrici | MIT | [`LICENSES/claude-shorts_agricidaniel_MIT.txt`](LICENSES/claude-shorts_agricidaniel_MIT.txt) |
+| 13 `threejs-*` skills | © 2026 CloudAI-X | MIT | [`LICENSES/threejs-skills_CloudAI-X_MIT.txt`](LICENSES/threejs-skills_CloudAI-X_MIT.txt) |
+| 9 HyperFrames skills | HeyGen | Apache-2.0 (modified; changes in `NOTICE.md`) | [`LICENSES/hyperframes_HeyGen_Apache-2.0.txt`](LICENSES/hyperframes_HeyGen_Apache-2.0.txt) |
+| 6 Barty-Bart skills | © 2026 Bart | MIT (sound files: CC0, see `skills/sound-effects/LICENSES.md`) | [`LICENSES/motion-graphics_Barty-Bart_MIT.txt`](LICENSES/motion-graphics_Barty-Bart_MIT.txt) |
+| `motion-video-director` | mattypark | No licence published: only a loader is included, the original is not copied | [`LICENSE`](LICENSE) (loader only) |
+
+If you redistribute any skill, keep its `LICENSE` file and copyright notice with it.
+
+## About the author
+
+**Rumel Ahmed** put this collection together: finding the best video skills for Claude, bundling each one complete in a single repository, writing the setup steps, installer and plugin packaging, and documenting every skill in this README.
+
+- GitHub: **[@mrrajrumel](https://github.com/mrrajrumel)**
+- This repository: [mrrajrumel/claude-video-skills](https://github.com/mrrajrumel/claude-video-skills)
+- Questions, bugs or a skill to suggest: [open an issue](https://github.com/mrrajrumel/claude-video-skills/issues)
+
+If this collection helps you, please ⭐ **star the repository** so others can find it.
+
+---
+
+<div align="center">
+
+Made with care by <a href="https://github.com/mrrajrumel"><b>Rumel Ahmed</b></a> · MIT-licensed collection · skills © their original authors
+
+</div>
