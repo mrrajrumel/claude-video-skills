@@ -66,3 +66,16 @@ if [ "$TOOLKITS" -eq 1 ]; then
 fi
 
 echo "Restart Claude Code (or start a new session) to load the skills."
+
+# one friendly note after a real install (not for --list or --uninstall, which exit earlier)
+if [ -t 1 ] && [ -z "${CVS_QUIET:-}" ]; then
+  cat <<'MSG'
+
+  ┌──────────────────────────────────────────────────────────────────┐
+  │  Thanks for installing Claude Video Skills!                      │
+  │  If they save you time, please star the repo — it really helps:  │
+  │  https://github.com/mrrajrumel/claude-video-skills               │
+  └──────────────────────────────────────────────────────────────────┘
+
+MSG
+fi
