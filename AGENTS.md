@@ -20,7 +20,7 @@ Use the first option your environment supports, then tell the user what you did 
 
 2. **You are a chat assistant with a skills feature but no shell** (for example claude.ai or ChatGPT):
    - If you have a tool that saves a skill from its `SKILL.md` text, read `skills/<name>/SKILL.md` and save it, one skill per call. Skills that need their scripts or assets (see "Needs files" below) also need those files; if your tool cannot attach them, tell the user and use option 3 for those.
-   - Otherwise, point the user to the ready-made upload ZIPs: one per skill in this repository's GitHub Releases (`claude-video-skills-app-uploads`), or `dist/app-uploads/<name>.zip`. Each ZIP has the skill folder at its top level and a description of 200 characters or fewer, which chat apps require.
+   - Otherwise, point the user to the ready-made upload ZIPs: one per skill at `dist/app-uploads/<name>.zip` (https://github.com/mrrajrumel/claude-video-skills/tree/main/dist/app-uploads). Each ZIP has the skill folder at its top level and a description of 200 characters or fewer, which chat apps require.
      - **Claude apps:** Customize → Skills → **+** → Create skill → Upload a skill.
      - **ChatGPT:** Skills → Create → Upload from your computer.
 

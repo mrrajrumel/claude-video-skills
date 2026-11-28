@@ -106,7 +106,7 @@ bash install.sh --uninstall          # remove them again
 <details>
 <summary><b>Option 4 · chat apps: Claude apps and ChatGPT (upload ZIPs)</b></summary>
 
-Download the ZIP for each skill you want from the **[latest release](https://github.com/mrrajrumel/claude-video-skills/releases/latest)** (`claude-video-skills-app-uploads.zip` holds all 35). Each one is ready to upload: the skill folder is at the top level and its description fits the 200-character limit chat apps use.
+Download the ZIP for each skill you want from **[`dist/app-uploads/`](dist/app-uploads/)** (open a ZIP on GitHub, then **Download raw file**). Each one is ready to upload: the skill folder is at the top level and its description fits the 200-character limit chat apps use.
 
 - **Claude apps (claude.ai, desktop, mobile):** turn on code execution in **Settings → Capabilities**, then go to **Customize → Skills → + → Create skill → Upload a skill**.
 - **ChatGPT:** go to **Skills → Create → Upload from your computer**. ChatGPT scans each skill before it becomes available.
