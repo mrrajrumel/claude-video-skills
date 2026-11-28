@@ -16,8 +16,21 @@ npx skills add mrrajrumel/claude-video-skills
 
 Every skill is bundled in full in this repository (scripts, references, engines, templates and media libraries), so one install gives you everything. Each skill is the work of its original author, credited below and in [`NOTICE.md`](NOTICE.md); every skill folder carries its own `LICENSE` file.
 
+## Demo videos
+
+Short walkthroughs, each in three formats: 16:9 for YouTube, 9:16 for Reels, Shorts and TikTok, 1:1 for feeds. Click a preview to open the video.
+
+| | 16:9 | 9:16 | 1:1 |
+|---|---|---|---|
+| **How to install**, all five ways (45 s) | [![Install guide](demos/previews/install-16x9.gif)](demos/install-guide-16x9.mp4) | [9:16 video](demos/install-guide-9x16.mp4) | [1:1 video](demos/install-guide-1x1.mp4) |
+| **What you can make**, six example prompts (39 s) | [![Use cases](demos/previews/use-cases-16x9.gif)](demos/use-cases-16x9.mp4) | [9:16 video](demos/use-cases-9x16.mp4) | [1:1 video](demos/use-cases-1x1.mp4) |
+| **Promo reel** (25 s) | | [9:16 video](demos/promo-reel-9x16.mp4) | |
+
+The demos were made with skills from this collection (the explainer and sound-effects skills): the motion is code-rendered and the sounds are recorded CC0 effects from the bundled library, credited in [`demos/CREDITS.txt`](demos/CREDITS.txt). The example prompts show the kind of request that triggers each skill; what you get depends on your footage and setup.
+
 ## Contents
 
+- [Demo videos](#demo-videos)
 - [Install](#install)
 - [How the skills work](#how-the-skills-work)
 - [Skills at a glance](#skills-at-a-glance)
@@ -63,7 +76,11 @@ bash install.sh threejs-fundamentals hyperframes   # only the named skills
 
 ### Option 4: Claude apps (claude.ai, desktop, mobile)
 
-Zip a skill's folder from `skills/` and upload it in **Settings → Capabilities → Skills**, one skill per zip.
+1. Make sure code execution is on: **Settings → Capabilities** (Free, Pro, Max) or **Organization settings** (Team, Enterprise).
+2. Zip one skill folder from `skills/`. The folder itself must be the top level of the ZIP (`ghost-editor/SKILL.md`, not `SKILL.md`).
+3. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and choose the ZIP. One skill per ZIP.
+
+> **Note:** claude.ai accepts skill descriptions of up to 200 characters. Most skills in this collection were written for Claude Code and have longer descriptions, so shorten the `description:` line in `SKILL.md` before zipping if the upload is refused. Options 1–3 and 5 have no such limit.
 
 ### Option 5: by hand
 

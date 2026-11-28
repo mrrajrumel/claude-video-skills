@@ -1,0 +1,41 @@
+Demo videos — sound credits
+
+Every sound is a recorded effect from the bundled sound-effects skill library (skills/sound-effects/sfx).
+All are listed as CC0 by their sources, so no credit is required; this list is here for reference.
+No music is used.
+
+"Classic Click" by adh.dreaming (https://freesound.org/people/adh.dreaming/sounds/671105/), CC0
+"POP SFX Neutral" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0
+"Whoosh" by qubodup (https://freesound.org/people/qubodup/sounds/60013/), CC0
+"click/kenney-interface-select-001.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"click/kenney-interface-select-002.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"click/kenney-interface-toggle-001.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"ding/kenney-interface-confirmation-001.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"impact/kenney-impact-impactsoft-heavy-000.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/impact-sounds), CC0 1.0
+"impact/kenney-impact-impactsoft-heavy-001.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/impact-sounds), CC0 1.0
+"pop/fs-447910-plop.ogg" by Breviceps via Freesound (CC0; credit optional) (https://freesound.org/people/Breviceps/sounds/447910/), CC0 1.0
+"pop/fs-824189-pop-in-sfx.ogg" by Sadiquecat via Freesound (CC0; credit optional) (https://freesound.org/people/Sadiquecat/sounds/824189/), CC0 1.0
+"pop/kenney-interface-drop-001.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"pop/kenney-interface-drop-002.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"pop/kenney-interface-drop-003.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"riser/fs-174363-rewind.ogg" by kasa90 via Freesound (CC0; credit optional) (https://freesound.org/people/kasa90/sounds/174363/), CC0 1.0
+"soft_impact3" by peoplearehappy (https://freesound.org/people/peoplearehappy/sounds/841274/), CC0
+"tick/fs384187.ogg" by malle99 via Freesound (CC0; credit given voluntarily) (https://freesound.org/people/malle99/sounds/384187/), CC0 1.0
+"tick/fs528561.ogg" by Jummit via Freesound (CC0; credit given voluntarily) (https://freesound.org/people/Jummit/sounds/528561/), CC0 1.0
+"tick/fs721514.ogg" by BaggoNotes via Freesound (CC0; credit given voluntarily) (https://freesound.org/people/BaggoNotes/sounds/721514/), CC0 1.0
+"transition/fs-683096-woosh.ogg" by florianreichelt via Freesound (CC0; credit optional) (https://freesound.org/people/florianreichelt/sounds/683096/), CC0 1.0
+"transition/fs-702773-swipe-wav.ogg" by LilMati via Freesound (CC0; credit optional) (https://freesound.org/people/LilMati/sounds/702773/), CC0 1.0
+"transition/fs-786514-swoosh-v2.ogg" by migoreng1 via Freesound (CC0; credit optional) (https://freesound.org/people/migoreng1/sounds/786514/), CC0 1.0
+"transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg" by Sadiquecat via Freesound (CC0; credit optional) (https://freesound.org/people/Sadiquecat/sounds/816262/), CC0 1.0
+"transition/fs-850347-swipe-various.ogg" by Gravy42 via Freesound (CC0; credit optional) (https://freesound.org/people/Gravy42/sounds/850347/), CC0 1.0
+"transition/kenney-interface-maximize-005.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/interface-sounds), CC0 1.0
+"typing/fs-447909-keyboard-typing.ogg" by Breviceps via Freesound (CC0; credit optional) (https://freesound.org/people/Breviceps/sounds/447909/), CC0 1.0
+"typing/fs-79388-keyboard-typing-wav.ogg" by j1987 via Freesound (CC0; credit optional) (https://freesound.org/people/j1987/sounds/79388/), CC0 1.0
+"ui-blip/kenney-ui-rollover1.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/ui-audio), CC0 1.0
+"ui-blip/kenney-ui-rollover2.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/ui-audio), CC0 1.0
+"ui-blip/kenney-ui-rollover3.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/ui-audio), CC0 1.0
+"ui-blip/kenney-ui-rollover4.ogg" by Kenney (kenney.nl), CC0; credit optional (https://kenney.nl/assets/ui-audio), CC0 1.0
+"whoosh/fs-169867-swoosh.ogg" by Halgrimm via Freesound (CC0; credit optional) (https://freesound.org/people/Halgrimm/sounds/169867/), CC0 1.0
+"whoosh/fs-683101-quick-woosh.ogg" by florianreichelt via Freesound (CC0; credit optional) (https://freesound.org/people/florianreichelt/sounds/683101/), CC0 1.0
+
+Fonts (embedded in the renders): Anton, Crimson Text, Anonymous Pro, Inter — all SIL Open Font License.
