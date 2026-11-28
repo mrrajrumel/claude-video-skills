@@ -1,11 +1,26 @@
 {
-  "name": "claude-video-skills",
-  "displayName": "Claude Video Skills",
-  "description": "35 skills for video work: yt-dlp, Whisper, FFmpeg, reels and shorts, Three.js, HyperFrames and motion graphics. Curated by Rumel Ahmed; each skill credited to its original author.",
-  "version": "1.0.0",
-  "author": { "name": "Rumel Ahmed", "url": "https://github.com/mrrajrumel" },
+  "name": "video-creator-skills",
+  "displayName": "Video Creator Skills",
+  "description": "35 video skills in one install: yt-dlp, Whisper, FFmpeg, reels and shorts, Three.js, HyperFrames and motion graphics. Curated by Rumel Ahmed; each skill credited to its original author.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Rumel Ahmed",
+    "url": "https://github.com/mrrajrumel"
+  },
   "homepage": "https://github.com/mrrajrumel/claude-video-skills",
   "repository": "https://github.com/mrrajrumel/claude-video-skills",
   "license": "MIT (collection files); skills keep their original licences",
-  "keywords": ["video", "ffmpeg", "yt-dlp", "whisper", "threejs", "hyperframes", "motion-graphics", "reels", "shorts", "skills"]
+  "keywords": [
+    "video",
+    "ffmpeg",
+    "yt-dlp",
+    "whisper",
+    "threejs",
+    "hyperframes",
+    "motion-graphics",
+    "reels",
+    "shorts",
+    "skills"
+  ],
+  "icon": ".claude-plugin/icon.png"
 }

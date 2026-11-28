@@ -96,11 +96,20 @@ bash install.sh --uninstall          # remove them again
 <details>
 <summary><b>Option 3 · Claude Code plugin</b></summary>
 
+In Claude Code:
+
 ```text
 /plugin marketplace add mrrajrumel/claude-video-skills
-/plugin install claude-video-skills@claude-video-skills
+/plugin install video-creator-skills@rumel-video-skills
 ```
 
+On Claude Code 2.1.275 or later you can do it in one step:
+
+```text
+/plugin install video-creator-skills --marketplace mrrajrumel/claude-video-skills
+```
+
+The plugin is named `video-creator-skills` because Claude Code reserves plugin names that start with `claude-`. Its skills show up as `video-creator-skills:<skill>`.
 </details>
 
 <details>
