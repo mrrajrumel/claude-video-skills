@@ -52,7 +52,7 @@ sys.path.insert(0, os.path.join(SKILL, "scripts", "lib"))
 import facereel as FR  # noqa: E402
 from facereel import BuildError, esc, norm, r3  # noqa: E402,F401
 
-HOUSE = json.load(open(os.path.join(HERE, "house.json")))
+HOUSE = json.load(open(os.path.join(HERE, "house.json"), encoding="utf-8"))
 PAL, GEO, BUD = HOUSE["palette"], HOUSE["geometry"], HOUSE["budgets"]
 INK, PAGE, CAPTION = PAL["ink"], PAL["page"], PAL["caption"]
 G0, G1, G2 = PAL["line_art"]
@@ -464,13 +464,13 @@ class ProductPage(FR.Reel):
     def _metrics(self):
         p = os.path.join(self.P, "build", "metrics.json")
         need = sorted({f"{fam}|{wt}" for fam, wt, _, _ in VOICE.values()})
-        met = json.load(open(p)) if os.path.exists(p) else {}
+        met = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
         miss = [k for k in need if k not in met]
         if miss:
             if not os.path.exists(GHOST_PY):
                 raise BuildError(f"build/metrics.json lacks {miss} and {GHOST_PY} is missing (bash scripts/setup_captions.sh)")
             subprocess.run([GHOST_PY, os.path.join(HERE, "fontwidths.py"), p, *miss], check=True)
-            met = json.load(open(p))
+            met = json.load(open(p, encoding="utf-8"))
         return met
 
     def tw(self, text, fam, wt, size):
@@ -564,7 +564,7 @@ class ProductPage(FR.Reel):
             f = self._face_files.get(plate)
             if not f:
                 raise BuildError(f"no face file for {plate}: pass faces={{'{plate}': 'build/face_<name>.json'}} (scripts/face_track.py on it)")
-            self._faces[plate] = [s for s in json.load(open(os.path.join(self.P, f)))["samples"] if s[1] is not None]
+            self._faces[plate] = [s for s in json.load(open(os.path.join(self.P, f), encoding="utf-8"))["samples"] if s[1] is not None]
         return self._faces[plate]
 
     def full_page(self, sid, a, b, what):
@@ -866,7 +866,7 @@ class ProductPage(FR.Reel):
         self.CSS.append(BASE_CSS)
         body = "\n".join(self.BODY) + "\n" + "\n".join(self._audio())
         self.write_page("\n".join(self.CSS), body, list(fonts))
-        json.dump(self.CAPBOX, open(os.path.join(self.P, "build", "capboxes.json"), "w"))
+        json.dump(self.CAPBOX, open(os.path.join(self.P, "build", "capboxes.json"), "w", encoding="utf-8"))
         m = self.write_side_files(recipe, {"hook_ty": self.hook_ty, "split_ty": self.split_ty, **(extra or {})})
         bad = []
         for what, a_, b_ in self.GUARD:

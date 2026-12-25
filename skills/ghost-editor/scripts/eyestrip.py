@@ -18,7 +18,7 @@ def main():
     ap.add_argument("--step", type=int, default=1); ap.add_argument("--cols", type=int, default=10); ap.add_argument("--out")
     A = ap.parse_args()
     import cv2
-    T, V = matrix(json.load(open(A.facescan)))
+    T, V = matrix(json.load(open(A.facescan, encoding="utf-8")))
     if V.shape[1] < 11: sys.exit("eyestrip needs a facescan with nose / eye-distance columns (facescan.py, 13-column rows)")
     med = np.nanmedian(V, 0)
     cap = cv2.VideoCapture(A.video)

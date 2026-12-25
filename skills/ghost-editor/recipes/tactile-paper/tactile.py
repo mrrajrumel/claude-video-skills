@@ -51,7 +51,7 @@ SKILL = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(SKILL, "scripts", "lib"))
 from facereel import Reel, BuildError, r3, W, H, GSAP  # noqa: E402,F401
 
-HOUSE = json.load(open(os.path.join(HERE, "house.json")))
+HOUSE = json.load(open(os.path.join(HERE, "house.json"), encoding="utf-8"))
 PAL = HOUSE["palette"]
 CAP = HOUSE["captions"]
 BUD = HOUSE["budgets"]
@@ -391,7 +391,7 @@ class Tactile(Reel):
         css_fonts = self.font_css(["Inter Tight"])
         cp, lb = CAP, HOUSE["type"]["label_box"]
         picks = "\n".join(f'  <img id="pick-{x["id"]}" src="{x["file"]}" alt="" style="display:none" />' for x in self.inserts)
-        js = open(os.path.join(HERE, "tactile.js")).read()
+        js = open(os.path.join(HERE, "tactile.js"), encoding="utf-8").read()
         return f"""<!doctype html>
 <html lang="{"ru" if self.RU else "en"}">
 <head>
@@ -473,7 +473,7 @@ const D = {json.dumps(data, ensure_ascii=False)};
                 "fontText": " ".join(self._text) + " Aa0",
                 "house": {"marker": PAL["marker"], "sheetShadow": HOUSE["sheet_shadow"], "glShadow": HOUSE["gl_shadow"],
                           "cap": {"size": CAP["size"], "condense": CAP["condense"], "pad": CAP["pad"]}}}
-        open(os.path.join(self.P, "index.html"), "w").write(self._page(data, plate, audio))
+        open(os.path.join(self.P, "index.html"), "w", encoding="utf-8").write(self._page(data, plate, audio))
         m = self.write_side_files("tactile-paper", {"scenes": SC, "keys": named or {}, "captions": caps})
         errs = self._run_guards()
         print(f"tactile: {self.T:.2f} s | face on screen {m['face_on_screen_pct']} % | full screen {m['full_screen_s']} s in {m['full_screens']} "

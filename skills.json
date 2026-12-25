@@ -11,7 +11,7 @@
    "description": "Make a clean 45–90 second product demo video for any software product, rendered from code to MP4 with music. Airy light canvas, short centred lines the camera pushes into, the product's own UI rebuilt and shown up close as it is used, integrations, and a logo close. Use when someone wants a product demo, launch video, feature walkthrough or \"how it works\" video.",
    "short_description": "Makes a clean 45–90 s product demo video from code: the product's UI rebuilt up close, integrations, logo close, music. Use for a product demo, launch or how-it-works video.",
    "app_upload_zip": "dist/app-uploads/explainer-default.zip",
-   "zip_bytes": 11984,
+   "zip_bytes": 11944,
    "files": 3
   },
   {
@@ -20,7 +20,7 @@
    "description": "Make a 10–30 second continuous-shot explainer for any product, rendered from code to MP4 with sound. One hero element travels through the product's workflow laid out as stations on one big canvas; the camera follows it, then pulls out to reveal the whole journey. Use when someone wants an engaging, story-driven, one-take explainer or a loopable product animation.",
    "short_description": "Makes a 10–30 s one-take product explainer from code: one hero element travels the workflow, then the camera reveals it all. Use for a story-driven or loopable product animation.",
    "app_upload_zip": "dist/app-uploads/explainer-engaging.zip",
-   "zip_bytes": 12798,
+   "zip_bytes": 12738,
    "files": 3
   },
   {
@@ -29,7 +29,7 @@
    "description": "Make a 12–20 second high-energy motion-graphics promo for any product, rendered from code to MP4 with synthesised music. Fast beat-locked scene changes, kinetic typography, a shape that carries across every transition, a HUD frame. Use when someone wants a hype reel, teaser, launch sting or showreel-style promo for a product, app or brand.",
    "short_description": "Makes a 12–20 s high-energy motion-graphics promo from code with music: beat-locked cuts, kinetic type. Use for a hype reel, teaser or launch sting for a product or brand.",
    "app_upload_zip": "dist/app-uploads/explainer-high-energy.zip",
-   "zip_bytes": 11730,
+   "zip_bytes": 11702,
    "files": 3
   },
   {
@@ -38,7 +38,7 @@
    "description": "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUFS or ffmpeg, even without saying \"edit\".",
    "short_description": "Edits video and audio with local FFmpeg: cut, join, reframe, captions, overlays, silence removal, loudness, platform exports and checks. Use whenever a video or audio file is involved.",
    "app_upload_zip": "dist/app-uploads/ffmpeg-skill.zip",
-   "zip_bytes": 1051359,
+   "zip_bytes": 1051142,
    "files": 87
   },
   {
@@ -47,7 +47,7 @@
    "description": "ffmpeg recipes and best practices: convert, concatenate, merge, resize, compress, GIF creation, audio extraction, subtitles, optimize for social platforms.",
    "short_description": "ffmpeg recipes and best practices: convert, concatenate, merge, resize, compress, GIF creation, audio extraction, subtitles, optimize for social platforms.",
    "app_upload_zip": "dist/app-uploads/ffmpeg-usage.zip",
-   "zip_bytes": 6443,
+   "zip_bytes": 6444,
    "files": 3
   },
   {
@@ -56,7 +56,7 @@
    "description": "Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com link is not that ask.",
    "short_description": "Brings a Figma design, frame, logo or brand into a HyperFrames video as assets, tokens, components and motion. Use when the person asks to use something from Figma in a video.",
    "app_upload_zip": "dist/app-uploads/figma.zip",
-   "zip_bytes": 10086,
+   "zip_bytes": 10156,
    "files": 4
   },
   {
@@ -65,7 +65,7 @@
    "description": "Turns a raw talking-head phone recording into a finished vertical 1080x1920 reel (Instagram, TikTok, Shorts): best takes, pause trimming, captions, motion scenes, SFX, B-roll, 19 named styles. Not for landscape screen recordings.",
    "short_description": "Turns a raw talking-head phone recording into a finished vertical 1080x1920 reel: best takes, pause trimming, captions, motion, SFX, B-roll. Not for landscape screen recordings.",
    "app_upload_zip": "dist/app-uploads/ghost-editor.zip",
-   "zip_bytes": 12591334,
+   "zip_bytes": 12367067,
    "files": 369
   },
   {
@@ -74,7 +74,7 @@
    "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
    "short_description": "Read first to make, edit or render any video with HyperFrames (HTML rendered to video): launch films, explainers, charts, maps, vertical clips, titles, captions and overlays.",
    "app_upload_zip": "dist/app-uploads/hyperframes.zip",
-   "zip_bytes": 448438,
+   "zip_bytes": 449055,
    "files": 82
   },
   {
@@ -83,7 +83,7 @@
    "description": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
    "short_description": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
    "app_upload_zip": "dist/app-uploads/hyperframes-cli.zip",
-   "zip_bytes": 54633,
+   "zip_bytes": 54984,
    "files": 15
   },
   {
@@ -92,7 +92,7 @@
    "description": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
    "short_description": "About 450 ready-made HyperFrames blocks: transitions, overlays, titles, kinetic type, captions, charts, maps, 3D. Use before hand-building any named visual effect in a HyperFrames video.",
    "app_upload_zip": "dist/app-uploads/hyperframes-registry.zip",
-   "zip_bytes": 39792,
+   "zip_bytes": 40043,
    "files": 14
   },
   {
@@ -101,7 +101,7 @@
    "description": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden.",
    "short_description": "Gets or makes media for a HyperFrames video: music, SFX, images, icons, voiceover, avatars, transcripts, cutouts, colour grades. Also fixes footage that looks dark, flat or dull.",
    "app_upload_zip": "dist/app-uploads/media-use.zip",
-   "zip_bytes": 1501022,
+   "zip_bytes": 1501938,
    "files": 132
   },
   {
@@ -110,7 +110,7 @@
    "description": "Turn a talking-head video and its transcript into motion-graphic B-roll timed to the speaker's words, in a continuous one-shape style (one element that morphs and never cuts, driven by a cursor, spring motion). Use when someone gives a video (and ideally a transcript) and asks for motion graphics, B-roll, animated cutaways or overlays.",
    "short_description": "Turns a talking-head video and transcript into motion-graphic B-roll timed to the speaker's words, one morphing shape. Use for motion graphics, B-roll, animated cutaways or overlays.",
    "app_upload_zip": "dist/app-uploads/motion-broll.zip",
-   "zip_bytes": 167413,
+   "zip_bytes": 167205,
    "files": 26
   },
   {
@@ -119,7 +119,7 @@
    "description": "Plan, direct and produce code-drawn 2D/3D motion graphics and edited videos (reels, hooks, SaaS/product explainers, talking-head edits) locally: references + story, an ElevenLabs VO script, then build, preview and render. Use when the user asks to make, edit, animate, caption, voice or sound-design a video.",
    "short_description": "Plans and produces code-drawn 2D/3D motion graphics and edited videos (reels, hooks, explainers) with a voiceover script. Use to make, edit, animate, caption or sound-design a video.",
    "app_upload_zip": "dist/app-uploads/motion-video-director.zip",
-   "zip_bytes": 1311,
+   "zip_bytes": 1323,
    "files": 2
   },
   {
@@ -128,7 +128,7 @@
    "description": "Separate a person, product or hand from the background in a video, on the user's own computer with SAM 2. Scans the machine first to pick the right model size, then outputs the same video with the separated subject highlighted in green, plus frame-by-frame masks. Use when someone wants to separate, isolate, cut out or rotoscope something in a video.",
    "short_description": "Separates a person, product or hand from the background of a video on your own computer with SAM 2, with frame-by-frame masks. Use to isolate, cut out or rotoscope something.",
    "app_upload_zip": "dist/app-uploads/object-separation.zip",
-   "zip_bytes": 6285,
+   "zip_bytes": 6280,
    "files": 3
   },
   {
@@ -137,7 +137,7 @@
    "description": "Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or plain HTML/CSS animation, or renders from Manim, After Effects or Blender. Use to port, convert, migrate or reuse work made with another tool.",
    "short_description": "Ports existing video code or renders (Remotion, Motion Canvas, Lottie, Three.js, p5.js, After Effects, Manim) into HyperFrames, checked frame by frame. Use to convert or migrate.",
    "app_upload_zip": "dist/app-uploads/remotion-to-hyperframes.zip",
-   "zip_bytes": 90745,
+   "zip_bytes": 91029,
    "files": 77
   },
   {
@@ -146,7 +146,7 @@
    "description": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video.",
    "short_description": "Rebuilds any video file as an editable HyperFrames project, checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video.",
    "app_upload_zip": "dist/app-uploads/reverse-any-video.zip",
-   "zip_bytes": 15481,
+   "zip_bytes": 15623,
    "files": 6
   },
   {
@@ -155,7 +155,7 @@
    "description": "Interactive longform-to-shortform video creator: extracts scored, captioned vertical clips (YouTube Shorts, TikTok, Reels) from a long video. Use for \"shorts\", \"short clips\", \"extract clips\", \"reels from video\", \"vertical clips\".",
    "short_description": "Extracts scored, captioned vertical clips (YouTube Shorts, TikTok, Reels) from a long video. Use for shorts, short clips, extracting clips or reels from a video.",
    "app_upload_zip": "dist/app-uploads/shorts.zip",
-   "zip_bytes": 375020,
+   "zip_bytes": 369384,
    "files": 41
   },
   {
@@ -164,7 +164,7 @@
    "description": "Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by hyperframes present - or turn an existing page into one. Use when the person wants a HyperFrames deck or presentation rather than a rendered video.",
    "short_description": "Builds a HyperFrames slideshow to present live, with fragment reveals, hotspots and presenter notes, or turns a page into one. Use for a HyperFrames deck rather than a rendered video.",
    "app_upload_zip": "dist/app-uploads/slideshow.zip",
-   "zip_bytes": 21842,
+   "zip_bytes": 21885,
    "files": 3
   },
   {
@@ -173,7 +173,7 @@
    "description": "Add a measured sound pass to a motion-graphics video (HyperFrames, Remotion, GSAP, Claude Motion or motion-broll): cue list, beat-grid check, real CC0 sound effects per cue, mix to -16 LUFS with true peaks below -4 dBFS, plus 5 timestamps to check by ear. Use when someone wants sound effects or sound design added to a motion-graphics video.",
    "short_description": "Adds a measured sound pass to a motion-graphics video: cue list, real CC0 sound effects per cue, mix to -16 LUFS, 5 timestamps to check by ear. Use to add SFX or sound design.",
    "app_upload_zip": "dist/app-uploads/sound-effects.zip",
-   "zip_bytes": 2294034,
+   "zip_bytes": 2289534,
    "files": 118
   },
   {
@@ -182,7 +182,7 @@
    "description": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic, with HyperFrames. Use for \"an episode of\", \"in the style of\", \"sample this style\". One video to copy is reverse-any-video.",
    "short_description": "Makes a new episode in a proven video style (collage, finance, science, 3D brand, true crime explainer) on your topic with HyperFrames. Use for 'in the style of' or 'an episode of'.",
    "app_upload_zip": "dist/app-uploads/style-sampling.zip",
-   "zip_bytes": 11539,
+   "zip_bytes": 11639,
    "files": 3
   },
   {
@@ -191,7 +191,7 @@
    "description": "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bones, driving morph targets, or mixing and crossfading clips.",
    "short_description": "Three.js keyframe, skeletal and morph-target animation, procedural motion and clip blending. Use when animating objects, playing glTF animations, posing bones or crossfading clips.",
    "app_upload_zip": "dist/app-uploads/threejs-animation.zip",
-   "zip_bytes": 7845,
+   "zip_bytes": 7864,
    "files": 2
   },
   {
@@ -200,7 +200,7 @@
    "description": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. Use when compressing, optimizing or validating 3D models before loading them.",
    "short_description": "Shrinks glTF assets for three.js with gltf-transform: Draco, meshopt, KTX2, WebP/AVIF and the matching loader setup. Use when compressing, optimizing or validating 3D models.",
    "app_upload_zip": "dist/app-uploads/threejs-asset-pipeline.zip",
-   "zip_bytes": 7061,
+   "zip_bytes": 7103,
    "files": 2
   },
   {
@@ -209,7 +209,7 @@
    "description": "Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math and cleanup, on WebGL or with WebGPU and TSL. Use when creating a scene from scratch, configuring a camera or renderer, handling resize, or arranging objects.",
    "short_description": "Three.js scene setup: scenes, cameras, renderer, tone mapping, animation loop, transforms and cleanup. Use when creating a scene, configuring a camera or renderer, or handling resize.",
    "app_upload_zip": "dist/app-uploads/threejs-fundamentals.zip",
-   "zip_bytes": 8759,
+   "zip_bytes": 8775,
    "files": 2
   },
   {
@@ -218,7 +218,7 @@
    "description": "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and TSL. Use when building 3D shapes or text, custom vertex data, custom meshes, instanced meshes, or point clouds.",
    "short_description": "Creating three.js geometry: built-in shapes, 3D text, buffer attributes, merging, instancing, point clouds and lines. Use when building 3D shapes, custom meshes or instanced meshes.",
    "app_upload_zip": "dist/app-uploads/threejs-geometry.zip",
-   "zip_bytes": 8566,
+   "zip_bytes": 8572,
    "files": 2
   },
   {
@@ -227,7 +227,7 @@
    "description": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard input, detecting clicks on 3D objects, adding camera controls, or making scene objects interactive.",
    "short_description": "Three.js picking with raycasting, camera controls, transform gizmos, drag, hover and selection. Use when handling mouse, touch or keyboard input or making 3D objects interactive.",
    "app_upload_zip": "dist/app-uploads/threejs-interaction.zip",
-   "zip_bytes": 7592,
+   "zip_bytes": 7626,
    "files": 2
   },
   {
@@ -236,7 +236,7 @@
    "description": "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fixing shadow acne, setting up image-based lighting, or dimming an environment map.",
    "short_description": "Three.js lights, shadow maps, HDR environment lighting, light probes and lighting performance. Use when adding or tuning lights, fixing shadow acne or setting up image-based lighting.",
    "app_upload_zip": "dist/app-uploads/threejs-lighting.zip",
-   "zip_bytes": 8358,
+   "zip_bytes": 8360,
    "files": 2
   },
   {
@@ -245,7 +245,7 @@
    "description": "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when loading 3D models, textures or environment maps, or managing loading progress, on WebGL or with WebGPU and TSL.",
    "short_description": "Loading three.js assets: glTF with Draco, meshopt and KTX2, textures, HDR/EXR environments, progress, caching and disposal. Use when loading 3D models, textures or environment maps.",
    "app_upload_zip": "dist/app-uploads/threejs-loaders.zip",
-   "zip_bytes": 7478,
+   "zip_bytes": 7481,
    "files": 2
   },
   {
@@ -254,7 +254,7 @@
    "description": "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and the WebGPU node-material and TSL equivalents. Use when styling meshes or tuning material behavior.",
    "short_description": "Choosing and configuring three.js materials: unlit, PBR, toon, point and line, blending, environment response, node materials. Use when styling meshes or tuning material behavior.",
    "app_upload_zip": "dist/app-uploads/threejs-materials.zip",
-   "zip_bytes": 9689,
+   "zip_bytes": 9683,
    "files": 2
   },
   {
@@ -263,7 +263,7 @@
    "description": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, shader stalls and GPU compute for particles, WebGL or WebGPU with TSL. Use when a scene is slow, janks or exceeds memory.",
    "short_description": "Measuring and speeding up three.js: render stats, fewer draw calls via instancing, batching and LOD, shadows, shader stalls. Use when a scene is slow, janks or runs out of memory.",
    "app_upload_zip": "dist/app-uploads/threejs-performance.zip",
-   "zip_bytes": 9705,
+   "zip_bytes": 9719,
    "files": 2
   },
   {
@@ -272,7 +272,7 @@
    "description": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects. Use when adding visual effects, color grading, blur, glow, or screen-space shaders, on WebGL or with WebGPU and TSL.",
    "short_description": "Three.js post-processing: composer passes and the WebGPU/TSL pipeline for bloom, depth of field, ambient occlusion and custom effects. Use for visual effects, grading, blur or glow.",
    "app_upload_zip": "dist/app-uploads/threejs-postprocessing.zip",
-   "zip_bytes": 8193,
+   "zip_bytes": 8217,
    "files": 2
   },
   {
@@ -281,7 +281,7 @@
    "description": "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive performance, on WebGL or with WebGPU and TSL. Use when writing React components that render three.js.",
    "short_description": "Building three.js scenes in React with React Three Fiber and drei: scene graph as JSX, frame loop, hooks, pointer events, performance. Use when writing React components that render 3D.",
    "app_upload_zip": "dist/app-uploads/threejs-react-three-fiber.zip",
-   "zip_bytes": 11783,
+   "zip_bytes": 11799,
    "files": 2
   },
   {
@@ -290,7 +290,7 @@
    "description": "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on WebGPU. Use when writing a shader, a custom material or effect, moving vertices in a shader, or porting GLSL to TSL.",
    "short_description": "Custom GLSL vertex and fragment shaders and their TSL node equivalents: uniforms, varyings, extending materials. Use when writing a shader, a custom material or porting GLSL to TSL.",
    "app_upload_zip": "dist/app-uploads/threejs-shaders.zip",
-   "zip_bytes": 8850,
+   "zip_bytes": 8859,
    "files": 2
   },
   {
@@ -299,7 +299,7 @@
    "description": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images on materials, UV coordinates, cubemaps, render targets or texture optimization; on WebGL or with WebGPU and TSL.",
    "short_description": "Three.js textures: loading, color spaces, UVs, canvas to HDR and KTX2 textures, render targets, texture memory. Use when working with images on materials, cubemaps or texture optimization.",
    "app_upload_zip": "dist/app-uploads/threejs-textures.zip",
-   "zip_bytes": 8212,
+   "zip_bytes": 8229,
    "files": 2
   },
   {
@@ -308,7 +308,7 @@
    "description": "Use when the user wants speech in an audio or video file transcribed, subtitled (SRT/VTT) or translated to English with OpenAI Whisper, from the command line or Python.",
    "short_description": "Use when the user wants speech in an audio or video file transcribed, subtitled (SRT/VTT) or translated to English with OpenAI Whisper, from the command line or Python.",
    "app_upload_zip": "dist/app-uploads/whisper-transcribe.zip",
-   "zip_bytes": 3298,
+   "zip_bytes": 3308,
    "files": 2
   },
   {
@@ -317,7 +317,7 @@
    "description": "Use when the user wants to download video or audio from YouTube or other sites, extract audio, grab subtitles or playlists, or script yt-dlp from the command line or Python.",
    "short_description": "Use when the user wants to download video or audio from YouTube or other sites, extract audio, grab subtitles or playlists, or script yt-dlp from the command line or Python.",
    "app_upload_zip": "dist/app-uploads/yt-dlp.zip",
-   "zip_bytes": 3399,
+   "zip_bytes": 3406,
    "files": 2
   }
  ]

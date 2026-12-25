@@ -37,9 +37,9 @@ ap.add_argument("--alt", action="store_true", help="also build assets/alt.mp4 (w
 ap.add_argument("--facescan", help="facescan.py rows for the tight crop centre (default build/facescan.json)")
 A = ap.parse_args()
 HERE = os.path.abspath(A.project)
-C = json.load(open(os.path.join(HERE, "cut.json")))
+C = json.load(open(os.path.join(HERE, "cut.json"), encoding="utf-8"))
 SRC = os.path.expanduser(C["source"])
-PLAN = json.load(open(os.path.join(HERE, A.plan))) if A.plan else None
+PLAN = json.load(open(os.path.join(HERE, A.plan), encoding="utf-8")) if A.plan else None
 DF = os.path.join(HERE, os.path.expanduser(C["denoised"])) if C.get("denoised") else (PLAN or {}).get("audio") or sys.exit("cut.json needs \"denoised\"")
 FPS = 30
 FRAMINGS = list(dict.fromkeys(C.get("framings", ["wide", "tight"]) + (["alt"] if A.alt else [])))
@@ -76,7 +76,7 @@ TW, TH = int(W4 / C.get("tight", 1.6)) // 2 * 2, int(H4 / C.get("tight", 1.6)) /
 fsp = A.facescan or (os.path.join(HERE, C["facescan"]) if C.get("facescan") else os.path.join(HERE, "build/facescan.json"))
 NOSE = None
 if "eyes" not in C and os.path.exists(fsp):   # median nose over the frames the cut shows (facescan px of a 1080-wide frame)
-    rows = [r for r in json.load(open(fsp)) if r[1] is not None and len(r) > 10 and any(va <= r[0] < vb for _, _, va, vb, _, _ in SEGS)]
+    rows = [r for r in json.load(open(fsp, encoding="utf-8")) if r[1] is not None and len(r) > 10 and any(va <= r[0] < vb for _, _, va, vb, _, _ in SEGS)]
     if rows:
         NOSE = (statistics.median(r[9] for r in rows) * W4 / 1080, statistics.median(r[10] for r in rows) * W4 / 1080)
 if NOSE:   # render_cut.py's crop: nose centred across, at the same relative height as in the full frame
@@ -122,7 +122,7 @@ G = f",{GRADE}" if GRADE else ""
 CROP = f"crop={TW}:{TH}:{TX}:{TY},"
 SC = f"scale=1080:1920:flags=lanczos{G},format=yuv420p"
 sig = lambda name: hashlib.sha1(json.dumps([SRC, sel, SDR, G, CROP if name != "wide" else "", tight_on if name == "alt" else ""]).encode()).hexdigest()
-stp = os.path.join(HERE, "build/plates.json"); stamps = json.load(open(stp)) if os.path.exists(stp) else {}
+stp = os.path.join(HERE, "build/plates.json"); stamps = json.load(open(stp, encoding="utf-8")) if os.path.exists(stp) else {}
 todo = [n for n in FRAMINGS if not (os.path.exists(os.path.join(HERE, f"assets/{n}.mp4")) and stamps.get(n) == sig(n))]
 if todo:
     br = {"wide": 1, "tight": 1, "alt": 2}; nb = sum(br[n] for n in todo); fc = [f"[0:v]{SDR}fps={FPS},select='{sel}',setpts=N/{FPS}/TB,split={nb}" + "".join(f"[b{i}]" for i in range(nb))]
@@ -138,7 +138,7 @@ if todo:
                  "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart",
                  os.path.join(HERE, f"assets/{n}.mp4")]
     run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-an", "-filter_complex", ";".join(fc)] + outs)
-    stamps.update({n: sig(n) for n in todo}); json.dump(stamps, open(stp, "w"), indent=1)
+    stamps.update({n: sig(n) for n in todo}); json.dump(stamps, open(stp, "w", encoding="utf-8"), indent=1)
 
 # --- voice: the same snapped ranges from the denoised track, sample-exact, 15 ms fades at joins
 SR = 48000
@@ -152,7 +152,7 @@ for i, (a, b, *_) in enumerate(SEGS):
          f"afade=t=in:d=0.015,afade=t=out:st={d - 0.015:.6f}:d=0.015", "-ar", str(SR), "-ac", "1", p])
     parts.append(p)
 lst = os.path.join(HERE, "build/segs/v.txt")
-open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+open(lst, "w", encoding="utf-8").write("".join(f"file '{p}'\n" for p in parts))
 raw = os.path.join(HERE, "build/voice_raw.wav")
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af",
      "highpass=f=70,equalizer=f=180:t=q:w=1.2:g=2.5,equalizer=f=3200:t=q:w=1.5:g=1", raw])
@@ -171,7 +171,7 @@ for i, (a, b, va, vb, note, same) in enumerate(SEGS):
                "frames": FRAMES[i], "note": note, "va": round(va, 4), "vb": round(vb, 4), "vstart": round(starts[i] / FPS, 4),
                "same": same, "shot": "tight" if SHOT[i] else "wide"})
     acc += FRAMES[i]
-json.dump(mp, open(os.path.join(HERE, "build/edl_map.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(mp, open(os.path.join(HERE, "build/edl_map.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 # --- check: the picture and the voice have the same length (the lip-sync regression check)

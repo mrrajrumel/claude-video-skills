@@ -163,7 +163,7 @@ def main():
     # everything needed to rebuild this entry from its source (library_restore.py)
     meta["args"] = {k: v for k, v in {"in": a.t_in, "out": a.t_out, "key": a.key, "similarity": a.similarity, "w": a.w,
                                       "crop": a.crop, "no_audio": a.no_audio}.items() if v not in (None, False)}
-    json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=2)
+    json.dump(meta, open(os.path.join(out, "meta.json"), "w", encoding="utf-8"), indent=2)
     print(json.dumps(meta, indent=2))
     print(f"\nlook at {os.path.join(out, 'preview.png')} (magenta = transparent) before using it")
 

@@ -93,7 +93,7 @@ def media_py():
 
 def run(cmd, log=None, cwd=None):
     if log:
-        with open(log, "a") as f:
+        with open(log, "a", encoding="utf-8") as f:
             f.write(f"\n$ {' '.join(cmd)}\n")
             f.flush()
             return subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=cwd).returncode
@@ -116,7 +116,7 @@ def reel_of(r):
         j = os.path.join(d, "intake.json")
         if os.path.exists(j):
             try:
-                return json.load(open(j)).get("reel") or os.path.basename(d)
+                return json.load(open(j, encoding="utf-8")).get("reel") or os.path.basename(d)
             except (OSError, json.JSONDecodeError):
                 return os.path.basename(d)
         d = os.path.dirname(d)
@@ -161,7 +161,7 @@ def reels_from(a):
     """the reels to work on: the manifest's, else one per project argument; CLI flags fill what is missing"""
     top, items = {}, []
     if a.batch:
-        man = json.load(open(os.path.expanduser(a.batch)))
+        man = json.load(open(os.path.expanduser(a.batch), encoding="utf-8"))
         top = {k: v for k, v in man.items() if k != "reels"}
         items = man["reels"]
     items += [{"project": p} for p in a.projects]
@@ -281,7 +281,7 @@ def nomusic(r):
         open(comp, "w", encoding="utf-8").write(html)
         cmd = hf("render", "--quality", "draft", "--fps", "1", "--workers", str(r.get("workers", 4)), "--sdr", "--quiet",
                  "-c", os.path.basename(comp), "-o", tmp, ".")
-        with open(log, "a") as lf:
+        with open(log, "a", encoding="utf-8") as lf:
             lf.write(f"\n$ {' '.join(cmd)}\n")
             lf.flush()
             ok = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=r["project"], env=env).returncode == 0
@@ -320,7 +320,7 @@ def qa(r):
 def current(rep, f):
     """the report exists and is about this file as it is now (a re-render makes it stale)"""
     try:
-        d = json.load(open(rep))
+        d = json.load(open(rep, encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return False
     return d.get("render") == os.path.abspath(f) and abs(d.get("render_mtime", 0) - os.path.getmtime(f)) < 1e-3
@@ -329,7 +329,7 @@ def current(rep, f):
 def summary(rep):
     """one line: stream facts, loudness, the failing and warning checks with their values"""
     try:
-        d = json.load(open(rep))
+        d = json.load(open(rep, encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         return f"no report ({e})"
     fx = d.get("facts", {})
@@ -340,7 +340,7 @@ def summary(rep):
 
 def hard_fails(rep):
     try:
-        return [c["id"] for c in json.load(open(rep))["checks"] if c["status"] == "fail" and c["id"] in HARD]
+        return [c["id"] for c in json.load(open(rep, encoding="utf-8"))["checks"] if c["status"] == "fail" and c["id"] in HARD]
     except (OSError, json.JSONDecodeError, KeyError):
         return None
 
@@ -429,7 +429,7 @@ def deliver(reels, allow, dry):
         d0, d1 = duration(src), duration(dst)
         if abs(d0 - d1) > 0.05:
             raise SystemExit(f"duration changed {dst}: {d0} -> {d1}")
-        with open(os.path.join(content, "_moves.tsv"), "a") as f:
+        with open(os.path.join(content, "_moves.tsv"), "a", encoding="utf-8") as f:
             f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')}\treel-final\t{socket.gethostname().split('.')[0]}\t{src}\t{dst}\t{md5(dst)}\t{os.path.getsize(dst)}\n")
         print(f"delivered {r['name']}: {before} -> {i} LUFS, TP {tp} dBFS, {d1:.2f} s, {os.path.getsize(dst) // 2**20} MB"
               + (f" (hard fail allowed: {hard}, {why})" if hard else "") + f" -> {dst}")
@@ -460,7 +460,7 @@ def deliver_nomusic(r, dst, content, dry):
     d0, d1 = duration(dst), duration(nd)
     if abs(d0 - d1) > 0.05:
         raise SystemExit(f"no-music duration {d1} s != final {d0} s: {nd}")
-    with open(os.path.join(content, "_moves.tsv"), "a") as f:
+    with open(os.path.join(content, "_moves.tsv"), "a", encoding="utf-8") as f:
         f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')}\treel-final\t{socket.gethostname().split('.')[0]}\t{src}\t{nd}\t{md5(nd)}\t{os.path.getsize(nd)}\n")
     ledger("deliver", r, file=nd, value=i, note=f"no music, TP {tp}")
     r["no_music_file"] = os.path.relpath(nd, content)
@@ -470,7 +470,7 @@ def deliver_nomusic(r, dst, content, dry):
 @contextlib.contextmanager
 def tracker_lock(content):
     """the lock every tracker writer takes (this file and any other tool of yours that writes TRACKER.csv)"""
-    f = open(os.path.join(content, ".tracker.lock"), "a")
+    f = open(os.path.join(content, ".tracker.lock"), "a", encoding="utf-8")
     t0 = time.time()
     while True:
         try:

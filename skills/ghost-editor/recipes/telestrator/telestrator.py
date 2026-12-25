@@ -786,18 +786,18 @@ video.full {{ object-fit: cover; }}
 """ + "\n".join(self.H) + "\n" + pk + "\n" + "\n".join(aud) + (
             '\n<script>\nwindow.__timelines = window.__timelines || {};\nconst tl = gsap.timeline({ paused: true });\n'
             + "\n".join(self.JS) + f'\ntl.set({{}}, {{}}, {DUR:.2f});\nwindow.__timelines["main"] = tl;\n</script>\n</div>\n</body>\n</html>\n')
-        open(f"{P}/index.html", "w").write(html)
+        open(f"{P}/index.html", "w", encoding="utf-8").write(html)
         shots = [{"t0": a, "t1": b} for _, a, b in sorted(self.SECTIONS, key=lambda s: s[1])]
         json.dump({"fps": FPS, "beats": sorted(self.BEATS, key=lambda b: b["t0"]), "shots": shots,
                    "texts": [{"t0": round(a, 3), "t1": round(b, 3), "text": x} for a, b, x in sorted(self.TEXTS)]},
-                  open(f"{P}/build/beats.json", "w"), indent=1, ensure_ascii=False)
+                  open(f"{P}/build/beats.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         # face coverage: live = not inside a board section
         boards = self.BOARDS
         board_s = sum(b - a for a, b in boards)
         lines = [f"face on screen (live, frozen or split): {DUR - board_s:.2f} s of {DUR:.2f} s = {100*(DUR-board_s)/DUR:.1f} %",
                  f"freezes: {sum(1 for f in self.FACE if f[2] == 'freeze')} + split {sum(1 for f in self.FACE if f[2] == 'split')}; "
                  f"boards: {len(boards)}; wipes: {len(self.WIPES)}; sfx: {len(self.SFX)}; texts: {len(self.TEXTS)}; html {len(html)//1024} KB"]
-        open(f"{P}/build/coverage.txt", "w").write("\n".join(lines) + "\n")
+        open(f"{P}/build/coverage.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("\n".join(lines))
         return lines
 

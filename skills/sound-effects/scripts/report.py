@@ -24,4 +24,4 @@ def write(out,placed,video,lufs,peak):
 <script>function seek(t){{const v=document.getElementById('v');v.currentTime=Math.max(0,t-0.5);v.play()}}
 function dl(){{const s={{}};document.querySelectorAll('input[type=radio]:checked').forEach(i=>{{if(i.value)s[i.name.slice(1)]=i.value}});
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,1)],{{type:'application/json'}}));a.download='swaps.json';a.click()}}</script>'''
-  open(os.path.join(out,'report.html'),'w').write(doc)
+  open(os.path.join(out,'report.html'),'w', encoding="utf-8").write(doc)

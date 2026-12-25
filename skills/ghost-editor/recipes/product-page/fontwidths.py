@@ -41,13 +41,13 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     dst = sys.argv[1]
-    res = json.load(open(dst)) if os.path.exists(dst) else {}
+    res = json.load(open(dst, encoding="utf-8")) if os.path.exists(dst) else {}
     for key in sys.argv[2:]:
         if key not in res:
             res[key] = table(key)
             print(f"{key}: {len(res[key])} chars")
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
-    json.dump(res, open(dst, "w"), ensure_ascii=False)
+    json.dump(res, open(dst, "w", encoding="utf-8"), ensure_ascii=False)
 
 
 if __name__ == "__main__":

@@ -120,16 +120,16 @@ def main():
         f = upload(cl, small_copy(A.video, td) if A.cmd == "attempts" else A.video)
     print("uploaded", f.name, flush=True)
     if A.cmd == "attempts":
-        text = generate(cl, types, [f, ATTEMPTS.format(script=open(A.script).read())], minlen=1500)
+        text = generate(cl, types, [f, ATTEMPTS.format(script=open(A.script, encoding="utf-8").read())], minlen=1500)
     elif A.cmd == "gaze":   # dense visual audit: the video sampled at 5 fps instead of the default 1 fps
         part = types.Part(file_data=types.FileData(file_uri=f.uri, mime_type=f.mime_type), video_metadata=types.VideoMetadata(fps=5))
         text = generate(cl, types, [types.Content(parts=[part, types.Part(text=GAZE)])], minlen=30, temperature=0.1, max_tokens=30000)
     elif A.cmd == "audit":
         text = generate(cl, types, [f, AUDIT], minlen=200)
     else:
-        text = generate(cl, types, [f, open(A.prompt).read()], minlen=50)
+        text = generate(cl, types, [f, open(A.prompt, encoding="utf-8").read()], minlen=50)
     os.makedirs(os.path.dirname(os.path.abspath(A.out)), exist_ok=True)
-    open(A.out, "w").write(text); print(f"wrote {A.out} ({len(text)} chars)")
+    open(A.out, "w", encoding="utf-8").write(text); print(f"wrote {A.out} ({len(text)} chars)")
 
 
 if __name__ == "__main__":

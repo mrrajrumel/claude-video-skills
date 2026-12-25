@@ -223,7 +223,7 @@ def write_cube(path, p, transfer=None, n=None):
     b, gg, r = np.meshgrid(g, g, g, indexing="ij")          # .cube order: R fastest, then G, then B
     rgb = np.stack([r, gg, b], -1).reshape(-1, 3)
     out = transform(rgb, p, transfer)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(f"TITLE \"ghost-editor conform\"\nLUT_3D_SIZE {n}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n")
         np.savetxt(f, out, fmt="%.6f")
     return path
@@ -321,7 +321,7 @@ def plate_stats(path, n=12, cache=True):
     side = path + ".gradestats.json"
     key = f"{os.path.getsize(path)}:{os.path.getmtime(path):.0f}"
     if cache and os.path.exists(side):
-        j = json.load(open(side))
+        j = json.load(open(side, encoding="utf-8"))
         if j.get("key") == key:
             return j["stats"]
     info = probe(path)
@@ -331,7 +331,7 @@ def plate_stats(path, n=12, cache=True):
     st = median_stats([frame_stats(_bgr8(hdr_to_sdr(f, tr) if tr else f)) for f in fr])
     if cache:
         try:
-            json.dump({"key": key, "stats": st}, open(side, "w"))
+            json.dump({"key": key, "stats": st}, open(side, "w", encoding="utf-8"))
         except OSError:
             pass
     return st

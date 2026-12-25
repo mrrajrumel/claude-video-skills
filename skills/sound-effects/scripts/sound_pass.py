@@ -4,7 +4,8 @@ Approach credit: Vox (@Voxyz_ai), x.com/Voxyz_ai/status/2109358372873183564
 Usage: sound_pass.py --video silent.mp4 --cues cues.json --music track.mp3 --manifest ../sfx/manifest.json --out outdir
 Needs ffmpeg, python libs: librosa soundfile numpy scipy matplotlib.
 """
-import argparse,json,os,re,subprocess,random
+import argparse,json,os,re,subprocess,sys,random,tempfile
+from fractions import Fraction
 import numpy as np,librosa,soundfile as sf
 from scipy.signal import butter,sosfiltfilt,find_peaks
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -19,10 +20,12 @@ ap.add_argument('--seed',type=int,default=7)
 ap.add_argument('--swaps',default=None,help='swaps.json from report.html: {cue_index: file|runtime_url|"auto"}')
 A=ap.parse_args(); os.makedirs(A.out,exist_ok=True); os.makedirs(f'{A.out}/checks',exist_ok=True)
 random.seed(A.seed)
-run=lambda c:subprocess.run(c,capture_output=True,text=True)
+if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
+run=lambda c:subprocess.run(c,capture_output=True,text=True,encoding='utf-8',errors='replace')
+TMP=tempfile.TemporaryDirectory(); tmp=lambda n:os.path.join(TMP.name,n)
 dur=float(run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',A.video]).stdout)
-fps=eval(run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=r_frame_rate','-of','csv=p=0',A.video]).stdout.strip())
-cues=json.load(open(A.cues)); man=json.load(open(A.manifest)); base=os.path.dirname(os.path.abspath(A.manifest))
+fps=float(Fraction(run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=r_frame_rate','-of','csv=p=0',A.video]).stdout.strip().rstrip(',')))
+cues=json.load(open(A.cues, encoding="utf-8")); man=json.load(open(A.manifest, encoding="utf-8")); base=os.path.dirname(os.path.abspath(A.manifest))
 log=[]
 # 1. beat grid + sub-120Hz check
 y,_=librosa.load(A.music,sr=SR,mono=True)
@@ -46,6 +49,8 @@ best=None
 for s in np.arange(0,min(period*8,len(y)/SR-dur),0.005):
   e=sum(min(abs((grid-s)-t)) for t in hard)
   if best is None or e<best[0]: best=(e,s)
+if best is None:
+  best=(0,0.0); log.append('WARNING: the music is shorter than the video (or has no detectable beat), so it starts at 0 and may end early. Use a longer track.')
 mstart=float(best[1]); vgrid=grid-mstart
 resid={t:float(min(abs(vgrid-t))) for t in hard}
 log.append(f"Music starts {mstart:.3f}s into the track. Cut-to-beat error: "+', '.join(f'{t:.2f}s={r*1000:.0f}ms' for t,r in resid.items()))
@@ -72,7 +77,7 @@ def alts(cat):
   out=[]
   for c in man.get('alt_categories',{}).get(cat,[cat]): out+=lib.get(c,[])
   return out
-swaps=json.load(open(A.swaps)) if A.swaps else {}
+swaps=json.load(open(A.swaps, encoding="utf-8")) if A.swaps else {}
 def pick(cat,want=None,idx=None):
   sw=swaps.get(str(idx))
   pool=alts(cat)
@@ -122,12 +127,12 @@ for it in range(10):
 Im,Pm=measure(f'{A.out}/after.mp4',mono=True)
 log.append(f"FINAL after.mp4: {I:.1f} LUFS integrated, true peak {P:.1f} dBFS. Mono downmix: {Im:.1f} LUFS, peak {Pm:.1f} dBFS.")
 # 5. proof: frames before/after each cue + waveform window
-run(['ffmpeg','-y','-v','error','-i',f'{A.out}/after.mp4','-ac','1','-ar',str(SR),'/tmp/after_audio.wav']); au,_=librosa.load('/tmp/after_audio.wav',sr=SR,mono=True)
+run(['ffmpeg','-y','-v','error','-i',f'{A.out}/after.mp4','-ac','1','-ar',str(SR),tmp('after_audio.wav')]); au,_=librosa.load(tmp('after_audio.wav'),sr=SR,mono=True)
 for k,c in enumerate(placed):
   for tag,dt in (('a',-0.1),('b',0.15)):
-    run(['ffmpeg','-y','-v','error','-ss',f"{max(0,c['t']+dt):.3f}",'-i',f'{A.out}/after.mp4','-frames:v','1','-vf','scale=320:-1',f'/tmp/cue{k}{tag}.png'])
+    run(['ffmpeg','-y','-v','error','-ss',f"{max(0,c['t']+dt):.3f}",'-i',f'{A.out}/after.mp4','-frames:v','1','-vf','scale=320:-1',tmp(f'cue{k}{tag}.png')])
   fig,ax=plt.subplots(1,3,figsize=(12,2.6),gridspec_kw={'width_ratios':[1,1,2]})
-  for j,tag in enumerate('ab'): ax[j].imshow(plt.imread(f'/tmp/cue{k}{tag}.png')); ax[j].axis('off'); ax[j].set_title(('before ' if tag=='a' else 'after ')+'cue')
+  for j,tag in enumerate('ab'): ax[j].imshow(plt.imread(tmp(f'cue{k}{tag}.png'))); ax[j].axis('off'); ax[j].set_title(('before ' if tag=='a' else 'after ')+'cue')
   s0=max(0,c['t']-0.5); s1=min(dur,c['t']+0.8); seg=au[int(s0*SR):int(s1*SR)]
   ax[2].plot(np.linspace(s0,s1,len(seg)),seg,lw=.4); ax[2].axvline(c['t'],color='r'); ax[2].set_title(f"cue {k} @ {c['t']:.2f}s {c['type']} <- {os.path.basename(c['sfx'])}",fontsize=8)
   plt.tight_layout(); plt.savefig(f"{A.out}/checks/cue-{k:02d}.png",dpi=80); plt.close()
@@ -151,7 +156,7 @@ for c in placed:
   ok,name,who,lic,url,line=credit_line(c); seen[c['sfx']]=line
   if not ok: unknown.append(f'"{name}" by {who} ({url or "no source link"}): licence "{lic}" is not a known free licence')
 music_line=(f"{A.music_source or os.path.basename(A.music)}, {A.music_license}" if A.music_license else f"{A.music_source or os.path.basename(A.music)} - LICENCE NOT CONFIRMED, add the track, artist and licence before publishing")
-open(f'{A.out}/CREDITS.txt','w').write('Sound effects\n'+'\n'.join(seen.values())+'\n\nMusic\n'+music_line+'\n')
+open(f'{A.out}/CREDITS.txt','w', encoding="utf-8").write('Sound effects\n'+'\n'.join(seen.values())+'\n\nMusic\n'+music_line+'\n')
 lic_report=(["All sound effects have a known free licence (CC0 or Mixkit Free License). Sources can change their terms; check the source pages now and then."] if not unknown else ["UNKNOWN LICENCES, do not publish until checked:"]+['  '+u for u in unknown])+[("Music licence: "+A.music_license) if A.music_license else "Music licence: NOT CONFIRMED. Ask the user where the track is from and what licence it has."]
 # use case against the known limits of the sources (Claude still checks each source's current page, SKILL.md step 0)
 uc=(A.use_case or '').lower(); conflicts=[]
@@ -165,5 +170,5 @@ lic_report.append(('Use case: '+A.use_case+(' - CONFLICT: '+' '.join(conflicts) 
 risk=sorted(placed,key=lambda c:-(resid.get(c['t'],0)*10+{'typing':.5,'build_up':.4,'reveal':.3,'scene_cut':.2}.get(c['type'],0)))[:5]
 ts=[f"{c['t']:.2f}s ({c['type']}: {c['desc']}) - check {'beat sync' if c['t'] in resid else 'level/feel'}" for c in sorted(risk,key=lambda c:c['t'])]
 rep=["# SOUND.md (generated by sound_pass.py)","Approach: Vox (@Voxyz_ai) sound pass. Claude can't hear, so everything below is measured.","",f"Music: {music_line}","","## Licences"]+['- '+l for l in lic_report]+["- CREDITS.txt: optional, ready to paste into a YouTube, Instagram or TikTok description. CC0 sounds need no credit; the list doubles as proof of source if a platform flags the audio.","","## Log"]+['- '+l for l in log]+["","## Cues"]+[f"- {c['t']:.2f}s {c['type']} -> {c['sfx']} (start {c['start']}s, {c['gain_db']} dB)" for c in placed]+["","## Check these 5 with headphones"]+['- '+t for t in ts]+["","Not claiming it sounds good: listen to these."]
-open(f'{A.out}/SOUND.md','w').write('\n'.join(rep)); print('\n'.join(rep))
+open(f'{A.out}/SOUND.md','w', encoding="utf-8").write('\n'.join(rep)); print('\n'.join(rep))
 import report; report.write(A.out,placed,A.video,I,P)

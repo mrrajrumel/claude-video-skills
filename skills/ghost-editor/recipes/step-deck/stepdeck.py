@@ -259,7 +259,7 @@ def make_prints(P, spec, seed=7, src="assets/ins", out="assets/prints"):
         paper.save(f"{P}/{out}/{name}.jpg", quality=92)
         L = np.array(paper.convert("L"))[840:1110, 120:960].astype(np.float32)
         stats[name] = {"band_mid_frac": round(float(((L > 32) & (L < 190)).mean()), 3), "card": [card.width, card.height]}
-    json.dump(stats, open(f"{P}/{out}/stats.json", "w"), indent=1)
+    json.dump(stats, open(f"{P}/{out}/stats.json", "w", encoding="utf-8"), indent=1)
     return stats
 
 
@@ -290,7 +290,7 @@ class Deck:
         ensure_fonts(self.P)
         _TTF[0] = ensure_ttf(self.P)
         cp = f"{self.P}/build/crowns.json"
-        self.crowns = json.load(open(cp)) if os.path.exists(cp) else {}
+        self.crowns = json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
         self.H, self.FC, self.FC2, self.JS = [], [], [], []
         self.SECTIONS, self.FACE, self.BEATS, self.SFX = [], [], [], []
         self.cur, self._id, self._n, self._w0 = 0, 0, {}, 0
@@ -406,7 +406,7 @@ class Deck:
     def crown(self, name, t0, t1, plate):
         if name not in self.crowns:
             self.crowns[name] = measure_crown(f"{self.P}/{self.plates_[plate][1]}", t0, t1)
-            json.dump(self.crowns, open(f"{self.P}/build/crowns.json", "w"), indent=1)
+            json.dump(self.crowns, open(f"{self.P}/build/crowns.json", "w", encoding="utf-8"), indent=1)
         return self.crowns[name]
 
     def face(self, name, t0, t1, plate, spec, push=False, fade=True, pushin=False, punch=None, maxw=930):
@@ -936,23 +936,23 @@ video.full {{ object-fit: cover; }}
         html = (head + "\n".join(self.FC + self.FC2) + mid + "\n".join(self.H) + "\n" + "\n".join(aud) +
                 '\n<script>\nwindow.__timelines = window.__timelines || {};\nconst tl = gsap.timeline({ paused: true });\n' +
                 "\n".join(self.JS) + f'\ntl.set({{}}, {{}}, {DUR:.2f});\nwindow.__timelines["main"] = tl;\n</script>\n</div>\n</body>\n</html>\n')
-        open(f"{P}/index.html", "w").write(html)
+        open(f"{P}/index.html", "w", encoding="utf-8").write(html)
         # beats (snap.py beats / finals) + face coverage against the look-aways
         shots = [{"t0": a, "t1": b} for _, a, b in sorted(self.SECTIONS, key=lambda s: s[1])]
-        json.dump({"fps": FPS, "beats": self.BEATS, "shots": shots}, open(f"{P}/build/beats.json", "w"), indent=1)
+        json.dump({"fps": FPS, "beats": self.BEATS, "shots": shots}, open(f"{P}/build/beats.json", "w", encoding="utf-8"), indent=1)
         face_at = lambda t: any(a <= t < b for a, b, _ in self.FACE)
         face_s = sum(b - a for a, b, _ in self.FACE)
         lines = [f"face on screen: {face_s:.2f} s of {DUR:.2f} s = {100*face_s/DUR:.1f} %"]
         cw = f"{P}/build/cover_windows.json"
         bad = []
-        for a, b in (json.load(open(cw)) if os.path.exists(cw) else []):
+        for a, b in (json.load(open(cw, encoding="utf-8")) if os.path.exists(cw) else []):
             ts = [a + i * F1 for i in range(int((b - a) * FPS) + 1)]
             vis = [t for t in ts if t >= 0 and face_at(t)]
             if vis:
                 bad.append((a, b, round(vis[0], 3), round(vis[-1], 3)))
         lines.append(f"cover windows with the face visible: {bad}")
         lines.append(f"display words placed: {self.cur}/{len(self.W)}; sections: {len(self.SECTIONS)}; sfx: {len(self.SFX)}; html {len(html)//1024} KB")
-        open(f"{P}/build/coverage.txt", "w").write("\n".join(lines) + "\n")
+        open(f"{P}/build/coverage.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("\n".join(lines))
         return lines
 

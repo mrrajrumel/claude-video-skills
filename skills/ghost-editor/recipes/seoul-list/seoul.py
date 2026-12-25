@@ -87,11 +87,11 @@ def setup(project, cut=None, tag=None, clip=None):
         sh(["ffmpeg", "-v", "error", "-y", "-i", plate, "-an", "-vf", "tpad=stop_mode=clone:stop_duration=1.0", "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-g", "30",
             "-keyint_min", "30", "-bf", "2", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
             "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", face])
-        open(face + ".held", "w").write("plate_alt + 1.0 s cloned last frame, 1 s keyframes, no grade")
+        open(face + ".held", "w", encoding="utf-8").write("plate_alt + 1.0 s cloned last frame, 1 s keyframes, no grade")
     wsrc = _first(f"{cut}/build", "words.cut.json", "words.json")
     if os.path.abspath(wsrc) != os.path.abspath(f"{P}/build/words.json"):
         shutil.copy(wsrc, f"{P}/build/words.json")
-    ws = [w for s in json.load(open(wsrc))["segments"] for w in s["words"]]
+    ws = [w for s in json.load(open(wsrc, encoding="utf-8"))["segments"] for w in s["words"]]
     G["words"] = [{"w": w["word"].strip(), "n": norm(w["word"]), "s": w["start"], "e": w["end"]} for w in ws]
     G["plate_frames"] = int(round(float(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", face]).stdout) * FPS))
     vsrc = f"{cut}/assets/voice.wav"
@@ -125,14 +125,14 @@ def fr(t):
 
 
 def _side(path):
-    return json.load(open(path + ".json")) if os.path.exists(path + ".json") else {}
+    return json.load(open(path + ".json", encoding="utf-8")) if os.path.exists(path + ".json") else {}
 
 
 def _log(name, kind, src, line, why, used, extra=None):
     meta = {}
     sj = os.path.splitext(src)[0] + ".src.json"
     if os.path.exists(sj):
-        meta = json.load(open(sj))
+        meta = json.load(open(sj, encoding="utf-8"))
     INSERTS.append({"name": name, "kind": kind, "file": used, "src": src, "line": line, "why": why,
                     "source": meta.get("source") or extra.get("source") if extra else meta.get("source"),
                     "url": meta.get("page") or (extra or {}).get("url"), "author": meta.get("author") or (extra or {}).get("author"),
@@ -143,7 +143,7 @@ def _rule_ids():
     """the ids of the B-roll people rules (people-rules.json, or $BROLL_PEOPLE_RULES): the keys broll_vision answers"""
     p = os.environ.get("BROLL_PEOPLE_RULES") or f"{SK}/people-rules.json"
     try:
-        return [r["id"] for r in json.load(open(p)).get("rules", []) if isinstance(r, dict) and r.get("id")]
+        return [r["id"] for r in json.load(open(p, encoding="utf-8")).get("rules", []) if isinstance(r, dict) and r.get("id")]
     except (OSError, ValueError):
         return []
 
@@ -184,7 +184,7 @@ def vid(name, src, tin, dur, line, why, focus="0.5,0.5", crop=None, sat=1.1, ext
         r = sh(cmd)
         s = _side(out)
         s["_key"] = key
-        json.dump(s, open(out + ".json", "w"), ensure_ascii=False, indent=1)
+        json.dump(s, open(out + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     _log(name, "video", src, line, why, out, {**(extra or {}), "in": tin, "dur": dur, "vision": _vision_of(out),
                                              "grade": (s.get("grade") or {}).get("verdict")})
     return name
@@ -224,7 +224,7 @@ def card(name, src, line, why, box=None, size=(1584, 892), sat=1.0, extra=None):
         s = _side(out)
         s["_key"] = key
         s["orig"] = src
-        json.dump(s, open(out + ".json", "w"), ensure_ascii=False, indent=1)
+        json.dump(s, open(out + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     _log(name, "image card", src, line, why, out, {**(extra or {}), "box": box, "vision": _vision_of(out), "grade": (s.get("grade") or {}).get("verdict")})
     return f"stills/{name}.jpg"
 
@@ -242,7 +242,7 @@ def still_clip(name, src, line, why, box=None, dur=3.0, sat=1.1, extra=None):
             "-g", "30", "-pix_fmt", "yuv420p", "-vf", "scale=1080:1920:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
             "-color_trc", "bt709", "-color_range", "tv", out])
     s = _side(f"{G['P']}/{st}")
-    json.dump({**s, "src": src, "kind": "stock", "made_from_still": st}, open(out + ".json", "w"), ensure_ascii=False, indent=1)
+    json.dump({**s, "src": src, "kind": "stock", "made_from_still": st}, open(out + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     INSERTS[-1]["file"] = out
     return name
 
@@ -283,7 +283,7 @@ EXTRA_CSS = """
 def write(spec):
     """spec -> list.json, node build.mjs, then the readability CSS + every still's on-screen window; saves build/inserts_manifest.json"""
     P = G["P"]
-    json.dump(spec, open(f"{P}/list.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(spec, open(f"{P}/list.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     r = subprocess.run(["node", f"{R}/build.mjs", P], capture_output=True, text=True)
     print(r.stdout[-6000:])
     if r.returncode:
@@ -295,7 +295,7 @@ def write(spec):
     # give every still its real on-screen window in the timeline (an id + an opacity set at its start and end, inside the
     # page that already shows / hides it): broll_vision picks and broll_qa match read windows from opacity sets, and
     # build.mjs's pages use visibility, so without this every still was checked against the reel's first words
-    bj = json.load(open(f"{P}/build/beats.json"))
+    bj = json.load(open(f"{P}/build/beats.json", encoding="utf-8"))
     win = {k["id"]: (k["t0"], k["t1"]) for k in bj["beats"]}
     sets, k = [], 0
     for i, b in enumerate(spec["beats"]):
@@ -326,14 +326,14 @@ def write(spec):
     open(f"{P}/index.html", "w", encoding="utf-8").write(html)
     man = {"clip": G["clip"], "tag": TAG, "note": "every stock insert of this reel: source, licence, the line it sits on, why, the vision (people) check",
            "inserts": INSERTS, "refused": REFUSED}
-    json.dump(man, open(f"{G['B']}/inserts_manifest.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(man, open(f"{G['B']}/inserts_manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return P
 
 
 def measure(spec):
     """the speaker's on-screen %, full-screen stock %, cutaways/min from the built beats.json (face base shots minus full-page scenes)"""
     P = G["P"]
-    bj = json.load(open(f"{P}/build/beats.json"))
+    bj = json.load(open(f"{P}/build/beats.json", encoding="utf-8"))
     T = bj["total"]
     n = int(round(T * FPS))
     face = [False] * n
@@ -357,7 +357,7 @@ def measure(spec):
     m = {"total_s": round(T, 2), "face_pct": round(100 * sum(face) / n, 1), "fullscreen_stock_pct": round(100 * sum(stock) / n, 1),
          "pages_pct": round(100 * pages / n, 1), "cutaways": runs, "cutaways_per_min": round(runs / (T / 60), 1),
          "stock_items": len({i["src"] for i in INSERTS})}
-    json.dump(m, open(f"{P}/build/measure.json", "w"), indent=1)
+    json.dump(m, open(f"{P}/build/measure.json", "w", encoding="utf-8"), indent=1)
     print("MEASURE", m)
     return m
 

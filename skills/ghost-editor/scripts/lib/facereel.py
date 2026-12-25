@@ -38,7 +38,7 @@ import subprocess
 import zlib
 
 SKILL = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-X264_THREADS = open(os.path.join(SKILL, "scripts", "X264_THREADS")).read().strip()  # every libx264 encode (scripts/x264.py)
+X264_THREADS = open(os.path.join(SKILL, "scripts", "X264_THREADS"), encoding="utf-8").read().strip()  # every libx264 encode (scripts/x264.py)
 LIB = os.path.join(SKILL, "library")
 FONTS = os.path.join(SKILL, "templates", "fonts")
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
@@ -119,7 +119,7 @@ def head(s):
 
 
 def load_words(path, fixes=None):
-    w = json.load(open(path))
+    w = json.load(open(path, encoding="utf-8"))
     if isinstance(w, dict):
         w = [x for s in w.get("segments", []) for x in s.get("words", [])] if "segments" in w else w.get("words", [])
     fx = {norm(k): v for k, v in (fixes or {}).items()}
@@ -167,10 +167,10 @@ class Reel:
         self.full, self.inserts, self.capoff = [], [], []
         self.face = self._load_face()
         cw = os.path.join(self.P, "build", "cover_windows.json")
-        self.cover = [tuple(map(float, c)) for c in (cover if cover is not None else (json.load(open(cw)) if os.path.exists(cw) else []))]
+        self.cover = [tuple(map(float, c)) for c in (cover if cover is not None else (json.load(open(cw, encoding="utf-8")) if os.path.exists(cw) else []))]
         self.music = music
         self._voice_p95 = None
-        self._sfx_man = json.load(open(os.path.join(LIB, "sfx", "manifest.json")))
+        self._sfx_man = json.load(open(os.path.join(LIB, "sfx", "manifest.json"), encoding="utf-8"))
         self._track = 30
 
     # ---------------------------------------------------------------- files
@@ -302,7 +302,7 @@ class Reel:
 
     def _music(self, id, db=-20.0, duck=-8.0, start=0.0, fade_in=0.6, fade_out=1.2):
         """a bed from library/music, `db` under the voice's -16 LUFS, ducked under every speech island (motion.mjs buildMusic)"""
-        man = json.load(open(os.path.join(LIB, "music", "manifest.json")))
+        man = json.load(open(os.path.join(LIB, "music", "manifest.json"), encoding="utf-8"))
         if id not in man:
             raise BuildError(f"music {id!r} is not in library/music/manifest.json")
         os.makedirs(os.path.join(self.P, "assets", "music"), exist_ok=True)
@@ -340,7 +340,7 @@ class Reel:
         if not os.path.exists(p):
             raise BuildError(f"no build/face.json: run  python3 {SKILL}/scripts/face_track.py {self.rel(self.plate_src)} "
                              f"--out {p}  (on the plate, so its seconds are edit seconds)")
-        f = json.load(open(p))
+        f = json.load(open(p, encoding="utf-8"))
         return [s for s in f["samples"] if len(s) > 4 and s[1] is not None]
 
     def face_box(self, a=0.0, b=None, q=0.0):
@@ -460,7 +460,7 @@ class Reel:
         dst = os.path.join(self.P, "assets", "plate_hold.mp4")
         prm = f"{self.rel(self.plate_src)}|{os.path.getmtime(self.plate_src)}|{self.TV}|{self.tail}"
         pf = dst + ".params"
-        if not os.path.exists(dst) or not os.path.exists(pf) or open(pf).read() != prm:
+        if not os.path.exists(dst) or not os.path.exists(pf) or open(pf, encoding="utf-8").read() != prm:
             c = probe_color(self.plate_src)
             tags = []
             for k, opt in (("color_primaries", "-color_primaries"), ("color_transfer", "-color_trc"), ("color_space", "-colorspace")):
@@ -469,7 +469,7 @@ class Reel:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", self.plate_src, "-t", f"{self.TV}", "-an", "-vf",
                             f"tpad=stop_mode=clone:stop_duration={self.tail + 0.1:.2f}", "-c:v", "libx264", "-threads", X264_THREADS, "-crf", "12",
                             "-preset", "medium", "-g", str(self.fps), "-pix_fmt", "yuv420p", *tags, "-r", str(self.fps), dst], check=True)
-            open(pf, "w").write(prm)
+            open(pf, "w", encoding="utf-8").write(prm)
         return "assets/plate_hold.mp4"
 
     def font_css(self, families):
@@ -529,19 +529,19 @@ html, body {{ margin: 0; background: #000; }}
 </script>
 </body></html>
 """
-        open(os.path.join(self.P, "index.html"), "w").write(html)
+        open(os.path.join(self.P, "index.html"), "w", encoding="utf-8").write(html)
 
     def write_side_files(self, recipe, extra=None):
         b = os.path.join(self.P, "build")
         evs = sorted(self.events, key=lambda e: e["t"])
         json.dump({"total": self.T, "speech": r3(self.words[-1]["e"]), "voiceP95": r3(self.voice_p95()), "roleDb": ROLE_DB, "events": evs},
-                  open(os.path.join(b, "sfx_events.json"), "w"), ensure_ascii=False, indent=1)
+                  open(os.path.join(b, "sfx_events.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump({"total": self.T, "fps": self.fps, "shots": [], "beats": sorted(self.beats, key=lambda x: x["t0"])},
-                  open(os.path.join(b, "beats.json"), "w"), ensure_ascii=False, indent=1)
+                  open(os.path.join(b, "beats.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         m, _ = self.check_budgets()
         plan = {"recipe": recipe, "metrics": m, "full": self.full, "inserts": self.inserts, "cover": self.cover,
                 "beats": sorted(self.beats, key=lambda x: x["t0"]), **(extra or {})}
-        json.dump(plan, open(os.path.join(b, "plan.json"), "w"), ensure_ascii=False, indent=1)
+        json.dump(plan, open(os.path.join(b, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return m
 
     def finish(self, recipe, extra=None, extra_cover=()):

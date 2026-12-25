@@ -67,7 +67,7 @@ def main():
                     table.setdefault(ch, a)
             res[fam][str(w)] = table
         print(fam, len(files), "files,", len(res[fam]["700"]), "chars")
-    dst.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
+    dst.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("->", dst, dst.stat().st_size, "bytes")
 
 

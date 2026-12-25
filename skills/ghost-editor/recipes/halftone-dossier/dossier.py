@@ -49,7 +49,7 @@ C = HOUSE["palette"]
 TY = HOUSE["type"]
 FPS = 30
 F1 = 1 / FPS
-SFXM = json.load(open(f"{SKILL}/library/sfx/manifest.json"))
+SFXM = json.load(open(f"{SKILL}/library/sfx/manifest.json", encoding="utf-8"))
 
 
 def fr(t):
@@ -853,14 +853,14 @@ window.__timelines["main"] = tl;
 </body>
 </html>
 """
-        open(f"{P}/index.html", "w").write(html)
+        open(f"{P}/index.html", "w", encoding="utf-8").write(html)
         shots = [{"t0": self.cards[n]["t0"], "t1": self.cards[n]["t1"]} for n in self.order]
-        json.dump({"fps": FPS, "beats": sorted(self.BEATS, key=lambda b: b["t0"]), "shots": shots}, open(f"{P}/build/beats.json", "w"), indent=1)
+        json.dump({"fps": FPS, "beats": sorted(self.BEATS, key=lambda b: b["t0"]), "shots": shots}, open(f"{P}/build/beats.json", "w", encoding="utf-8"), indent=1)
         face_s = sum(b - a for _, a, b in self.FACES)
         lines = [f"face on screen: {face_s:.2f} s of {DUR:.2f} s = {100 * face_s / DUR:.1f} %",
                  f"pages: {len(self.order)}; sfx: {len(self.SFX)} ({10 * len(self.SFX) / DUR:.1f} per 10 s); html {len(html) // 1024} KB",
                  "snapshot keys: " + " ".join(f"{k:.2f}" for b in sorted(self.BEATS, key=lambda b: b["t0"]) for k in b["keys"])]
-        open(f"{P}/build/coverage.txt", "w").write("\n".join(lines) + "\n")
+        open(f"{P}/build/coverage.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("\n".join(lines))
         return lines
 

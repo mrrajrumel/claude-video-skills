@@ -36,4 +36,4 @@ for s in sections:
     s['box_changes']=changes
     if changes: print(f"WARNING: subject box changes size/position inside PiP section {s['from']}-{s['to']}s at {[c['at'] for c in changes]}. Keep panels clear of the largest box, or ask the user whether the change is intended.")
 info={'width':W,'height':H,'fps':fps,'duration':dur,'sections':sections}
-json.dump(info,open(f'{out}/video.json','w'),indent=1); print(json.dumps(info,indent=1))
+json.dump(info,open(f'{out}/video.json','w', encoding="utf-8"),indent=1); print(json.dumps(info,indent=1))

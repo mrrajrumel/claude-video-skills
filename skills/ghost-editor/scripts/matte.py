@@ -475,7 +475,7 @@ def main():
     side = Path(args.out).with_suffix(".json")
     if not args.force and not args.from_raw and Path(args.out).exists() and side.exists():
         try:
-            old = json.loads(side.read_text())
+            old = json.loads(side.read_text(encoding="utf-8"))
             have = [tuple(r) for r in old["ranges"]] if old["ranges"] is not None else None
             if old.get("sig") == sig and covered(have, ranges):
                 log(f"cached: {args.out} already covers {ranges or 'the whole clip'}")
@@ -489,7 +489,7 @@ def main():
     t_inf, n_inf, load_s, device = 0.0, 0, 0.0, "from-raw"
     if args.from_raw:
         rd = Path(args.from_raw)
-        meta = json.loads((rd / "meta.json").read_text())
+        meta = json.loads((rd / "meta.json").read_text(encoding="utf-8"))
         n, sw, sh, nmax = meta["n"], meta["sw"], meta["sh"], meta["nmax"]
         raw = np.memmap(rd / "raw.u8", np.uint8, "r", shape=(nmax, sh, sw))
         wanted = np.array(meta["wanted"] + [False] * (nmax - n), bool)
@@ -582,7 +582,7 @@ def main():
             (rd / "meta.json").write_text(json.dumps(dict(
                 src=os.path.abspath(src), ss=args.ss, t=args.t, n=n, nmax=nmax, sw=sw, sh=sh, ranges=ranges,
                 wanted=wanted[:n].tolist(), diffs=[round(float(x), 3) for x in diffs[:n]], inferred=n_inf,
-                infer_s=round(t_inf, 2), load_s=round(load_s, 1), device=device, model=args.model, stride=args.stride)))
+                infer_s=round(t_inf, 2), load_s=round(load_s, 1), device=device, model=args.model, stride=args.stride)), encoding="utf-8")
     t_pass1 = time.time() - T0
     cuts = [round(float(args.ss + i / fps), 3) for i in np.nonzero(cut_before[:n])[0]]
     log(f"pass 1 done: {n} frames, {int(wanted[:n].sum())} wanted, {n_inf} inferred, cuts at {cuts}")
@@ -667,7 +667,7 @@ def main():
                   infer_s_per_frame=round(t_inf / max(1, n_inf), 3), infer_fps=round(n_inf / max(1e-6, t_inf), 2),
                   pass1_s=round(t_pass1, 1), pass2_s=round(time.time() - T1, 1),
                   refine_s_per_frame=round(t_ref / max(1, count), 3), wall_s=round(wall, 1), overall_fps=round(count / wall, 2), cuts=cuts)
-    side.write_text(json.dumps(dict(sig=sig, ranges=ranges, report=report), indent=1))
+    side.write_text(json.dumps(dict(sig=sig, ranges=ranges, report=report), indent=1), encoding="utf-8")
     print(json.dumps(report))
 
 

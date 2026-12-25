@@ -116,9 +116,9 @@ def make(stocks, name, look, out_dir, size, split=True):
                 print(f"  {name}: no {mode} LUT ({type(e).__name__}: {e})")
     for f in files.values():  # the tool titles a LUT with its absolute output path; keep only the name
         p = Path(f)
-        txt = p.read_text()
+        txt = p.read_text(encoding="utf-8")
         if txt.startswith("TITLE "):
-            p.write_text(f'TITLE "{p.stem}"' + txt[txt.index("\n"):])
+            p.write_text(f'TITLE "{p.stem}"' + txt[txt.index("\n"):], encoding="utf-8")
     print(f"  {name}: {', '.join(Path(f).name for f in files.values())} ({time.time() - t:.1f}s)")
     return {k: str(Path(v).relative_to(out_dir)) for k, v in files.items()}
 
@@ -142,7 +142,7 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     meta_path = out / "looks.json"
-    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     import spectral_film_lut
     for name in (a.only or LOOKS):
         if name not in LOOKS:
@@ -156,7 +156,7 @@ def main():
                           adx_scaling=ADX_SCALING, size=a.size, rms=getattr(neg, "rms", None),
                           bw=neg.density_measure == "bw", film_look=look.get("film_look", {}),
                           files=files, generator=f"spectral_film_lut {spectral_film_lut.__version__}")
-    meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False))
+    meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {meta_path}")
 
 

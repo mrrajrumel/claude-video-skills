@@ -47,7 +47,7 @@ sys.path.insert(0, os.path.join(SKILL, "scripts", "lib"))
 import facereel as FR  # noqa: E402
 from facereel import BuildError, esc, norm, r3  # noqa: E402,F401
 
-HOUSE = json.load(open(os.path.join(HERE, "house.json")))
+HOUSE = json.load(open(os.path.join(HERE, "house.json"), encoding="utf-8"))
 FRM, PAL, TYPE, BUD = HOUSE["frame"], HOUSE["palette"], HOUSE["type"], HOUSE["budgets"]
 W, H, FPS = FRM["w"], FRM["h"], FRM["fps"]
 X = FRM["col_x"]
@@ -55,7 +55,7 @@ RIGHT = FRM["right_edge"]
 COLW, GUT = FRM["col_w"], FRM["gutter"]
 E16, E8 = 4 / FPS, 8 / FPS
 ASC = TYPE["ascent_em"]
-MET = json.load(open(os.path.join(SKILL, "scripts", "lib", "metrics.json")))["Inter"]
+MET = json.load(open(os.path.join(SKILL, "scripts", "lib", "metrics.json"), encoding="utf-8"))["Inter"]
 VOICES = {"lead": TYPE["lead"], "face": TYPE["statement_face"], "card": TYPE["statement_card"], "note": TYPE["note"]}
 SW_JS = ("const SW = (() => { const x1 = .7, y1 = 0, x2 = .2, y2 = 1; "
          "const bx = u => 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u; "
@@ -107,14 +107,14 @@ class Grid(FR.Reel):
         f = os.path.join(self.P, self._face_files[self._plate_rel])
         if not os.path.exists(f):
             raise BuildError(f"no {f}: python3 {SKILL}/scripts/face_track.py {self._plate_rel} --out {f}")
-        return [s for s in json.load(open(f))["samples"] if len(s) > 4 and s[1] is not None]
+        return [s for s in json.load(open(f, encoding="utf-8"))["samples"] if len(s) > 4 and s[1] is not None]
 
     def samples(self, plate):
         if plate not in self._faces:
             f = self._face_files.get(plate)
             if not f:
                 raise BuildError(f"no face file for {plate}: faces={{'{plate}': 'build/face_<name>.json'}}")
-            self._faces[plate] = [s for s in json.load(open(os.path.join(self.P, f)))["samples"] if s[1] is not None]
+            self._faces[plate] = [s for s in json.load(open(os.path.join(self.P, f), encoding="utf-8"))["samples"] if s[1] is not None]
         return self._faces[plate]
 
     def head_span(self, plate, a, b):
@@ -560,7 +560,7 @@ class Grid(FR.Reel):
             ok = held + 0.001 >= need
             short += 0 if ok else 1
             rep.append(f"{tid:8} {a:6.2f} {b:6.2f} {held:5.2f} {need:5.2f} {'ok' if ok else 'SHORT'}  {ph}")
-        open(os.path.join(self.P, "build", "holds.txt"), "w").write("\n".join(rep) + "\n")
+        open(os.path.join(self.P, "build", "holds.txt"), "w", encoding="utf-8").write("\n".join(rep) + "\n")
         self.notes.append(f"caption holds: {len(self.holds) - short}/{len(self.holds)} meet the source's hold rule (build/holds.txt)")
         self.notes.append(f"{len(self.boxes)} text / graphic boxes inside the safe area; fonts: Inter only (glyphs checked)")
         return self.finish(recipe, {"worlds": [(w.id, w.kind, w.t0, w.t1, w.top) for w in ws], **(extra or {})})

@@ -31,7 +31,7 @@ def main():
     transcribe.ensure_mlx(__file__)
     backend, run = transcribe.asr(a.lang, a.mlx_model)
     x = read16k(a.audio); out = []; t0 = time.time()
-    for isl in json.load(open(a.vad))["islands"]:
+    for isl in json.load(open(a.vad, encoding="utf-8"))["islands"]:
         a0 = max(0.0, isl["a"] - 0.15); b0 = min(len(x) / SR, isl["b"] + 0.15)
         r = run(x[int(a0 * SR):int(b0 * SR)].copy(), word_timestamps=True, condition_on_previous_text=False, temperature=(0.0, 0.2), verbose=None)
         words = []
@@ -41,7 +41,7 @@ def main():
                 words.append({"w": w["word"].strip(), "a": round(a0 + w["start"], 3), "b": round(a0 + w["end"], 3), "p": round(w.get("probability", 1), 3)})
         out.append({"a": isl["a"], "b": isl["b"], "text": " ".join(w["w"] for w in words), "words": words})
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(out, open(a.out, "w"), ensure_ascii=False, indent=0)
+    json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"{len(out)} islands, {sum(len(i['words']) for i in out)} words ({backend}, {time.time() - t0:.0f} s) -> {a.out}", flush=True)
 
 

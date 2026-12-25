@@ -20,7 +20,7 @@ LINES = [  # (clip, [(word, start, end), ...]) one sentence each, source seconds
     ("gull", [("No,", 18.62, 18.82), ("no,", 19.1, 19.42), ("no!", 19.66, 19.96)]),
     ("gull", [("That", 20.28, 20.54), ("was", 20.54, 20.7), ("my", 20.7, 20.92), ("lunch!", 20.92, 21.26)]),
 ]
-mp = json.load(open("build/edl_map.json"))
+mp = json.load(open("build/edl_map.json", encoding="utf-8"))
 
 
 def to_edit(clip, t):
@@ -41,6 +41,6 @@ for clip, ws in LINES:
     if words:
         segs.append({"start": words[0]["start"], "end": words[-1]["end"], "text": "".join(w["word"] for w in words), "words": words})
 d = {"text": "".join(s["text"] for s in segs), "segments": segs, "language": "en"}
-json.dump(d, open("build/words.fixed.json", "w"), ensure_ascii=False, indent=1)
+json.dump(d, open("build/words.fixed.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for s in segs:
     print(f"{s['start']:6.2f}-{s['end']:6.2f} {s['text']}")

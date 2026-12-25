@@ -23,14 +23,14 @@ import json, os, re, shutil, subprocess
 
 FPS = 30
 S = os.path.expanduser(os.environ.get("S", "~/.claude/skills/ghost-editor"))
-raw = [w for s in json.load(open("build/words.cut.json"))["segments"] for w in s["words"]]
+raw = [w for s in json.load(open("build/words.cut.json", encoding="utf-8"))["segments"] for w in s["words"]]
 words = []
 for w in raw:
     txt = w["word"].strip()
     if words and txt.startswith("-"):          # whisper splits "half-written" into "half" + "-written"
         words[-1]["w"] += txt; words[-1]["end"] = w["end"]; continue
     words.append({"w": txt, "start": w["start"], "end": w["end"]})
-SEG = json.load(open("build/edl_map.json"))
+SEG = json.load(open("build/edl_map.json", encoding="utf-8"))
 TOTAL = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "assets/wide.mp4"],
                                    capture_output=True, text=True).stdout), 3)
 ACCENT = "#30D158"
@@ -340,7 +340,7 @@ lane = json.dumps({"version": 1, "lanes": [{"target": "volume", "points": [{"t":
 audio.append(f"<audio id=\"bed\" src=\"assets/music/bed.mp3\" data-start=\"0\" data-duration=\"{TOTAL}\" data-media-start=\"0\" data-track-index=\"20\" data-automation='{lane}'></audio>")
 ft("#fadeout", {"autoAlpha": 0}, {"autoAlpha": 1, "duration": 0.6}, TOTAL - 0.6)
 
-fonts_css = open("assets/fonts/fonts-local.css").read().replace("url(", "url(assets/fonts/")
+fonts_css = open("assets/fonts/fonts-local.css", encoding="utf-8").read().replace("url(", "url(assets/fonts/")
 BLUR = '<video id="{id}" class="blurbg" src="assets/wide.mp4" data-start="{a:.3f}" data-duration="{d:.3f}" data-media-start="{a:.3f}" data-track-index="{k}" muted playsinline></video>'
 STATUS = '<div class="status"><span>7:40</span><span class="isig">●●● ▮</span></div>'
 html = f"""<!doctype html>
@@ -501,7 +501,7 @@ html, body {{ margin: 0; background: #000; }}
 </script>
 </body></html>
 """
-open("index.html", "w").write(html)
+open("index.html", "w", encoding="utf-8").write(html)
 print(f"index.html {TOTAL}s: {len(cards)} cards, {len(figma_html)} selections, {len(qt_html)} quicktype, {len(sfx)} sfx, {len(tl)} timeline lines")
 for k, (a, b) in UI.items():
     print(f"  {k}: {a:.2f}-{b:.2f}")

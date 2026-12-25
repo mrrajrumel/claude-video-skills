@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.join(SKILL, "scripts", "lib"))
 import facereel as FR  # noqa: E402
 from facereel import BuildError, esc, r3  # noqa: E402
 
-HOUSE = json.load(open(os.path.join(HERE, "house.json")))
+HOUSE = json.load(open(os.path.join(HERE, "house.json"), encoding="utf-8"))
 PAL = HOUSE["palette"]
 LAY = HOUSE["layout_px"]
 BUD = HOUSE["budgets"]
@@ -224,7 +224,7 @@ class DataStory(FR.Reel):
         self.fixes = fixes or {}
         self.faces = {}
         for pl, fj in (faces or {self.rel(self.plate_src): "build/face.json"}).items():
-            self.faces[pl] = [s for s in json.load(open(os.path.join(self.P, fj)))["samples"] if len(s) > 4 and s[1] is not None]
+            self.faces[pl] = [s for s in json.load(open(os.path.join(self.P, fj), encoding="utf-8"))["samples"] if len(s) > 4 and s[1] is not None]
         self.layers, self.worlds, self.caps, self.pics, self.warn = [], [], [], {}, []
         self.vids = []
 
@@ -355,7 +355,7 @@ class DataStory(FR.Reel):
         spec = {"T": self.T, "cap": cap, "captions": self.caps,
                 "layers": [{"id": L.id, "t0": L.t0, "t1": L.t1, "paper": L.paper, "ang": L.ang, "cam": L.cam,
                             "pencilScale": LAY["pencil"]["scale"], "els": L.els} for L in self.layers]}
-        engine = open(os.path.join(HERE, "engine.js")).read()
+        engine = open(os.path.join(HERE, "engine.js"), encoding="utf-8").read()
         vids = []
         for i, (pl, a, b) in enumerate(self.vids):
             vids.append(f'<video id="v{i}" class="clip vid" src="{pl}" muted playsinline data-start="{a:.3f}" '
@@ -374,9 +374,9 @@ class DataStory(FR.Reel):
         self.write_page(css, body, ["Caveat", "Playfair Display", "JetBrains Mono"])
         # inline the engine before the timeline script
         p = os.path.join(self.P, "index.html")
-        html = open(p).read().replace("<script>\n  window.__timelines", "<script>\n" + engine + "\n</script>\n<script>\n  window.__timelines", 1)
-        open(p, "w").write(html)
-        json.dump(spec, open(os.path.join(self.P, "build", "spec.json"), "w"), ensure_ascii=False, indent=1)
+        html = open(p, encoding="utf-8").read().replace("<script>\n  window.__timelines", "<script>\n" + engine + "\n</script>\n<script>\n  window.__timelines", 1)
+        open(p, "w", encoding="utf-8").write(html)
+        json.dump(spec, open(os.path.join(self.P, "build", "spec.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         for w_ in self.warn:
             print("  WARN " + w_)
         return self.finish(recipe, {"pages": [L.id for L in self.layers if L.paper], "captions": len(self.caps)})

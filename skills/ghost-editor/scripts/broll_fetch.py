@@ -124,11 +124,11 @@ def look_frames(f, stem, dur):
 
 def load(d):
     p = os.path.join(d, "manifest.json")
-    return json.load(open(p)) if os.path.exists(p) else []
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
 
 
 def save(d, rows):
-    json.dump(rows, open(os.path.join(d, "manifest.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(rows, open(os.path.join(d, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def find(rows, ref):

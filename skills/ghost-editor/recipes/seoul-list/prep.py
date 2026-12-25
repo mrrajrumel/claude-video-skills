@@ -112,9 +112,9 @@ def cmd_words(a):
         sh([w, a.voice, "--model", a.model, "--language", a.lang, "--word_timestamps", "True", "--output_format", "json",
             "--output_dir", td, "--fp16", "False"])
         src = os.path.join(td, os.path.splitext(os.path.basename(a.voice))[0] + ".json")
-        d = json.load(open(src))
+        d = json.load(open(src, encoding="utf-8"))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(d, open(a.out, "w"), ensure_ascii=False, indent=1)
+    json.dump(d, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     words = [x for s in d["segments"] for x in s.get("words", [])]
     print(f"-> {a.out}: {len(words)} words, {words[0]['start']:.2f}-{words[-1]['end']:.2f}s")
     for s in d["segments"]:

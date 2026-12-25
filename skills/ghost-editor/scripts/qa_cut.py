@@ -21,8 +21,8 @@ def main():
     import cv2
     out = A.out or os.path.join(os.path.dirname(os.path.abspath(A.plan)), "qa.json")
     sheetp = A.sheet or os.path.join(os.path.dirname(os.path.abspath(out)), "cutsheet.jpg")
-    P = json.load(open(A.plan))["pieces"]
-    FT, V = matrix(json.load(open(A.facescan)))
+    P = json.load(open(A.plan, encoding="utf-8"))["pieces"]
+    FT, V = matrix(json.load(open(A.facescan, encoding="utf-8")))
     report = {"cut": os.path.abspath(A.cut), "pieces": []}
     sr = 16000
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", A.cut, "-vn", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
@@ -73,7 +73,7 @@ def main():
         sheet = np.vstack([np.hstack(rows[i:i + 2]) if i + 1 < len(rows) else np.hstack([rows[i], np.zeros_like(rows[i])]) for i in range(0, len(rows), 2)])
         cv2.imwrite(sheetp, sheet, [cv2.IMWRITE_JPEG_QUALITY, 80]); print("  cut sheet ->", sheetp)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    json.dump(report, open(out, "w"), ensure_ascii=False, indent=1)
+    json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{nbad} of {len(P)} pieces flagged -> {out}")
 
 

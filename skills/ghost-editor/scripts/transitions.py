@@ -84,7 +84,7 @@ CSS = {"linear": (0, 0, 1, 1), "ease": (0.25, 0.1, 0.25, 1.0), "ease-in": (0.42,
 def _read_blocks(path):
     """xfade-easing expr files: NAME line, expression lines, blank line."""
     out, name, buf = {}, None, []
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):
             continue
         if not line.strip():
@@ -527,7 +527,7 @@ def win_expr(A, a0, B, b0, nf, fps, W, H, spec, ease, out, jobs=None):
         fg = tmp / f"c{k}.fg"
         fg.write_text(f"[0:v]trim=start_frame={k0}:end_frame={k1},setpts=PTS-STARTPTS[a];"
                       f"[1:v]trim=start_frame={k0}:end_frame={k1},setpts=PTS-STARTPTS[b];"
-                      f"[a][b]xfade=transition=custom:duration={m / fps:.6f}:offset=0:expr='{e}'[v]")
+                      f"[a][b]xfade=transition=custom:duration={m / fps:.6f}:offset=0:expr='{e}'[v]", encoding="utf-8")
         o = tmp / f"c{k}.mkv"
         ff(["-filter_complex_threads", "1", "-i", str(wa), "-i", str(wb),
             "-/filter_complex", str(fg), "-map", "[v]", "-frames:v", str(m), "-c:v", "ffv1", "-r", str(fps), str(o)])
@@ -536,7 +536,7 @@ def win_expr(A, a0, B, b0, nf, fps, W, H, spec, ease, out, jobs=None):
     with cf.ThreadPoolExecutor(n_chunks) as ex_:
         parts = list(ex_.map(chunk, range(n_chunks)))
     lst = tmp / "list.txt"
-    lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    lst.write_text("".join(f"file '{p}'\n" for p in parts), encoding="utf-8")
     ff(["-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)])
     for p in tmp.iterdir():
         p.unlink()
@@ -767,7 +767,7 @@ def assemble(segs, juncs, fps, W, H, out, audio_mode="cut", audio_from=None, crf
         else:
             fc.append("".join(f"[{l}]" for l in al) + f"concat=n={len(al)}:v=0:a=1[aout]")
     fgp = tmp / "join.fg"
-    fgp.write_text(";\n".join(fc))
+    fgp.write_text(";\n".join(fc), encoding="utf-8")
     total = sum(s["n"] for s in segs)
     cmd = [*inputs, "-/filter_complex", str(fgp), "-map", "[vout]"]
     cmd += ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k"] if has_audio else ["-an"]
@@ -788,7 +788,7 @@ def assemble(segs, juncs, fps, W, H, out, audio_mode="cut", audio_from=None, crf
 
 def cmd_join(a):
     if a.edl:
-        e = json.loads(Path(a.edl).read_text())
+        e = json.loads(Path(a.edl).read_text(encoding="utf-8"))
         segs = [dict(src=s["src"], a=s["a"], b=s["b"]) for s in e["segments"]]
         trans = [resolve(t.get("type", "cut"), t.get("ease"), t.get("dur")) if isinstance(t, dict) else resolve(t)
                  for t in e.get("transitions", [])]
@@ -858,7 +858,7 @@ def cmd_reel(a):
     or {"default": "dissolve", "dur": 0.2, "skip": [3]} for every take change. Writes assets/tx/tx-<i>.mp4
     and build/transitions.json (edit-time placement) for build.mjs to add as <video> overlays."""
     P = Path(a.project).resolve()
-    spec = json.loads((P / "reel.json").read_text())
+    spec = json.loads((P / "reel.json").read_text(encoding="utf-8"))
     fps = spec.get("fps", 30)
     takes = spec["takes"]
     look = spec.get("look") or {}
@@ -906,7 +906,7 @@ def cmd_reel(a):
                         source=rel, out_point=k["b"], in_point=n["a"]))
         print(f"  tx-{i}: {r['spec']} at {J - r['L']:.3f}s for {r['d']:.3f}s, {r['engine']} {r['secs']}s")
     (P / "build").mkdir(exist_ok=True)
-    (P / "build" / "transitions.json").write_text(json.dumps(out, indent=1))
+    (P / "build" / "transitions.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"wrote {P / 'build' / 'transitions.json'} ({len(out)} transitions)")
 
 

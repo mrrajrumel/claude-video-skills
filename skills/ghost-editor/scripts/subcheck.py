@@ -30,7 +30,7 @@ def main():
     pp = os.path.join(A.plan, "build", "plan.json") if os.path.isdir(A.plan) else A.plan
     proj = os.path.dirname(os.path.dirname(os.path.abspath(pp)))
     first = lambda *n: next((os.path.join(proj, x) for x in n if os.path.exists(os.path.join(proj, x))), None)
-    plan = json.load(open(pp)); P = plan["pieces"]
+    plan = json.load(open(pp, encoding="utf-8")); P = plan["pieces"]
     audio = A.audio or plan.get("audio") or first("build/voice-clean.wav", "build/full.wav") or sys.exit("no audio: --audio")
     wp = A.words or first("build/islands.json", "build/words_raw.json")
     backend, asr = transcribe.asr(A.lang, A.mlx_model)

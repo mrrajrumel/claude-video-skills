@@ -20,7 +20,7 @@ real, args = sys.argv[1], sys.argv[2:]
 def ordered(a):
     k = next(i for i, x in enumerate(a) if x in ("-/filter_complex", "-filter_complex_script"))
     path = a[k + 1]
-    graph = open(path).read()
+    graph = open(path, encoding="utf-8").read()
     if "amix=inputs=" not in graph:
         return None
     pos = [i + 1 for i, x in enumerate(a[:-1]) if x == "-i"]
@@ -40,7 +40,7 @@ def ordered(a):
     if order == list(range(n)):
         return None
     out = os.path.join(os.path.dirname(path), "graph.ordered.txt")
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(";".join([f"[{j}:a]{chains[i]}[a{j}]" for j, i in enumerate(order)] + rest))
     b = list(a)
     for j, i in enumerate(order):
@@ -48,7 +48,7 @@ def ordered(a):
     b[k + 1] = out
     log = os.environ.get("HF_MIX_ORDER_LOG")
     if log:
-        with open(log, "a") as f:
+        with open(log, "a", encoding="utf-8") as f:
             f.write(f"{n} inputs: " + " ".join(os.path.basename(src[i]) for i in order) + "\n")
     return b
 

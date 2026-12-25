@@ -220,7 +220,7 @@ def main():
 
     # words and the face track follow the new timeline
     shift = shift_fn(pauses)
-    w = json.load(open(pj(a.words)))
+    w = json.load(open(pj(a.words), encoding="utf-8"))
     flat = [x for s in w["segments"] for x in s["words"]] if isinstance(w, dict) and "segments" in w else (w.get("words", w) if isinstance(w, dict) else w)
     out_w = []
     for x in flat:
@@ -230,13 +230,13 @@ def main():
                 d_ = shift((float(y[ks]) + float(y[ke])) / 2) - (float(y[ks]) + float(y[ke])) / 2
                 y[ks], y[ke] = round(float(y[ks]) + d_, 4), round(float(y[ke]) + d_, 4)
         out_w.append(y)
-    json.dump({"words": out_w}, open(os.path.join(P, "build", f"words.{a.tag}.json"), "w"), ensure_ascii=False, indent=0)
+    json.dump({"words": out_w}, open(os.path.join(P, "build", f"words.{a.tag}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     fp = os.path.join(P, "build", "face.json")
     if os.path.exists(fp):
         keep = os.path.join(P, "build", f"face.pre-{a.tag}.json")
         if not os.path.exists(keep):
             os.rename(fp, keep)
-        fj = json.load(open(keep))
+        fj = json.load(open(keep, encoding="utf-8"))
         step = 1 / fj.get("fps", 5)
         out_s = [[shift(smp[0])] + list(smp[1:]) for smp in fj["samples"]]
         for p in pauses:                                   # fill each gap with the last box before it
@@ -247,9 +247,9 @@ def main():
                 out_s.append([round(tt, 4)] + last[1:])
                 tt += step
         fj["samples"] = sorted(out_s, key=lambda o: o[0])
-        json.dump(fj, open(fp, "w"))
+        json.dump(fj, open(fp, "w", encoding="utf-8"))
     json.dump({"tag": a.tag, "plate": os.path.relpath(out_plate, P), "voice": os.path.relpath(out_voice, P), "pauses": pauses},
-              open(os.path.join(P, "build", "pauses.json"), "w"), indent=1)
+              open(os.path.join(P, "build", "pauses.json"), "w", encoding="utf-8"), indent=1)
     print(f"-> {os.path.relpath(out_plate, P)}, {os.path.relpath(out_voice, P)}, build/words.{a.tag}.json, build/face.json, build/pauses.json")
 
 

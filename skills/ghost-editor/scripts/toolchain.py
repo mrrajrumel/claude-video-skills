@@ -78,7 +78,7 @@ def media_py():
 
 def hf_pinned():
     f = os.path.join(HERE, "HF_VERSION")
-    return open(f).read().strip() if os.path.exists(f) else None
+    return open(f, encoding="utf-8").read().strip() if os.path.exists(f) else None
 
 
 def snapshot():
@@ -97,11 +97,11 @@ def snapshot():
         # which formula built the ffmpeg on PATH (homebrew/core vs the homebrew-ffmpeg tap): its install receipt
         rec = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(shutil.which("ffmpeg") or "/"))), "INSTALL_RECEIPT.json")
         if os.path.exists(rec):
-            src = json.load(open(rec)).get("source", {})
+            src = json.load(open(rec, encoding="utf-8")).get("source", {})
             bv["ffmpeg-formula"] = f"{src.get('tap', '?')}/ffmpeg"
         fp["brew"] = bv
     fp["node"] = run(["node", "-v"]).strip() or None
-    cached = sorted({json.load(open(p)).get("version") for p in glob.glob(os.path.expanduser("~/.npm/_npx/*/node_modules/hyperframes/package.json"))},
+    cached = sorted({json.load(open(p, encoding="utf-8")).get("version") for p in glob.glob(os.path.expanduser("~/.npm/_npx/*/node_modules/hyperframes/package.json"))},
                     key=lambda s: [int(x) if x.isdigit() else 0 for x in s.split(".")])
     fp["hyperframes"] = {"pinned": hf_pinned(), "override": os.environ.get("HF_VERSION") or None, "cached": cached,
                          "chrome": sorted(os.path.basename(p) for p in glob.glob(os.path.expanduser("~/.cache/hyperframes/chrome/*/*")))}
@@ -175,12 +175,12 @@ def main():
     if A.cmd == "show":
         print(json.dumps(me, indent=1)); return
     os.makedirs(A.dir, exist_ok=True)
-    json.dump(me, open(os.path.join(A.dir, f"{me['host']}.json"), "w"), indent=1)
+    json.dump(me, open(os.path.join(A.dir, f"{me['host']}.json"), "w", encoding="utf-8"), indent=1)
     if A.cmd == "record":
         print(f"recorded {os.path.join(A.dir, me['host'] + '.json')}"); return
     bad = 0; seen = 0
     for p in sorted(glob.glob(os.path.join(A.dir, "*.json"))):
-        o = json.load(open(p))
+        o = json.load(open(p, encoding="utf-8"))
         if o.get("host") == me["host"]:
             continue
         age = (time.time() - os.path.getmtime(p)) / 86400

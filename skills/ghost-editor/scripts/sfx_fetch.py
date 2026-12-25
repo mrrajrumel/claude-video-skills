@@ -218,7 +218,7 @@ def main():
     only = set(filter(None, args.only.split(",")))
     os.makedirs(OUT, exist_ok=True)
     mpath = os.path.join(OUT, "manifest.json")
-    manifest = json.load(open(mpath)) if os.path.exists(mpath) else {}
+    manifest = json.load(open(mpath, encoding="utf-8")) if os.path.exists(mpath) else {}
     todo = [e for e in KIT if (not only or e[0] in only) and (not args.licensed_only or e[0] in LICENSED)]
     # every recorded id is reserved so a new entry never grabs another's sound;
     # an entry's own recorded id is fetched directly (pinned) and skips this check
@@ -252,7 +252,7 @@ def main():
         if kind == "mixkit" and m:
             entry["mixkit_id"] = m.group(1)
         manifest[sid] = entry
-        json.dump(manifest, open(mpath, "w"), indent=2)
+        json.dump(manifest, open(mpath, "w", encoding="utf-8"), indent=2)
         print(f"ok   {sid:18s} {role:7s} {dur:5.2f}s  {origin[:90]}")
     print(f"\n{len(manifest)} in manifest, {len(failed)} failed")
     for sid, e in failed:

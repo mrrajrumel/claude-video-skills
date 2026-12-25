@@ -15,4 +15,4 @@ are not repeatable even on one Mac, so the skill does not use them.
 """
 import os
 
-THREADS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "X264_THREADS")).read().strip()
+THREADS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "X264_THREADS"), encoding="utf-8").read().strip()

@@ -38,7 +38,7 @@ def wsim(a, b):
 
 def units_of(script_path):
     U = []; n = 0
-    for line in open(script_path):
+    for line in open(script_path, encoding="utf-8"):
         line = line.strip()
         if not line: continue
         m = re.match(r"(\d+)\.\s*(.*)", line)
@@ -84,7 +84,7 @@ def mmss(x):
 def gemini_rows(p):
     R = []
     if not p or not os.path.exists(p): return R
-    for line in open(p):
+    for line in open(p, encoding="utf-8"):
         c = [x.strip() for x in line.strip().strip("|").split("|")]
         if len(c) >= 6 and mmss(c[1]) is not None and mmss(c[2]) is not None:
             R.append({"line": c[0], "a": mmss(c[1]), "b": mmss(c[2]), "said": c[3], "verdict": c[4].upper(), "problems": c[5]})
@@ -125,7 +125,7 @@ def main():
     W = [{"w": x["w"], "n": norm(x["w"]), "a": x["a"], "b": x["b"], "p": x["p"]} for x in load_words(A.words) if norm(x["w"])]
     wt = [x["n"] for x in W]
     G = gemini_rows(A.attempts)
-    F = json.load(open(A.facescan)) if A.facescan and os.path.exists(A.facescan) else []
+    F = json.load(open(A.facescan, encoding="utf-8")) if A.facescan and os.path.exists(A.facescan) else []
     FT, V = matrix(F) if F else (np.zeros(0), np.zeros((0, 12)))
     out = []
     for u in U:
@@ -153,7 +153,7 @@ def main():
         found.sort(key=lambda x: x["a"])
         out.append({**{k: u[k] for k in ("id", "line", "text")}, "n": n, "attempts": found})
     os.makedirs(os.path.dirname(os.path.abspath(A.out)), exist_ok=True)
-    json.dump({"script": os.path.abspath(A.script), "units": out, "words": W}, open(A.out, "w"), ensure_ascii=False, indent=1,
+    json.dump({"script": os.path.abspath(A.script), "units": out, "words": W}, open(A.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1,
               default=lambda o: o.item() if hasattr(o, "item") else str(o))
     for u in out:
         print(f"\n[{u['id']}] {u['text']}")

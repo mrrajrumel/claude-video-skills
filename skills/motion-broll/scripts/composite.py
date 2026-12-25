@@ -2,7 +2,7 @@
 usage: python3 composite.py motion/plan.json motion/out/preview.mp4
 Clips shorter than their slot hold their last frame. Audio is re-encoded to AAC so any source muxes into MP4. Transparent .mov clips composite with alpha."""
 import json, sys, subprocess, pathlib
-P = json.load(open(sys.argv[1])); base = pathlib.Path(sys.argv[1]).parent; out = sys.argv[2]
+P = json.load(open(sys.argv[1], encoding="utf-8")); base = pathlib.Path(sys.argv[1]).parent; out = sys.argv[2]
 rel = lambda f: str((base/f).resolve()) if not pathlib.Path(f).is_absolute() else f
 cmd = ['ffmpeg', '-loglevel', 'error', '-y', '-i', rel(P['video'])]; fc = []; last = '0:v'
 for i, c in enumerate(P['clips'], 1):

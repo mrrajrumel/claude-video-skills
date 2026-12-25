@@ -334,7 +334,7 @@ def sidecar_of(path):
     for c in cands:
         if os.path.exists(c):
             try:
-                return json.load(open(c))
+                return json.load(open(c, encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 pass
     return {}
@@ -351,7 +351,7 @@ def provenance(path):
     for side in (path + ".json", real + ".json") + ((hard,) if hard else ()):
         if os.path.exists(side):
             try:
-                j = json.load(open(side))
+                j = json.load(open(side, encoding="utf-8"))
                 return {"kind": j.get("kind") or G.guess_kind(j.get("src", path)), "src": j.get("src", path),
                         "in": j.get("in", 0.0), "span": j.get("source_span")}
             except (json.JSONDecodeError, OSError):
@@ -1379,7 +1379,7 @@ def load_words(path, project):
     cands = [path] if path else ([os.path.join(project, "build", n) for n in ("words.cut.json", "words.json", "words.smooth.json")] if project else [])
     for p in cands:
         if p and os.path.exists(p):
-            j = json.load(open(p))
+            j = json.load(open(p, encoding="utf-8"))
             if isinstance(j, dict) and "segments" in j:
                 return [{"w": w.get("word", w.get("text", "")).strip(), "s": w["start"], "e": w["end"]} for s in j["segments"] for w in s.get("words", [])]
             if isinstance(j, dict) and "words" in j:
@@ -1408,7 +1408,7 @@ def main():
     res = analyse(a.video, a.project, a.profile, words, holds, not a.no_ocr, not a.no_match, a.speaker_ref, style=a.style, use_vision=not a.no_vision)
     out = a.out or (os.path.join(a.project, "build", "broll-qa.json") if a.project else os.path.splitext(a.video)[0] + ".broll-qa.json")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    json.dump(res, open(out, "w"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+    json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
     timeline_png(res, os.path.splitext(out)[0] + "-timeline.png")
     fails = [c for c in res["checks"] if c["status"] == "fail"]
     for c in res["checks"]:

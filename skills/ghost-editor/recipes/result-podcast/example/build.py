@@ -17,7 +17,7 @@ import json, os, re, shutil, subprocess
 
 FPS = 30
 S = os.path.expanduser(os.environ.get("S", "~/.claude/skills/ghost-editor"))
-T = json.load(open("build/takes.json"))
+T = json.load(open("build/takes.json", encoding="utf-8"))
 
 # ---------------------------------------------------------------- timeline of parts
 clips, t = [], 0.0
@@ -30,7 +30,7 @@ OUTRO = 2.2
 TOTAL = round(SPEECH_END + OUTRO, 3)
 
 # ---------------------------------------------------------------- words (edit time = rough-cut time)
-raw = json.load(open("build/rough.words.json"))
+raw = json.load(open("build/rough.words.json", encoding="utf-8"))
 words = []
 for w in (w for s in raw["segments"] for w in s["words"]):
     txt = w["word"].strip()
@@ -337,7 +337,7 @@ if not os.path.exists("assets/grain.png"):                # a tileable monochrom
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x808080:s=480x480,format=gray,noise=alls=90:allf=u",
                     "-frames:v", "1", "assets/grain.png"], check=True)
 
-fonts_css = open("assets/fonts/fonts-local.css").read().replace("url(", "url(assets/fonts/")
+fonts_css = open("assets/fonts/fonts-local.css", encoding="utf-8").read().replace("url(", "url(assets/fonts/")
 html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
@@ -443,5 +443,5 @@ svg.mark ellipse {{ fill: none; stroke: #E2462F; stroke-width: 9; stroke-linecap
   window.__timelines["main"] = tl;
 </script>
 </body></html>"""
-open("index.html", "w").write(html)
+open("index.html", "w", encoding="utf-8").write(html)
 print(f"index.html {TOTAL}s: {len(clips)} clips, {len(chunks)} caption chunks, {len(set(round(x, 2) for x in leaks))} leaks, {len(sfx)} sfx, {len(tl)} timeline lines")

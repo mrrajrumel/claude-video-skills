@@ -49,7 +49,7 @@ def looks():
     p = LUTS / "looks.json"
     if not p.exists():
         sys.exit(f"{p} missing: run bash scripts/setup_looks.sh first")
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def probe(path):

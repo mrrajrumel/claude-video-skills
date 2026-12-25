@@ -191,7 +191,7 @@ def ensure_alpha(src, ss, t, model="lite@768", temporal="median3+ema", refine=Tr
     """Matte SRC[ss, ss+t] once; cache alpha.mkv (FFV1 grey, source size, same frame count) + meta.json."""
     d, sig, info, name, size = alpha_dir(src, ss, t, model, temporal, refine)
     if not force and (d / "meta.json").exists() and (d / "alpha.mkv").exists():
-        if json.loads((d / "meta.json").read_text()).get("sig") == sig:
+        if json.loads((d / "meta.json").read_text(encoding="utf-8")).get("sig") == sig:
             log(f"alpha cached: {d}")
             return d
     d.mkdir(parents=True, exist_ok=True)
@@ -261,7 +261,7 @@ def ensure_alpha(src, ss, t, model="lite@768", temporal="median3+ema", refine=Tr
     meta = dict(sig=sig, fps=fps, fps_str=info["fps_str"], n=n, w=W, h=H, ss=ss, t=t, model=name, infer=[sw, sh],
                 cuts=[i for i, c in enumerate(cut) if c], infer_s_per_frame=round(t_inf / max(1, n), 3),
                 pass1_s=round(t_pass1, 1), pass2_s=round(time.time() - T1, 1), wall_s=round(time.time() - T0, 1))
-    (d / "meta.json").write_text(json.dumps(meta, indent=1))
+    (d / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     log(f"alpha done: {n} frames, {meta['infer_s_per_frame']} s/frame model, wall {meta['wall_s']} s -> {d}")
     return d
 
@@ -303,7 +303,7 @@ class Clip:
     def __init__(self, src, ss, t, model="lite@768", scale=1.0, batch=1, fill_bottom=True):
         self.src, self.ss = src, ss
         self.dir = ensure_alpha(src, ss, t, model, batch=batch)
-        meta = json.loads((self.dir / "meta.json").read_text())
+        meta = json.loads((self.dir / "meta.json").read_text(encoding="utf-8"))
         self.meta = meta
         self.fps, self.n = meta["fps"], meta["n"]
         self.W0, self.H0 = meta["w"], meta["h"]
@@ -493,7 +493,7 @@ def bench(src, ss, nframes=30, configs=("portrait@1024", "lite@1024", "lite@768"
     res = dict(machine=platform_name(), src=os.path.basename(src), ss=ss, rows=rows, refine_s_per_frame=round(refine_s, 3),
                decontam_s_per_frame=round(dec_s, 3), when=time.strftime("%Y-%m-%d %H:%M"))
     if out:
-        Path(out).write_text(json.dumps(res, indent=1))
+        Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
     return res
 
@@ -1508,7 +1508,7 @@ def compare(src, ss, t, configs, out, crop="0.17,0.13,0.66,0.66", bgc="#2ecc71",
     """The same window matted by up to 4 configs, composited over a flat colour, 2x2 grid of the head-and-hands crop."""
     bench = {}
     if fps_from and Path(fps_from).exists():
-        for r in json.loads(Path(fps_from).read_text())["rows"]:
+        for r in json.loads(Path(fps_from).read_text(encoding="utf-8"))["rows"]:
             if r["batch"] == 1:
                 bench[r["config"]] = r["fps"]
     base = Clip(src, ss, t, configs[0], 1.0)
@@ -1558,7 +1558,7 @@ def compare_crops(src, ss, t, configs, frame, out, box="0.30,0.33,0.36,0.20", fp
     I = base.f(frame)[y0:y0 + ch, x0:x0 + cw]
     bench = {}
     if fps_from and Path(fps_from).exists():
-        for r in json.loads(Path(fps_from).read_text())["rows"]:
+        for r in json.loads(Path(fps_from).read_text(encoding="utf-8"))["rows"]:
             if r["batch"] == 1:
                 bench[r["config"]] = r["fps"]
     tiles = [_label(I.copy(), "source", 10, 10, 18)]
@@ -1743,17 +1743,17 @@ def main(argv=None):
     sig = json.loads(json.dumps(sig, default=str))
     side = Path(str(o.out) + ".json")
     done = [Path(o.out)] if o.cmd != "thumb" else [Path(f"{o.out}-9x16.jpg"), Path(f"{o.out}-16x9.jpg")]
-    if all(p.exists() for p in done) and side.exists() and json.loads(side.read_text()).get("sig") == sig:
+    if all(p.exists() for p in done) and side.exists() and json.loads(side.read_text(encoding="utf-8")).get("sig") == sig:
         log(f"cached: {o.out}")
         return
     c = Clip(o.src, o.ss, o.t, o.model, o.scale, o.batch)
     if o.cmd == "webm":
         export_webm(c, o.out)
-        side.write_text(json.dumps(dict(sig=sig), indent=1))
+        side.write_text(json.dumps(dict(sig=sig), indent=1), encoding="utf-8")
         return
     if o.cmd == "thumb":
         thumb(c, o)
-        side.write_text(json.dumps(dict(sig=sig), indent=1))
+        side.write_text(json.dumps(dict(sig=sig), indent=1), encoding="utf-8")
         return
     audio = None if o.no_audio else (o.audio or (o.src if has_audio(o.src) else None))
     size = tuple(int(v) for v in o.size.lower().split("x")) if getattr(o, "size", None) and isinstance(o.size, str) else None
@@ -1774,7 +1774,7 @@ def main(argv=None):
             fr = raw + (fr - raw) * smooth(left / rel_n)  # the last frame is the source frame itself
         wr.write(fr)
     wr.close()
-    side.write_text(json.dumps(dict(sig=sig, frames=wr.k, fps=c.fps, seconds=round(time.time() - T0, 1)), indent=1))
+    side.write_text(json.dumps(dict(sig=sig, frames=wr.k, fps=c.fps, seconds=round(time.time() - T0, 1)), indent=1), encoding="utf-8")
     log(f"{o.cmd}: {wr.k} frames in {time.time() - T0:.1f} s ({wr.k / max(1e-6, time.time() - T0):.2f} fps effect + encode)")
 
 

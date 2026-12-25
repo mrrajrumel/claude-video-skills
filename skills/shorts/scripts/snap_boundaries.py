@@ -28,7 +28,7 @@ def load_word_timeline(transcript_path):
 
     Returns list of {text, start, end} for every word, sorted by start time.
     """
-    with open(transcript_path) as f:
+    with open(transcript_path, encoding="utf-8") as f:
         data = json.load(f)
 
     words = []
@@ -231,7 +231,7 @@ def main():
         print(json.dumps({"error": "No word-level timestamps found in transcript"}))
         sys.exit(1)
 
-    with open(args.segments) as f:
+    with open(args.segments, encoding="utf-8") as f:
         segments_data = json.load(f)
 
     # Get video duration
@@ -270,7 +270,7 @@ def main():
 
     # Write output
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
-    with open(args.output, "w") as f:
+    with open(args.output, "w", encoding="utf-8") as f:
         json.dump(segments_data, f, indent=2)
 
     # Print summary

@@ -9,7 +9,7 @@ and beat timing and audit it verbatim before building:
 """
 import array, json, math, os, re, subprocess
 
-X264_THREADS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts", "X264_THREADS")).read().strip()  # every libx264 encode (scripts/x264.py)
+X264_THREADS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts", "X264_THREADS"), encoding="utf-8").read().strip()  # every libx264 encode (scripts/x264.py)
 
 SRC = "build/proxy.mp4"
 LINES = [  # (a, b, text) - the last clean take of each line, source seconds (a stand-in recording: re-time from yours)
@@ -60,7 +60,7 @@ for a, b, text in LINES:
     merged[-1] = (merged[-1][0], round(min(b, merged[-1][1] + 0.12), 3))
     takes.append({"text": text, "parts": merged, "dur": round(sum(q - p for p, q in merged), 2)})
     print(f"{a:6.1f}-{b:6.1f}  {len(merged)} parts {takes[-1]['dur']:5.2f}s  {text[:60]}")
-json.dump(takes, open("build/takes.json", "w"), ensure_ascii=False, indent=1)
+json.dump(takes, open("build/takes.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("total speech", round(sum(t['dur'] for t in takes), 1), "s,", sum(len(t['parts']) for t in takes), "cuts")
 
 # the rough cut: every kept part back to back, the same timeline build.py lays the clips on

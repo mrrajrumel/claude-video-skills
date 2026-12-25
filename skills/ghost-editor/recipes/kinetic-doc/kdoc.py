@@ -32,7 +32,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts", "lib"))
 from facereel import (Reel, BuildError, SAFE, LIB, X264_THREADS, esc, norm, r3, W, H, load_words, probe_duration)  # noqa: E402,F401
 
-HOUSE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "house.json")))
+HOUSE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "house.json"), encoding="utf-8"))
 PAL = HOUSE["palette"]
 INK, WHITE, RED, BLACK = PAL["ink"], PAL["white"], PAL["red"], PAL["black"]
 CAP_SMALL, CAP_BIG, CAP_W = 62, 168, 940      # px: small words, the big word (max), the line's width
@@ -100,7 +100,7 @@ class KineticDoc(Reel):
         self.face, self.cover = [], []
         self.music = music
         self._voice_p95 = None
-        self._sfx_man = json.load(open(os.path.join(LIB, "sfx", "manifest.json")))
+        self._sfx_man = json.load(open(os.path.join(LIB, "sfx", "manifest.json"), encoding="utf-8"))
         self._track = 30
 
     # ---------------------------------------------------------------- helpers

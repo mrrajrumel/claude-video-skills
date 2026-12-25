@@ -17,3 +17,9 @@ The skills in `skills/` were written by the authors below and are redistributed 
 | whisper-transcribe | written for this collection, based on https://github.com/openai/whisper docs | — | MIT upstream; this skill MIT (see LICENSE) | New |
 
 Toolkits fetched at run time (scripts, references, sound libraries, models) come directly from the upstream repositories and are governed by their own licences.
+
+## Later changes in this collection (1.2.0)
+
+- ghost-editor, motion-broll, shorts, sound-effects, ffmpeg-skill: text files are always read and written as UTF-8, so the scripts work on Windows.
+- sound-effects: uses the system temp folder instead of `/tmp`, reads the frame rate without `eval`, and copes with music shorter than the video.
+- ffmpeg-skill: one broken reference link now points to the original repository.

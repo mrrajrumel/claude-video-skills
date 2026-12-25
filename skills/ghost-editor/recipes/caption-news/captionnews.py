@@ -494,7 +494,7 @@ class News:
             os.makedirs(f"{P}/assets/sfx", exist_ok=True)
             dst = f"{P}/assets/sfx/{f}.wav"
             if not os.path.exists(dst):
-                man = json.load(open(f"{SKILL}/library/sfx/manifest.json"))
+                man = json.load(open(f"{SKILL}/library/sfx/manifest.json", encoding="utf-8"))
                 if man.get(f, {}).get("licensed") is False:
                     raise ValueError(f"{f}: not licensed (a rip); never in a port")
                 shutil.copy(f"{SKILL}/library/sfx/{man[f]['file']}", dst)
@@ -580,17 +580,17 @@ i {{ font-style: normal; }}
 """ + "\n".join(self.H) + "\n" + "\n".join(aud) +
                 '\n<script>\nwindow.__timelines = window.__timelines || {};\nconst tl = gsap.timeline({ paused: true });\n' +
                 "\n".join(self.JS) + f'\ntl.set({{}}, {{}}, {DUR:.2f});\nwindow.__timelines["main"] = tl;\n</script>\n</div>\n</body>\n</html>\n')
-        open(f"{P}/index.html", "w").write(html)
+        open(f"{P}/index.html", "w", encoding="utf-8").write(html)
         cards = [(a, b) for _, a, b, k in self.SECTIONS if k == "card"]
         shots = [{"t0": a, "t1": b} for a, b in sorted(cards)]
         os.makedirs(f"{P}/build", exist_ok=True)
         json.dump({"fps": FPS, "beats": sorted(self.BEATS, key=lambda b: b["t0"]), "shots": shots},
-                  open(f"{P}/build/beats.json", "w"), indent=1, ensure_ascii=False)
+                  open(f"{P}/build/beats.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         away = sum(b - a for a, b in cards)
         lines = [f"the speaker's face on screen: {DUR - away:.2f} s of {DUR:.2f} s = {100 * (DUR - away) / DUR:.1f} % (cards {away:.2f} s)",
                  self._check_words(),
                  f"captions: {sum(1 for s in self.SECTIONS if s[3] == 'cap')}; cards: {len(cards)}; sfx: {len(self.SFX)}; html {len(html) // 1024} KB"]
-        open(f"{P}/build/coverage.txt", "w").write("\n".join(lines) + "\n")
+        open(f"{P}/build/coverage.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("\n".join(lines))
         return lines
 

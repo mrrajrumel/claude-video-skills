@@ -387,7 +387,7 @@ def _call_worker(out: Any) -> None:
 
 def version() -> str:
     try:
-        return json.loads((HERE.parent / "package.json").read_text())["version"]
+        return json.loads((HERE.parent / "package.json").read_text(encoding="utf-8"))["version"]
     except Exception:
         return "0"
 

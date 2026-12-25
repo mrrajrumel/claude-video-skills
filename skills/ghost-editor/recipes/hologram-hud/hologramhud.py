@@ -290,12 +290,12 @@ document.querySelectorAll("#root img").forEach((im) => im.addEventListener("load
 """
         open(f"{P}/index.html", "w", encoding="utf-8").write(html)
         shots = [{"t0": s["t0"], "t1": s["t1"]} for s in scenes if s["kind"] == "holo"]
-        json.dump({"fps": FPS, "beats": sorted(self.BEATS, key=lambda b: b["t0"]), "shots": shots}, open(f"{P}/build/beats.json", "w"), indent=1)
+        json.dump({"fps": FPS, "beats": sorted(self.BEATS, key=lambda b: b["t0"]), "shots": shots}, open(f"{P}/build/beats.json", "w", encoding="utf-8"), indent=1)
         face_s = sum(s["t1"] - s["t0"] for s in scenes if s["kind"] == "face")
         lines = [f"face on screen: {face_s:.2f} s of {DUR:.2f} s = {100 * face_s / DUR:.1f} %",
                  f"scenes: {len(scenes)} ({sum(s['kind'] == 'holo' for s in scenes)} HUD); subtitles: {len(self.subs)}; chips: {len(self.chips)}; "
                  f"sfx: {len(self.SFX)} ({10 * len(self.SFX) / DUR:.1f} per 10 s); html {len(html) // 1024} KB"]
-        open(f"{P}/build/coverage.txt", "w").write("\n".join(lines) + "\n")
+        open(f"{P}/build/coverage.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("\n".join(lines))
         return lines
 

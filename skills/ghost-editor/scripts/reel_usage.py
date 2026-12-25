@@ -14,7 +14,7 @@ import json, sys
 def measure(path):
     r = dict(turns=0, tools=0, img=0, fresh=0, cr=0, out=0, models={})
     seen = {}
-    for line in open(path, errors="ignore"):
+    for line in open(path, errors="ignore", encoding="utf-8"):
         try: m = json.loads(line)
         except Exception: continue
         msg = m.get("message") or {}

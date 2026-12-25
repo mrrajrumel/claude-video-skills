@@ -74,7 +74,7 @@ def normalize(src, dst, max_s, fade):
 
 def build(only):
     man_p = os.path.join(SFX, "manifest.json")
-    man = json.load(open(man_p))
+    man = json.load(open(man_p, encoding="utf-8"))
     today = datetime.date.today().isoformat()
     for sid, fid, user, uid, title, role, tags, max_s, fade, what in PACK:
         if only and sid not in only:
@@ -94,8 +94,8 @@ def build(only):
                     "added": man.get(sid, {}).get("added", today), "pack": "cc0",
                     "licence_checked": "2026-10-29 (sound page shows Creative Commons 0; uploader's own recording or synth)"}
         print(f"  {sid:15} {dur:5.2f} s  {role:6}  freesound {fid} by {user}")
-    json.dump(man, open(man_p, "w"), indent=2, ensure_ascii=False)
-    open(man_p, "a").write("\n")
+    json.dump(man, open(man_p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    open(man_p, "a", encoding="utf-8").write("\n")
 
 
 def main():

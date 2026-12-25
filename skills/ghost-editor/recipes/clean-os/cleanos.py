@@ -91,7 +91,7 @@ class CleanOS(Reel):
         if isinstance(shots, str):
             p = shots if os.path.isabs(shots) else os.path.join(self.P, shots)
             out, ve = [], 0.0
-            for q in json.load(open(p))["pieces"]:
+            for q in json.load(open(p, encoding="utf-8"))["pieces"]:
                 d = q.get("vb", q["b"]) - q.get("va", q["a"])
                 out.append((r3(ve), r3(ve + d)))
                 ve += d
@@ -441,9 +441,9 @@ class CleanOS(Reel):
     def _fonts_css(self):
         d = os.path.join(self.P, "assets", "fonts")
         css = os.path.join(d, "fonts-local.css")
-        if not os.path.exists(css) or "Marck" not in open(css).read():
+        if not os.path.exists(css) or "Marck" not in open(css, encoding="utf-8").read():
             subprocess.run([sys.executable, os.path.join(HERE, "fetch_fonts.py"), self.P, "Marck Script"], check=True)
-        return open(css).read().replace("url(", "url(assets/fonts/")
+        return open(css, encoding="utf-8").read().replace("url(", "url(assets/fonts/")
 
     def checks(self):
         """Clean OS budgets on top of the base ones: frame 1 the speaker's face, >= 1.5 s of face between scenes, OS time"""
@@ -522,7 +522,7 @@ html, body {{ margin: 0; background: #000; }}
 </script>
 </body></html>
 """
-        open(os.path.join(self.P, "index.html"), "w").write(html.replace("%ACC%", self.acc))
+        open(os.path.join(self.P, "index.html"), "w", encoding="utf-8").write(html.replace("%ACC%", self.acc))
 
 
 def _icon_default():

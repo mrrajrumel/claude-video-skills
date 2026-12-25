@@ -16,8 +16,8 @@ ap.add_argument("project"); ap.add_argument("xfade_ms", nargs="?", type=float, d
 ap.add_argument("--plan"); ap.add_argument("--audio"); ap.add_argument("--out")
 A = ap.parse_args()
 P = os.path.abspath(A.project); XF = A.xfade_ms / 1000; FPS = 30
-cp = os.path.join(P, "cut.json"); c = json.load(open(cp)) if os.path.exists(cp) else {}
-plan = json.load(open(os.path.join(P, A.plan))) if A.plan else None
+cp = os.path.join(P, "cut.json"); c = json.load(open(cp, encoding="utf-8")) if os.path.exists(cp) else {}
+plan = json.load(open(os.path.join(P, A.plan), encoding="utf-8")) if A.plan else None
 if plan:
     SEG = [(q["a"], q["b"]) for q in plan["pieces"]]
     TAKE = list(np.cumsum([0 if q.get("same") else 1 for q in plan["pieces"]]))

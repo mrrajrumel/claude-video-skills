@@ -98,7 +98,7 @@ def api_key():
     key = os.environ.get("GEMINI_API_KEY")
     envp = os.path.join(HERE, "..", ".env")
     if not key and os.path.exists(envp):
-        m = re.search(r"GEMINI_API_KEY\s*=\s*['\"]?([^'\"\n]+)", open(envp).read())
+        m = re.search(r"GEMINI_API_KEY\s*=\s*['\"]?([^'\"\n]+)", open(envp, encoding="utf-8").read())
         key = m.group(1).strip() if m else None
     if not key:
         raise RuntimeError("no GEMINI_API_KEY (env or the skill's .env)")
@@ -296,7 +296,7 @@ def main():
         sys.exit(2)
     out = a.out or f"{os.path.splitext(os.path.basename(a.render))[0]}.allframes-{a.fps:g}fps.json"
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    json.dump(res, open(out, "w"), ensure_ascii=False, indent=1)
+    json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     u = res["usage"]
     print(f"{os.path.basename(a.render)}: {len(res['findings'])} finding(s) at {a.fps:g} fps -> {out}")
     for f in res["findings"]:

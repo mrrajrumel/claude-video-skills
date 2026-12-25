@@ -71,13 +71,13 @@ def load_brief(P):
     bp, _ = paths(P)
     if not os.path.exists(bp):
         sys.exit(f"no brief yet: image_pick.py brief {P} --line id=\"…\"")
-    return json.load(open(bp))
+    return json.load(open(bp, encoding="utf-8"))
 
 
 def save_brief(P, b):
     bp, _ = paths(P)
     os.makedirs(os.path.dirname(bp), exist_ok=True)
-    json.dump(b, open(bp, "w"), ensure_ascii=False, indent=1)
+    json.dump(b, open(bp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 # --- brief -----------------------------------------------------------------------------------------------------------
@@ -90,7 +90,7 @@ BRIEF_SCHEMA = {"type": "OBJECT", "properties": {
 
 def cmd_brief(A):
     P = os.path.abspath(A.project)
-    old = json.load(open(paths(P)[0])) if os.path.exists(paths(P)[0]) else {"lines": []}
+    old = json.load(open(paths(P)[0], encoding="utf-8")) if os.path.exists(paths(P)[0]) else {"lines": []}
     b = {"reel": A.context or old.get("reel", ""), "frame": A.frame or old.get("frame", ""), "lines": old["lines"]}
     for spec in A.line:
         lid, text = spec.split("=", 1)

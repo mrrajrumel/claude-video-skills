@@ -83,7 +83,7 @@ def asr(lang, mlx_model=MLX_MODEL, whisper_model="turbo"):
 def load_words(path):
     """islands.json ([{a, b, text, words: [{w, a, b, p}]}]), a whisper json ({segments: [{words: [{word, start, end}]}]})
     or a flat [{w|word, a|start, b|end}] list -> [{w, a, b, p}] in time order"""
-    d = json.load(open(path))
+    d = json.load(open(path, encoding="utf-8"))
     if isinstance(d, dict):
         return [{"w": x["word"].strip(), "a": x["start"], "b": x["end"], "p": x.get("probability", 1)}
                 for s in d["segments"] for x in s.get("words") or []]
@@ -109,7 +109,7 @@ def transcribe(src, model, lang, backend="whisper", mlx_model=MLX_MODEL):
         if lang:
             cmd += ["--language", lang]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
-        return json.load(open(os.path.join(td, "audio.json")))
+        return json.load(open(os.path.join(td, "audio.json"), encoding="utf-8"))
 
 
 def main():
@@ -124,9 +124,9 @@ def main():
     a = ap.parse_args()
     if a.backend == "mlx" and not a.raw and not ensure_mlx(__file__):
         sys.exit(f"--backend mlx: no mlx_whisper in this python or {MLXW_PY} (set MLXW_PY)")
-    data = json.load(open(a.raw)) if a.raw else transcribe(a.src, a.model, a.lang, a.backend, a.mlx_model)
+    data = json.load(open(a.raw, encoding="utf-8")) if a.raw else transcribe(a.src, a.model, a.lang, a.backend, a.mlx_model)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(data, open(a.out, "w"))
+    json.dump(data, open(a.out, "w", encoding="utf-8"))
     print("\n  start    end   gap  text   (original seconds; * = restart marker)")
     prev = 0.0
     for s in data["segments"]:

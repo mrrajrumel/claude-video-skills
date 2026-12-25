@@ -849,16 +849,16 @@ window.__timelines["main"] = tl;
 </body>
 </html>
 """
-        open(f"{P}/index.html", "w").write(html)
+        open(f"{P}/index.html", "w", encoding="utf-8").write(html)
         shots = [{"t0": c.t0, "t1": c.t1, "name": c.name} for c in self.CARDS]
-        json.dump({"fps": FPS, "beats": self.BEATS, "shots": shots}, open(f"{P}/build/beats.json", "w"), indent=1, ensure_ascii=False)
+        json.dump({"fps": FPS, "beats": self.BEATS, "shots": shots}, open(f"{P}/build/beats.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         # the face share: the time no card covers the frame
         cover = sorted((c.t0, c.t1) for c in self.CARDS)
         n = int(DUR * FPS)
         vis = sum(1 for i in range(n) if not any(a <= i / FPS < b for a, b in cover))
         lines = [f"face on screen (no card): {vis / FPS:.2f} s of {DUR:.2f} s = {100 * vis / n:.1f} %",
                  f"cards: {len(self.CARDS)}; sfx: {len(self.SFX)} ({len(self.SFX) / DUR * 10:.1f} per 10 s); html {len(html) // 1024} KB"]
-        open(f"{P}/build/coverage.txt", "w").write("\n".join(lines) + "\n")
+        open(f"{P}/build/coverage.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("\n".join(lines))
         return lines
 

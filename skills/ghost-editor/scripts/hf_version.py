@@ -14,7 +14,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, "HF_VERSION")
-PINNED = open(FILE).read().strip()
+PINNED = open(FILE, encoding="utf-8").read().strip()
 VERSION = os.environ.get("HF_VERSION") or PINNED
 os.environ.setdefault("HYPERFRAMES_FFMPEG_PATH", os.path.join(HERE, "hf_ffmpeg.sh"))
 

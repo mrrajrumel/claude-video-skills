@@ -291,7 +291,7 @@ def download_fonts(css, family, out):
                      f"font-weight: {wt.group(1).strip() if wt else '400'}; font-display: block; "
                      f"src: url('{name}') format('woff2'); unicode-range: {ur.group(1).strip() if ur else 'U+0-FFFF'}; }}")
     if faces:
-        open(os.path.join(out, "fonts.css"), "w").write("\n".join(faces) + "\n")
+        open(os.path.join(out, "fonts.css"), "w", encoding="utf-8").write("\n".join(faces) + "\n")
     return len(faces)
 
 
@@ -303,10 +303,10 @@ def simple_icons():
         for path in ("data/simple-icons.json", "_data/simple-icons.json"):
             t = get(f"https://cdn.jsdelivr.net/npm/simple-icons@latest/{path}")
             if t:
-                open(f, "w").write(t)
+                open(f, "w", encoding="utf-8").write(t)
                 break
     try:
-        d = json.load(open(f))
+        d = json.load(open(f, encoding="utf-8"))
     except Exception:
         return []
     return d.get("icons", d) if isinstance(d, dict) else d
@@ -333,7 +333,7 @@ def render(src, png, w=640, h=320, bg="#8a8a8a"):
         page = os.path.join(td, "r.html")
         local = os.path.join(td, os.path.basename(src))
         shutil.copy(src, local)
-        open(page, "w").write(f'<html><body style="margin:0;background:{bg};width:{w}px;height:{h}px;display:flex;'
+        open(page, "w", encoding="utf-8").write(f'<html><body style="margin:0;background:{bg};width:{w}px;height:{h}px;display:flex;'
                               f'align-items:center;justify-content:center"><img src="{os.path.basename(src)}" '
                               f'style="max-width:{w - 40}px;max-height:{h - 40}px;width:auto;height:auto;min-width:40px"></body></html>')
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={w},{h}",
@@ -349,7 +349,7 @@ def mono(src, dst_stem, colour):
         t = re.sub(r"(<svg\b[^>]*>)", r'\1<style>*{fill:%s !important;stroke:%s !important}</style>' % (colour, colour),
                    t, count=1)
         t = re.sub(r'(fill|stroke)="none"', r'\1="none" style="\1:none !important"', t)
-        open(dst_stem + ".svg", "w").write(t)
+        open(dst_stem + ".svg", "w", encoding="utf-8").write(t)
         return dst_stem + ".svg"
     try:
         im = Image.open(src).convert("RGBA")
@@ -414,7 +414,7 @@ def cmd_pull(a):
         else:
             print(f"  {url} refuses scripts ({e.__class__.__name__}: {str(e)[:60]}); kit from simple-icons only")
             page = ""
-    open(os.path.join(out, "page.html"), "w").write(page)
+    open(os.path.join(out, "page.html"), "w", encoding="utf-8").write(page)
     metas = {(m.get("property") or m.get("name") or "").lower(): m.get("content", "") for m in tags(page, "meta")}
     title = re.search(r"<title[^>]*>([^<]+)", page, re.I)
     name = a.name or metas.get("og:site_name") or (re.split(r"\s[|\-–—:·]\s", html.unescape(title.group(1)).strip())[0]
@@ -530,10 +530,10 @@ def cmd_pull(a):
     logo_c = []
     if kit.get("logo"):
         lp = os.path.join(out, kit["logo"])
-        logo_c = svg_colours(open(lp, errors="ignore").read()) if lp.endswith(".svg") else raster_colours(lp)
+        logo_c = svg_colours(open(lp, errors="ignore", encoding="utf-8").read()) if lp.endswith(".svg") else raster_colours(lp)
         if not logo_c and kit.get("icon"):
             ip = os.path.join(out, kit["icon"])
-            logo_c = svg_colours(open(ip, errors="ignore").read()) if ip.endswith(".svg") else raster_colours(ip)
+            logo_c = svg_colours(open(ip, errors="ignore", encoding="utf-8").read()) if ip.endswith(".svg") else raster_colours(ip)
     theme = hex6(metas.get("theme-color", "") or "")
     order = [(si["hex"] if si and chromatic(si["hex"]) else None, "simple-icons official hex"),
              (brandvar[0] if brandvar else None, "a --brand/--primary/--accent CSS variable"),
@@ -600,7 +600,7 @@ def cmd_pull(a):
         ok = sum(s["people"] == "pass" for s in shots)
         print(f"  shots: {ok} pass, {len(shots) - ok} rejected or unchecked (people rules)")
     kit["shots"] = shots
-    json.dump(kit, open(os.path.join(out, "kit.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(kit, open(os.path.join(out, "kit.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     sheet(out)
     print(f"  -> {out}/kit.json + sheet.jpg (LOOK at the sheet before a card uses the kit)")
     return 0 if kit.get("logo") else 1
@@ -615,7 +615,7 @@ def font(size):
 
 
 def sheet(out):
-    kit = json.load(open(os.path.join(out, "kit.json")))
+    kit = json.load(open(os.path.join(out, "kit.json"), encoding="utf-8"))
     W = 1600
     cv = Image.new("RGB", (W, 1500), "#f2f2f2")
     d = ImageDraw.Draw(cv)
@@ -666,7 +666,7 @@ def sheet(out):
 
 
 def cmd_show(a):
-    kit = json.load(open(os.path.join(a.dir, "kit.json")))
+    kit = json.load(open(os.path.join(a.dir, "kit.json"), encoding="utf-8"))
     fo = kit.get("font", {})
     print(f"{kit['name']}  {kit['url']}  (pulled {kit['fetched']})")
     print(f"  logo {kit.get('logo')} ({kit.get('logo_tone')})  on white {kit.get('logo_on_white')}  on dark "

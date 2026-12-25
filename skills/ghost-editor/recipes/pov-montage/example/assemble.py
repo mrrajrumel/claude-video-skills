@@ -15,11 +15,11 @@ Edit SRC (clip id -> your file) and PHONE before the first run.
 import json, os, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-X264_THREADS = open(os.path.join(HERE, "..", "..", "..", "scripts", "X264_THREADS")).read().strip()  # every libx264 encode (scripts/x264.py)
+X264_THREADS = open(os.path.join(HERE, "..", "..", "..", "scripts", "X264_THREADS"), encoding="utf-8").read().strip()  # every libx264 encode (scripts/x264.py)
 SRC = {c: os.path.expanduser(f"~/Downloads/pov/{c}.mov") for c in ["gull", "pier", "kiosk", "walk", "bench"]}   # smart-glasses clips, 3:4
 SRC["selfie"] = os.path.expanduser("~/Downloads/pov/selfie.mov")                                                  # a phone clip, 9:16
 PHONE = {"selfie"}
-edl = json.load(open(os.path.join(HERE, "edl.json")))["segments"]
+edl = json.load(open(os.path.join(HERE, "edl.json"), encoding="utf-8"))["segments"]
 os.makedirs(os.path.join(HERE, "build", "segs"), exist_ok=True)
 os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
 
@@ -60,7 +60,7 @@ for i, s in enumerate(edl):
     print(f"{i:02d} {s['clip']} {s['a']:7.2f}-{s['b']:7.2f} x{s['speed']} -> {mp[-1]['edit_start']:6.2f}-{mp[-1]['edit_end']:6.2f}  {s['note']}")
 
 lst = os.path.join(HERE, "build", "segs", "list.txt")
-open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+open(lst, "w", encoding="utf-8").write("".join(f"file '{p}'\n" for p in parts))
 raw = os.path.join(HERE, "build", "assembled.mov")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", raw], check=True)
 # normalise: two-pass loudnorm to -16 LUFS, true peak -1.5
@@ -69,5 +69,5 @@ j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
 ln = f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-c:v", "copy", "-af", ln + ",aresample=48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                 os.path.join(HERE, "assets", "talk.mp4")], check=True)
-json.dump(mp, open(os.path.join(HERE, "build", "edl_map.json"), "w"), indent=1)
+json.dump(mp, open(os.path.join(HERE, "build", "edl_map.json"), "w", encoding="utf-8"), indent=1)
 print(f"total {t:.2f}s -> assets/talk.mp4")

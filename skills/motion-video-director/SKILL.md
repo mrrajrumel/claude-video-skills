@@ -1,6 +1,6 @@
 ---
 name: motion-video-director
-description: Plan, direct and produce code-drawn 2D/3D motion graphics and edited videos (reels, hooks, SaaS/product explainers, talking-head edits) locally: references + story, an ElevenLabs VO script, then build, preview and render. Use when the user asks to make, edit, animate, caption, voice or sound-design a video.
+description: "Plan, direct and produce code-drawn 2D/3D motion graphics and edited videos (reels, hooks, SaaS/product explainers, talking-head edits) locally: references + story, an ElevenLabs VO script, then build, preview and render. Use when the user asks to make, edit, animate, caption, voice or sound-design a video."
 ---
 
 # Motion Video Director (loader)

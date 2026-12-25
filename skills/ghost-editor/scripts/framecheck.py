@@ -166,7 +166,7 @@ def main():
         rep["flicker_free"] = len(flags) == 0
         if ImageDraw is not None:
             chart(d, [f["frame"] for f in flags], os.path.join(build, "framecheck.png"), a.fps)
-    json.dump(rep, open(os.path.join(build, "framecheck.json"), "w"), indent=1)
+    json.dump(rep, open(os.path.join(build, "framecheck.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(rep, indent=1))
 
 

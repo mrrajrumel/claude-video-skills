@@ -26,7 +26,7 @@ def gemini_key():
     key = os.environ.get("GEMINI_API_KEY")
     envp = os.path.join(HERE, "..", ".env")
     if not key and os.path.exists(envp):
-        m = re.search(r"GEMINI_API_KEY\s*=\s*['\"]?([^'\"\n]+)", open(envp).read())
+        m = re.search(r"GEMINI_API_KEY\s*=\s*['\"]?([^'\"\n]+)", open(envp, encoding="utf-8").read())
         key = m and m.group(1).strip()
     return key
 
