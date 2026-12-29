@@ -1,11 +1,11 @@
 ---
 name: street-film-3d
-description: Turns a short script into a finished 3D brand film on a British high street, with cars, walking drivers, a cafe, a fuel stop, phone close-ups and sound. Use when someone types /street-film-3d, gives a script for a 3D promo, reel or ad about drivers, taxis, car hire, delivery, shops or local offers, or asks for a video like the demo.
+description: Turns a short script into a finished 3D brand film on a British high street, with photo-real app shots, cars, a main character, a cafe, a fuel stop, phone close-ups and sound. Use when someone types /street-film-3d, gives a script for a 3D promo, reel or ad about drivers, taxis, car hire, delivery, shops or local offers, or asks for a video like the demo.
 ---
 
 # Street Film 3D
 
-One script in, one MP4 out. Everything is real 3D made in code: no stock clips, no paid services, no generated footage.
+One script in, one MP4 out. Everything is real 3D made in code: no stock clips, no paid services. The person's own photos and videos can be mixed in as shots.
 
 ## Steps
 
@@ -13,10 +13,15 @@ One script in, one MP4 out. Everything is real 3D made in code: no stock clips, 
 2. **Turn the script into shots.** Each sentence becomes one shot from the table below. Copy `examples/demo/film.json`, change it, and keep it next to the logo. All fields are in `reference/film-json.md`.
 3. **Check:** `python3 scripts/make.py check film.json`
 4. **Look first:** `python3 scripts/make.py stills film.json --scale 0.5`, then open every picture. Fix anything cut off, hidden or wrong before going on.
-5. **Render once:** `python3 scripts/make.py render film.json`. A 20 second film takes about 20 to 40 minutes without a graphics card, so run it in the background and read its progress lines.
+5. **Render once:** `python3 scripts/make.py render film.json`. A 20 second film takes about 20 to 40 minutes without a graphics card (more with `hero` shots), so run it in the background and read its progress lines.
 6. **Check the MP4** (length, sound, a few frames) and hand it over.
+7. **Clean B-roll**, if they want it: `python3 scripts/make.py broll film.json` joins the finished scenes without words, using only shots with the main character. It needs no new drawing.
 
-Run the commands from this skill's folder. First run only: `pip install -r requirements.txt`. You also need Node.js, ffmpeg and Chrome (or `playwright install chromium`).
+First run only: `pip install -r requirements.txt`. You also need Node.js, ffmpeg and Chrome (or `playwright install chromium`). `hero` shots also need Blender, which installs like any Python package:
+
+```
+uv venv -p 3.11 .blender && uv pip install -p .blender/bin/python bpy pillow fonttools brotli skia-pathops
+```
 
 ## Shots
 
@@ -34,36 +39,62 @@ Run the commands from this skill's folder. First run only: `pip install -r requi
 | showing an ID or code at the till | `till`, then `scan` |
 | saving on groceries | `shopscan` |
 | finding a toilet or a place nearby | `map`, then `toilet` |
-| a feeling, a promise or a question with no place in it | `clip` (see below) |
+| a feeling, a promise or a question with no place in it | `clip` (see The main character) |
+| the hook, the app itself, the total saved | `hero` (see Photo-real shots) |
+| something the person has a photo or video of | `media` (see Their photos and videos) |
 | big finish before the logo | `rise` (keep it last, with empty text) |
+
+## Photo-real shots
+
+Three studio shots in the style of ride and wallet app ads, drawn with Blender in the brand colours and logo. Write `{ "shot": "hero", "name": "launch", "text": ["Out all day?"], "seconds": 2.2 }`.
+
+| `name` | What it shows | Use it for |
+|---|---|---|
+| `launch` | the car drives out of a giant phone, three offer cards pop up | the first two seconds |
+| `nearby` | the main character on a map, the road circles him, pins land | finding a shop, a pump, a place |
+| `total` | the money saved as big glossy numbers, with fuel, coffee, groceries and coins | the payoff before the end |
+
+Amounts and shop names come from `app.savings`. Each shot takes 10 to 20 minutes without a graphics card, so use two or three in a film. Leave them out if Blender cannot be installed. They cannot be the last shot.
 
 ## The main character
 
-Every film follows the same person: loose black curls, black face mask, black hoodie with the sleeves pushed up, cargo trousers, white trainers, black watch. He drives the lead car, does every scene on foot, and his is the hand holding the phone. Keep him unless the person asks for someone else. `cast.driver` changes his colours; `"look": "plain"` swaps the outfit for a simple jacket.
-
-## Character clips
-
-Five ready clips show the same character. They are cut out and stood in the real 3D street, with evening light and a shadow, so they match the shots around them. Pick the clip from what the line means, then write it as a shot:
+Every film follows the same person: loose black curls, black face mask, black hoodie, cargo trousers, white trainers. He is a set of cut-out pictures in `poses/`, placed in the street with its light and shadow. He breathes, shifts his weight, blinks and looks at his phone. The street shots pick the right pose by themselves. For a line with no place in it, choose one:
 
 `{ "shot": "clip", "name": "phone-close", "text": ["Open the app."], "seconds": 1.6 }`
 
 | The line is about | `name` | What it shows |
 |---|---|---|
-| meeting him, a promise, speaking to the viewer | `front` | half body, looks at us, then turns away |
-| opening the app, finding, reading an offer | `phone-close` | close-up, reads the phone, slow push in |
-| choosing, booking, waiting, comparing | `phone-stand` | full body with the phone, camera goes round him |
-| on the way somewhere, following the map | `phone-walk` | full body, walks while reading the phone |
-| arriving, leaving, back to work | `walk` | full body, walks, no phone |
+| meeting him, a promise, speaking to the viewer | `front` | half body, looks at us |
+| opening the app, reading an offer | `phone-close` | close-up with the phone |
+| choosing, booking, waiting | `phone-stand` | full body with the phone |
+| on the way, following the map | `phone-turn` | full body, turned to the side |
+| showing the phone, paying | `phone-side` | full body, holds the phone out |
+| leaving, back to work | `back` | full body from behind |
 
-Rules for picking:
+Add `"place"` (`pavement`, `street`, `station` or `shops`) to move him. Never put two of these side by side, and use three or four in one film at most. When you show the shot list, name the pose chosen for each line, so it can be swapped.
 
-- Use a clip where the line has no place in it. If the script names a shop, a pump, a till or a street, use the street shot.
-- Clips are 2.8 seconds long. 1.6 to 2 seconds looks best, because he turns away after that. Use `from` to start later.
-- `place` moves a clip: `station` (by the car at the fuel stop), `street`, `shops` or `pavement`. Match it to the shot before or after.
-- Never put two clips side by side, and use three or four in one film at most.
-- When you show the person the shot list, name the clip chosen for each line, so they can swap it.
+Another character: save full-colour pictures with a transparent background in `poses/`, 1300 px tall or more, under the same file names, and adjust `poses/poses.json`.
 
-New clips: `python3 scripts/cutout.py my-move.gif` cuts out the background on this computer (needs `pip install "rembg[cpu]"`), then copy a similar entry in `clips/clips.json` and change its name and words. Use a GIF or video of about 3 seconds on a plain backdrop.
+## Their photos and videos
+
+`{ "shot": "media", "file": "shop.jpg", "fit": "card", "text": ["Find us here."], "seconds": 2 }`
+
+`fit` is `full` (fills the frame) or `card` (a rounded card over a soft copy of itself). `from` is the second a video starts at. Use only files the person owns or may use, never clips saved from someone else's ad.
+
+## Words on screen
+
+Pick a `style` for each shot, and change it from shot to shot:
+
+| `style` | How it moves | Good for |
+|---|---|---|
+| `soft` | words come into focus one by one, light passes over the last | calm lines |
+| `stack` | small and big words build up like a poster | a promise |
+| `notify` | a dark pill springs open with the logo, like a phone alert | open the app, news |
+| `search` | the words are typed into a search bar | find, near you |
+| `beat` | big rolling number, hits on the beat | amounts (picked by itself) |
+| `list` | the day's stops as a playlist, the total counts up | the sum of the day |
+
+Changing words or styles never redraws the scenes, so it takes only a few minutes.
 
 ## What makes it good
 
@@ -81,4 +112,5 @@ New clips: `python3 scripts/cutout.py my-move.gif` cuts out the background on th
 - Changing one shot is quick: finished shots are kept in `shots/` and only the changed ones are rendered again.
 - Out of memory: add `--jobs 1`.
 - Too slow: `--scale 0.5` for drafts. With a real graphics card set `STREET_FILM_GPU=1`.
+- A `hero` shot stopped: read `shots/hero-.../blender.log`, then run the same command again. Finished pictures are kept.
 - Logo looks blobby in 3D: ask for a simpler one-colour version.

@@ -163,7 +163,7 @@ Copy any folder from `skills/` into your tool's skills folder, e.g. `~/.claude/s
 
 | Skill | What it does | Needs |
 |---|---|---|
-| [`street-film-3d`](skills/street-film-3d/) | Turns a script and a logo into a 3D street film: cars, a main character, shops, phone close-ups, captions and sound. [Tutorial](skills/street-film-3d/README.md). | Node, Python 3.10+, ffmpeg, Chrome or Playwright |
+| [`street-film-3d`](skills/street-film-3d/) | Turns a script and a logo into a 3D ad: photo-real app shots, cars, one main character, shops, your own photos and videos, moving captions and sound. Clean B-roll too. [Tutorial](skills/street-film-3d/README.md). | Node, Python 3.10+, ffmpeg, Chrome or Playwright; Blender (`pip install bpy`) for photo-real shots |
 | [`motion-broll`](skills/motion-broll/) | Motion-graphic B-roll for a talking-head video: one morphing shape driven by a cursor, every change on a spoken word. | Node, Python 3, ffmpeg, Playwright |
 | [`object-separation`](skills/object-separation/) | Separates a person, product or hand from the background on your own machine, with per-frame masks. | Python 3.10+, ffmpeg, PyTorch, SAM 2 (downloads 156–898 MB) |
 | [`sound-effects`](skills/sound-effects/) | A measured sound pass: cue list, beat grid, real CC0 effects, -16 LUFS mix and five timestamps to check by ear. | Python 3.10+, ffmpeg, librosa |

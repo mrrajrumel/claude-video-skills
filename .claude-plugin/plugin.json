@@ -2,7 +2,7 @@
   "name": "video-creator-skills",
   "displayName": "Video Creator Skills",
   "description": "36 video skills in one install: yt-dlp, Whisper, FFmpeg, reels and shorts, Three.js, HyperFrames and motion graphics. Curated by Rumel Ahmed; each skill credited to its original author.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": {
     "name": "Rumel Ahmed",
     "url": "https://github.com/mrrajrumel"

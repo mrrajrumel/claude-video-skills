@@ -4,14 +4,17 @@
   make.py check  film.json              check the script, list shots and running time
   make.py stills film.json              one picture per shot (look at these first)
   make.py render film.json              the finished video with sound
+  make.py broll  film.json              the same scenes without words, only shots with the main character
 Options: --scale 0.5 (quick draft), --jobs 2, --out folder
 """
 import argparse, functools, hashlib, http.server, json, os, shutil, subprocess, sys, threading, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-MOVES = "rear driver fleet side fuel board shop nose rise meet pump fuelscan walk till scan shopscan map toilet clip".split()
-CLIPS = json.loads((HERE / "clips" / "clips.json").read_text())
+MOVES = "rear driver fleet side fuel board shop nose rise meet pump fuelscan walk till scan shopscan map toilet clip hero media".split()
+NOBODY = "rear driver fleet side fuel board shop nose rise media".split()  # he is in the car or not there
+HEROES = ("launch", "nearby", "total")
+POSES = json.loads((HERE / "poses" / "poses.json").read_text())
 SIZES = {"9:16": (1080, 1920), "1:1": (1080, 1080), "4:5": (1080, 1350), "16:9": (1920, 1080)}
 
 APP = {"id": "Driver ID", "idText": "Show this at the till", "show": "Ready to scan", "saved": "You saved", "was": "Price", "paid": "You paid", "currency": "£",
@@ -43,17 +46,24 @@ def load(path):
         s["text"] = [s["text"]] if isinstance(s.get("text"), str) else s.get("text", [])
         if len(s["text"]) > 2 or any(len(t) > 22 for t in s["text"]):
             fail(f"shot {i}: use at most 2 lines of 22 characters")
+        if s.get("style") not in (None, "soft", "beat", "stack", "notify", "search", "list"):
+            fail(f"shot {i}: style must be soft, beat, stack, notify, search or list")
         s.setdefault("seconds", 2)
-        if s["shot"] == "clip":
-            if s.get("name") not in CLIPS:
-                fail(f'shot {i}: a clip needs "name", one of: {", ".join(CLIPS)}')
-            if s.get("from", 0) + s["seconds"] * s.get("speed", 1) > 2.8:
-                fail(f"shot {i}: clips are 2.8 seconds long. Shorten it or lower \"speed\"")
-            if i == len(f["shots"]):
-                fail("end on a street shot such as rise, not on a clip")
-            s["info"] = {k: v for k, v in CLIPS[s["name"]].items() if k not in ("shows", "use", "keywords")}
+        if s["shot"] == "meet":
+            s.setdefault("name", "front")
+        if s["shot"] in ("clip", "meet"):
+            if s.get("name") not in POSES:
+                fail(f'shot {i}: "clip" needs "name", one of: {", ".join(POSES)}')
             if s.get("place") not in (None, "pavement", "street", "station", "shops"):
                 fail(f"shot {i}: place must be pavement, street, station or shops")
+            s["info"] = {k: v for k, v in POSES[s["name"]].items() if k not in ("shows", "use", "keywords")}
+        if s["shot"] == "hero" and s.get("name") not in HEROES:
+            fail(f'shot {i}: "hero" needs "name", one of: {", ".join(HEROES)}')
+        if s["shot"] == "media":
+            if not s.get("file") or not (path.parent / s["file"]).exists():
+                fail(f'shot {i}: "media" needs "file", a photo or video next to film.json')
+            if s.setdefault("fit", "full") not in ("full", "card"):
+                fail(f"shot {i}: fit must be full or card")
         if not 1 <= s["seconds"] <= 6:
             fail(f"shot {i}: seconds must be 1 to 6")
     f["end"] = {"title": "", "link": "", "note": "", "seconds": 2, **f.get("end", {})}
@@ -61,6 +71,9 @@ def load(path):
     if f["shape"] not in SIZES:
         fail("shape must be " + ", ".join(SIZES))
     f.setdefault("fps", 30)
+    f["photo"] = {"scale": .6, "samples": 12, **f.get("photo", {})}
+    if f["shots"][-1]["shot"] in ("hero", "media"):
+        fail("the last shot runs on under the end card, so it cannot be a hero or media shot")
     f["words"] = {"ask": ["Drivers", "welcome"], "banner": ["Made for", "drivers"], "toilet": "Toilet", **f.get("words", {})}
     app = f.get("app", {})
     f["app"] = {**APP, **app, "savings": {k: {**v, **app.get("savings", {}).get(k, {})} for k, v in APP["savings"].items()}}
@@ -77,6 +90,8 @@ def load(path):
         s.setdefault("c", "")
         if i < 2 and f["shops"][i].get("img"):
             s.setdefault("img", ("fb", "rg")[i])
+    if f.setdefault("type", "mix") not in ("mix", "soft", "beat"):
+        fail("type must be mix, soft or beat")
     f["_dir"] = path.parent
     f["_name"] = path.stem
     return f
@@ -107,14 +122,9 @@ def build(f, out):
         fail(f"logo not found: {logo}")
     import outlines
     outlines.write(logo, HERE / "assets" / "PlusJakartaSans.woff2", d / "art.js")
-    for s in f["shots"]:
-        if s["shot"] == "clip":  # colour on top, matte below; placed in the street by film.js
-            c = d / f"clip-{s['name']}"
-            if not c.exists():
-                print("Preparing clip", s["name"], flush=True)
-                c.mkdir()
-                subprocess.run(["ffmpeg", "-v", "error", "-i", str(HERE / "clips" / (s["name"] + ".mp4")), "-q:v", "2", str(c / "%03d.jpg")], check=True)
-            s["info"]["frames"] = len(list(c.glob("*.jpg")))
+    f["poses"] = {k: {a: b for a, b in v.items() if a not in ("shows", "use", "keywords")} for k, v in POSES.items()}
+    for k in POSES:
+        shutil.copy(HERE / "poses" / f"{k}.png", d / f"pose-{k}.png")
     cfg = {k: v for k, v in f.items() if not k.startswith("_")}
     (d / "config.js").write_text("window.FILM=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";", encoding="utf-8")
     return d
@@ -137,7 +147,7 @@ def wait(page, what, errors):
     sys.exit("The scene took too long to start")
 
 
-def browser(d, size):
+def browser(d, size, layer=None):
     from playwright.sync_api import sync_playwright
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(d)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -153,7 +163,7 @@ def browser(d, size):
     page.set_default_timeout(600000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.add_init_script("window.__hold=1;window.__shutter=.024")
+    page.add_init_script(f"window.__hold=1;window.__shutter=.024;window.__layer={json.dumps(layer)}")
     page.goto(f"http://127.0.0.1:{srv.server_port}/index.html")
     ready = lambda what: wait(page, what, errors)
     ready("window.__ready")
@@ -168,7 +178,7 @@ def browser(d, size):
 
 
 def part(d, size, fps, a, z, dest):
-    page, close = browser(d, size)
+    page, close = browser(d, size, "scene")
     tmp = dest.with_name("tmp_" + dest.name)
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
                             "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast",
@@ -186,9 +196,78 @@ def part(d, size, fps, a, z, dest):
     close()
 
 
+def blender():
+    """The Python that has Blender in it (pip install bpy)."""
+    for p in (os.environ.get("BLENDER_PYTHON"), str(HERE / ".blender" / "bin" / "python"), sys.executable):
+        if p and shutil.which(p) and not subprocess.run([p, "-c", "import bpy"], capture_output=True).returncode:
+            return p
+    fail(f"photo-real shots need Blender. Set it up once:\n  uv venv -p 3.11 {HERE}/.blender && uv pip install -p {HERE}/.blender/bin/python bpy pillow fonttools brotli skia-pathops\nor leave the hero shots out")
+
+
+def hero(f, s, size, frames, folder, only=None):
+    """Draw one photo-real shot as pictures. Finished pictures are kept, so a stopped run carries on."""
+    folder.mkdir(parents=True, exist_ok=True)
+    k = f["photo"]["scale"]
+    logo = f["_dir"] / f["logo"]
+    if logo.suffix.lower() == ".svg":
+        import cairosvg
+        cairosvg.svg2png(url=str(logo), write_to=str(folder / "logo.png"), output_width=1400)
+        logo = folder / "logo.png"
+    job = {"name": s["name"], "seconds": frames / f["fps"], "fps": f["fps"], "size": [int(v * k) // 2 * 2 for v in size], "samples": f["photo"]["samples"],
+           "brand": f["brand"], "app": f["app"], "logo": str(logo)}
+    (folder / "job.json").write_text(json.dumps(job))
+    log = open(folder / "blender.log", "w")
+    q = subprocess.Popen([blender(), str(HERE / "scripts" / "hero.py"), str(folder / "job.json"), str(folder), *([str(only)] if only is not None else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    t, n = time.time(), 0
+    for line in q.stdout:
+        log.write(line)
+        log.flush()
+        if line.startswith("hero frame"):
+            n += 1
+            if n % 10 == 0:
+                left = frames - len(list(folder.glob("f*.jpg")))
+                print(f"  {s['name']}: {frames - left}/{frames}, about {(time.time() - t) / n * left / 60:.1f} min left", flush=True)
+    if q.wait():
+        sys.exit(f"Blender stopped, see {folder / 'blender.log'}")
+
+
+def hero_film(folder, size, fps, dest):
+    tmp = dest.with_name("tmp_" + dest.name)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", str(folder / "f%04d.jpg"),
+                    "-vf", f"scale={size[0]}:{size[1]}:flags=lanczos:out_color_matrix=bt709:out_range=tv,unsharp=5:5:.55:3:3:0,noise=alls=3:allf=t,format=yuv420p", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast",
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(tmp)], check=True)
+    tmp.rename(dest)
+
+
+def media(f, s, size, frames, dest, still=False):
+    """Your own photo or video as a shot: it fills the frame, or floats as a card over a soft copy of itself."""
+    src, fps, (w, h) = f["_dir"] / s["file"], f["fps"], size
+    film = src.suffix.lower() in (".mp4", ".mov", ".webm", ".m4v", ".gif")
+    n, grow = max(1, frames - 1), .08
+    read = ["-ss", str(s.get("from", 0)), "-stream_loop", "-1", "-i", str(src)] if film else ["-loop", "1", "-framerate", str(fps), "-i", str(src)]
+    cover = lambda a, b: f"scale={a}:{b}:force_original_aspect_ratio=increase:flags=lanczos,crop={a}:{b},setsar=1"
+    push = lambda a, b: f"scale=w='2*trunc({a}*(1+{grow}*n/{n})/2)':h='2*trunc({b}*(1+{grow}*n/{n})/2)':eval=frame:flags=bicubic"
+    if s["fit"] == "full":
+        g = f"[0:v]fps={fps},{cover(w, h)},{push(w, h)},crop={w}:{h}[v]"
+    else:
+        from PIL import Image, ImageDraw
+        cw, ch = int(w * .8) // 2 * 2, int(min(h * .56, w * .8 * 1.25)) // 2 * 2
+        m = Image.new("L", (cw * 3, ch * 3), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, cw * 3 - 1, ch * 3 - 1), int(cw * .21), fill=255)
+        mask = dest.with_name(dest.stem + "-mask.png")
+        m.resize((cw, ch), Image.LANCZOS).save(mask)
+        read += ["-loop", "1", "-framerate", str(fps), "-i", str(mask)]
+        g = (f"[0:v]fps={fps},split[a][b];[a]{cover(w // 8, h // 8)},gblur=sigma=7,scale={w}:{h},colorchannelmixer=rr=.55:gg=.55:bb=.55[bg];"
+             f"[b]{cover(cw, ch)},format=rgba[c];[1:v]format=gray[m];[c][m]alphamerge,{push(cw, ch)}[card];[bg][card]overlay=(W-w)/2:H*.6-h/2+70*exp(-n/4):format=auto[v]")
+    tmp = dest.with_name("tmp_" + dest.name)
+    end = ["-frames:v", "1", "-q:v", "2"] if still else ["-frames:v", str(frames), "-r", str(fps), "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *read, "-filter_complex", g + ";[v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[o]", "-map", "[o]", "-an", *end, str(tmp)], check=True)
+    tmp.rename(dest)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("job", choices=["check", "stills", "render", "_part"])
+    p.add_argument("job", choices=["check", "stills", "render", "broll", "_part"])
     p.add_argument("film")
     p.add_argument("--scale", type=float, default=1)
     p.add_argument("--jobs", type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2)))
@@ -204,7 +283,7 @@ def main():
         return part(out / "build", size, f["fps"], *a.range, out / "shots" / a.name)
     t = 0
     for i, s in enumerate(f["shots"], 1):
-        print(f'{t:5.1f}s  {s["shot"]:<10}{" / ".join(s["text"])}{"  [" + s["name"] + "]" if s["shot"] == "clip" else ""}')
+        print(f'{t:5.1f}s  {s["shot"]:<10}{" / ".join(s["text"])}{"  [" + s["name"] + "]" if s["shot"] in ("clip", "hero") else ""}')
         t += s["seconds"]
     print(f'{t:5.1f}s  end       {f["end"]["title"]}\nLength {total:.1f}s, {size[0]}x{size[1]}, {f["fps"]} fps')
     if a.job == "check":
@@ -219,9 +298,30 @@ def main():
             marks.append(t + s["seconds"] * .55)
             t += s["seconds"]
         for i, m in enumerate(marks + [total - .3], 1):
+            if i <= len(f["shots"]) and f["shots"][i - 1]["shot"] in ("hero", "media"):
+                continue
             page.evaluate("n=>go(n)", int(m * f["fps"]))
             page.screenshot(path=str(out / f"still{i:02d}.jpg"), type="jpeg", quality=92)
         close()
+        photo = [(i, m) for i, (m, s) in enumerate(zip(marks, f["shots"]), 1) if s["shot"] in ("hero", "media")]
+        if photo:
+            import io
+            from PIL import Image
+            page, close = browser(d, size, "type")
+            for i, m in photo:
+                s = f["shots"][i - 1]
+                n, folder = round(s["seconds"] * f["fps"]), out / "stills" / s.get("name", "media")
+                folder.mkdir(parents=True, exist_ok=True)
+                pic = folder / f"f{int(n * .55):04d}.jpg"
+                if s["shot"] == "hero":
+                    hero(f, s, size, n, folder, int(n * .55))
+                else:
+                    media(f, s, size, n, pic, True)
+                page.evaluate("n=>go(n)", int(m * f["fps"]))
+                im = Image.open(pic).convert("RGBA").resize(size, Image.LANCZOS)
+                im.alpha_composite(Image.open(io.BytesIO(page.screenshot(type="png", omit_background=True))).convert("RGBA"))
+                im.convert("RGB").save(out / f"still{i:02d}.jpg", quality=92)
+            close()
         return print("Stills are in", out)
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg is needed: https://ffmpeg.org/download.html")
@@ -232,15 +332,31 @@ def main():
     edges.append(frames)
     keep = out / "shots"
     keep.mkdir(exist_ok=True)
-    look = {k: v for k, v in f.items() if k not in ("shots", "end") and not k.startswith("_")}
+    look = {k: v for k, v in f.items() if k not in ("shots", "end", "type", "photo") and not k.startswith("_")}
+    look["_engine"] = hashlib.sha1(b"".join(p.read_bytes() for d_ in ("engine", "poses") for p in sorted((HERE / d_).iterdir()) if p.is_file() and p.name != "type.js")).hexdigest()
     names = []
     for i, s in enumerate(f["shots"]):
         final_shot = i == len(f["shots"]) - 1
-        key = json.dumps([look, s, f["end"] if final_shot else 0, size, edges[i + 1] - edges[i]], sort_keys=True)
+        if s["shot"] == "hero":
+            src = hashlib.sha1((HERE / "scripts" / "hero.py").read_bytes() + (f["_dir"] / f["logo"]).read_bytes()).hexdigest()
+            key = json.dumps([src, s["name"], f["brand"], f["app"], f["photo"], size, f["fps"], edges[i + 1] - edges[i]], sort_keys=True)
+            names.append(f"hero-{s['name']}-{hashlib.sha1(key.encode()).hexdigest()[:10]}.mp4")
+            continue
+        if s["shot"] == "media":
+            key = json.dumps([hashlib.sha1((f["_dir"] / s["file"]).read_bytes()).hexdigest(), s["fit"], s.get("from", 0), size, f["fps"], edges[i + 1] - edges[i]])
+            names.append(f"media-{hashlib.sha1(key.encode()).hexdigest()[:10]}.mp4")
+            continue
+        key = json.dumps([look, {k: v for k, v in s.items() if k not in ("text", "style", "size")}, final_shot, size, edges[i + 1] - edges[i]], sort_keys=True)
         names.append(f"{s['shot']}-{hashlib.sha1(key.encode()).hexdigest()[:10]}.mp4")
     todo, live = [(x, y, n) for x, y, n in zip(edges, edges[1:], names) if not (keep / n).exists()], []
     if len(todo) < len(names):
         print(f"{len(names) - len(todo)} shots are already done, rendering {len(todo)}")
+    photo, own = ([q for q in todo if q[2].startswith(k)] for k in ("hero-", "media-"))
+    todo = [q for q in todo if q not in photo and q not in own]
+    for x, y, n in own:
+        media(f, next(s for s, m in zip(f["shots"], names) if m == n), size, y - x, keep / n)
+    if photo:
+        blender()
     todo.sort(key=lambda q: q[0] - q[1])
     while todo or live:
         while todo and len(live) < a.jobs:
@@ -253,6 +369,23 @@ def main():
                     [k.kill() for k in live]
                     sys.exit("A shot failed to render")
         time.sleep(.3)
+    for x, y, n in photo:
+        s = next(s for s, m in zip(f["shots"], names) if m == n)
+        folder = keep / n[:-4]
+        hero(f, s, size, y - x, folder)
+        hero_film(folder, size, f["fps"], keep / n)
+    if a.job == "broll":
+        import audio
+        pick = [(n, (y - x) / f["fps"]) for s, n, x, y in zip(f["shots"], names, edges, edges[1:]) if s["shot"] not in NOBODY]
+        cuts = [sum(q[1] for q in pick[:i]) for i in range(len(pick))]
+        length = sum(q[1] for q in pick)
+        audio.write(cuts, length, length, out / "broll.wav")
+        lst, final = out / "broll.txt", out / (f["_name"] + "-broll.mp4")
+        lst.write_text("".join(f"file 'shots/{n}'\n" for n, _ in pick))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(out / "broll.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", str(f["fps"]), "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final)], check=True)
+        lst.unlink()
+        return print("B-roll:", final)
     lst = out / "parts.txt"
     lst.write_text("".join(f"file 'shots/{n}'\n" for n in names))
     cuts, t = [], 0
@@ -262,8 +395,19 @@ def main():
     import audio
     audio.write(cuts, t, frames / f["fps"], out / "sound.wav")
     final = out / (f["_name"] + ".mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(out / "sound.wav"), "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(final)], check=True)
+    print("Adding the words and sound", flush=True)
+    page, close = browser(d, size, "type")
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-f", "image2pipe", "-framerate", str(f["fps"]), "-c:v", "png", "-i", "-", "-i", str(out / "sound.wav"),
+                            "-filter_complex", "[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva444p[w];[0:v][w]overlay=format=yuv444:shortest=1,format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
+                            "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)], stdin=subprocess.PIPE)
+    for n in range(frames):
+        page.evaluate("n=>go(n)", n)
+        enc.stdin.write(page.screenshot(type="png", omit_background=True))
+    enc.stdin.close()
+    close()
+    if enc.wait():
+        sys.exit("ffmpeg failed")
     lst.unlink()
     print("Video:", final)
 

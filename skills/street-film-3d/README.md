@@ -14,20 +14,22 @@ Type `/`, pick **street-film-3d**, and paste your script:
 
 > /street-film-3d A driver has been out all day. He stops for fuel and saves £2. He gets a coffee, shows his ID and saves 70p. Made for drivers. My logo is logo.png and our colour is #0f6b5c.
 
-The AI picks a street shot or a character clip for each line, shows you a still of each one, then renders the film.
+The AI picks a shot and a text style for each line, shows you a still of each one, then renders the film.
 
 You need Python 3.10+, Node.js, ffmpeg and Chrome. Without a graphics card a 20 second film at full size takes about 20 to 40 minutes. Use `--scale 0.5` for drafts.
 
-## The character clips
+## Mix four kinds of shot
 
-| `front` | `phone-close` | `phone-stand` | `phone-walk` | `walk` |
-|---|---|---|---|---|
-| ![](clips/previews/front.gif) | ![](clips/previews/phone-close.gif) | ![](clips/previews/phone-stand.gif) | ![](clips/previews/phone-walk.gif) | ![](clips/previews/walk.gif) |
-| speaks to you | opens the app | chooses, books | follows the map | arrives, leaves |
+| Kind | What you get |
+|---|---|
+| **Street** | cars, a fuel stop, a cafe, a till, phone close-ups |
+| **Character** | the same person in every scene, six poses |
+| **Photo-real** | the car drives out of a phone, a map with pins, the money saved in big 3D numbers |
+| **Yours** | any photo or video you own |
 
-```json
-{ "shot": "clip", "name": "phone-close", "text": ["Open the app."], "seconds": 1.6 }
-```
+![Photo-real shots](docs/photo-real.jpg)
+
+Words move in six styles, from a calm fade to a phone alert, a search bar and a playlist that adds up the savings.
 
 # Tutorial: from a script to a film
 
@@ -57,17 +59,25 @@ Made for every driver.
 
 ![Every shot in the demo film](docs/shots.jpg)
 
-Lines with no place in them get a character clip:
+Lines with no place in them get the main character, a photo-real shot or your own picture:
 
-| Line | Clip |
+| Line | In film.json |
 |---|---|
-| Every stop saves you more. | `front` |
-| Open the app. | `phone-close` |
-| Pick your offer. | `phone-stand` |
-| Find a shop near you. | `phone-walk` |
-| Back to work. | `walk` |
+| Out all day? | `"shot": "hero", "name": "launch"` |
+| Every stop saves you more. | `"shot": "clip", "name": "front", "style": "stack"` |
+| Open the app. | `"shot": "clip", "name": "phone-close", "style": "notify"` |
+| Find a shop near you. | `"shot": "hero", "name": "nearby", "style": "search"` |
+| Come and see us. | `"shot": "media", "file": "shop.jpg", "fit": "card"` |
+| It all adds up. | `"shot": "hero", "name": "total"` |
 
-You can also just ask: "/street-film-3d use phone-walk for the map line".
+You can also just ask: "/street-film-3d use my shop video for the last line".
+
+Photo-real shots need Blender. Set it up once:
+
+```bash
+uv venv -p 3.11 .blender
+uv pip install -p .blender/bin/python bpy pillow fonttools brotli skia-pathops
+```
 
 ## 3. Prepare the logo
 
@@ -104,12 +114,21 @@ The film appears in `film-film/film.mp4`, named after your JSON file.
 
 Change one shot and render again: finished shots are kept, so only the changed one is drawn.
 
+## 7. Clean B-roll for your voice-over
+
+```bash
+python3 scripts/make.py broll film.json
+```
+
+You get the same scenes with no words on them, only the shots with the main character. It takes seconds after a render.
+
 ## Changing the look
 
 | I want | Change |
 |---|---|
 | a square film for the feed | `"shape": "1:1"` |
-| a different driver | `"cast": { "driver": { "look": "plain", "skin": "#e3b493", "hair": "#5a3a22", "coat": "#6b2430" } }` |
+| a different driver | put your own cut-out pictures in `poses/` under the same names |
+| sharper photo-real shots | `"photo": { "scale": 1, "samples": 32 }` (much slower) |
 | my partner's shop on the street | `"shops": [{ "name": "Their Shop", "paint": "#22356f", "img": "their-logo.png" }]` (ask them first) |
 | another currency | `"app": { "currency": "€" }` |
 
@@ -125,4 +144,4 @@ low: { at: 90, cam: (u, x, z) => [x + 1.2, 0.5, z + 6 - u, x, 1, z, 45] },
 
 ## Licence
 
-[MIT](LICENSE) for the code. Credits for the typeface, three.js and the character are in [NOTICE.md](NOTICE.md). The licence gives no right to anyone's logo. Show real savings, or label them as examples.
+[MIT](LICENSE) for the code. Credits for the typeface, three.js, the car model and the character are in [NOTICE.md](NOTICE.md). The licence gives no right to anyone's logo. Show real savings, or label them as examples.

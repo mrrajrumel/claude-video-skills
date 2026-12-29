@@ -146,7 +146,7 @@ function terrace(B, w, o) {
   B.bar('metal', [.12, 0, .05], [.12, top - .7, .05], .05, '#2b2d31');
 }
 function signBox(B, w, G, sg) { // the merchant's own artwork inside a built-out, framed light box
-  const h = sg.h, sw = h * sg.ratio, y = G - .42 - h / 2; B.box('metal', w / 2 - sw / 2 - .08, y - .08, .16, sw + .16, h + .16, .18, sg.frame); SIGNS.push({ m: B.m.clone().multiply(new M4().makeTranslation(w / 2, y + h / 2, .345)), w: sw, h, img: sg.img });
+  const h = sg.h, sw = h * sg.ratio, y = G - .42 - h / 2; B.box('metal', w / 2 - sw / 2 - .08, y - .08, .16, sw + .16, h + .16, .34, sg.frame); SIGNS.push({ m: B.m.clone().multiply(new M4().makeTranslation(w / 2, y + h / 2, .506)), w: sw, h, img: sg.img });
   if (sg.side) B.text(sg.side, w / 2, y - .5, .2, .2, .04, WH);
 }
 function display(B, x, y, z, w, kind) {
@@ -261,7 +261,7 @@ function street() {
   roadSign(B, -5.2, -27.5); roadSign(B, -5.2, -138); digitalBoard(B, -5.35, -88.5, 1); digitalBoard(B, 5.2, -52, 0); digitalBoard(B, -5.3, -184, 0);
   postBox(B, -4.3, -8); phoneBox(B, 5.2, -30, 1); phoneBox(B, 5.2, -31.2, 1); postBox(B, 4.3, -150); bench(B, 5.9, -41, 1); bench(B, -5.9, -128, -1); bin(B, -4.3, -39); bin(B, 4.3, -65); bin(B, 4.3, -170); bin(B, -4.3, -196); for (let i = 0; i < 8; i++) B.cyl('metal', 4, .14, -112 + i * -1.6 - 9, .07, .06, .95, '#1d2025', 10);
   aBoard(B, 5.1, -127, 'Car wash', 'open');
-  [[-5.6, -23.5, 1.9, 0, 0], [-10.2, -45.5, 2.6, 1, 0], [-6.3, -8, 0, 2, 1], [5.9, -20, Math.PI, 3, 1], [6.1, -45, 0, 4, 1], [9.6, -66, -1.2, 5, 0], [-5, -92, 0, 1, 1], [5.6, -98, Math.PI, 2, 1], [-5.7, -154, Math.PI, 4, 1], [5.3, -181, 0, 0, 1], [-6, -215, 0, 3, 1]].forEach(([x, z, r, w, k]) => standing(B, x, z, r, PEOPLE[w], k));
+  if (CFG.people) [[-5.6, -23.5, 1.9, 0, 0], [-10.2, -45.5, 2.6, 1, 0], [-6.3, -8, 0, 2, 1], [5.9, -20, Math.PI, 3, 1], [6.1, -45, 0, 4, 1], [9.6, -66, -1.2, 5, 0], [-5, -92, 0, 1, 1], [5.6, -98, Math.PI, 2, 1], [-5.7, -154, Math.PI, 4, 1], [5.3, -181, 0, 0, 1], [-6, -215, 0, 3, 1]].forEach(([x, z, r, w, k]) => standing(B, x, z, r, PEOPLE[w], k));
   // distant terraces close the view at each end of the repeat
   return B.build();
 }
