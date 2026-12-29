@@ -1,0 +1,34 @@
+{
+  "brand": {
+    "name": "Northway",
+    "main": "#0f6b5c",
+    "deep": "#0a2f33",
+    "accent": "#ffd08a"
+  },
+  "logo": "logo.svg",
+  "shape": "9:16",
+  "shops": [
+    {
+      "name": "Market Hall",
+      "paint": "#22464a"
+    },
+    {
+      "name": "The Grill",
+      "paint": "#2a1d1a"
+    }
+  ],
+  "shots": [
+    {"shot": "rear", "text": ["On the road", "all day?"], "seconds": 2},
+    {"shot": "clip", "name": "front", "text": ["Every stop", "saves you more."], "seconds": 1.8},
+    {"shot": "pump", "text": ["Stop for fuel."], "seconds": 2},
+    {"shot": "clip", "name": "phone-close", "text": ["Open the app."], "seconds": 1.6},
+    {"shot": "fuelscan", "text": ["£2.00 off."], "seconds": 2.6},
+    {"shot": "walk", "text": ["Stop for coffee."], "seconds": 2},
+    {"shot": "till", "text": ["Show your ID."], "seconds": 2.6},
+    {"shot": "scan", "text": ["70p off."], "seconds": 2.6},
+    {"shot": "clip", "name": "walk", "text": ["Back to work."], "seconds": 1.6},
+    {"shot": "fleet", "text": ["Made for", "every driver."], "seconds": 2},
+    {"shot": "rise", "text": [], "seconds": 1.6}
+  ],
+  "end": {"title": "Made for drivers.", "link": "example.com", "note": "Example savings.", "seconds": 2.2}
+}

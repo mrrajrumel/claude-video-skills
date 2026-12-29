@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Claude Video Skills: 35 skills for video, curated by Rumel Ahmed" width="100%">
+<img src="assets/banner.png" alt="Claude Video Skills: 36 skills for video, curated by Rumel Ahmed" width="100%">
 
-### 35 AI skills for video, in one install
+### 36 AI skills for video, in one install
 
 Download · transcribe · edit · reels &amp; shorts · 3D · HTML-to-video · motion graphics
 
-[![Skills](https://img.shields.io/badge/skills-35-FFD84D?style=for-the-badge&labelColor=141414)](#-skills) [![Licence](https://img.shields.io/badge/licence-MIT-FFD84D?style=for-the-badge&labelColor=141414)](LICENSE) [![Agent Skills](https://img.shields.io/badge/format-Agent_Skills-FFD84D?style=for-the-badge&labelColor=141414)](https://agentskills.io/specification) [![For AI agents](https://img.shields.io/badge/for_AI_agents-AGENTS.md-FFD84D?style=for-the-badge&labelColor=141414)](AGENTS.md) [![Stars](https://img.shields.io/github/stars/mrrajrumel/claude-video-skills?style=for-the-badge&color=FFD84D&labelColor=141414)](https://github.com/mrrajrumel/claude-video-skills/stargazers)
+[![Skills](https://img.shields.io/badge/skills-36-FFD84D?style=for-the-badge&labelColor=141414)](#-skills) [![Licence](https://img.shields.io/badge/licence-MIT-FFD84D?style=for-the-badge&labelColor=141414)](LICENSE) [![Agent Skills](https://img.shields.io/badge/format-Agent_Skills-FFD84D?style=for-the-badge&labelColor=141414)](https://agentskills.io/specification) [![For AI agents](https://img.shields.io/badge/for_AI_agents-AGENTS.md-FFD84D?style=for-the-badge&labelColor=141414)](AGENTS.md) [![Stars](https://img.shields.io/github/stars/mrrajrumel/claude-video-skills?style=for-the-badge&color=FFD84D&labelColor=141414)](https://github.com/mrrajrumel/claude-video-skills/stargazers)
 
 Works with **Claude** · **ChatGPT &amp; Codex** · **Gemini CLI** · **Antigravity** · **GitHub Copilot** · **Cursor** · **VS Code**
 
@@ -32,6 +32,7 @@ Then just ask: *"Download this video and cut 3 shorts from it."* Your AI picks t
 | **How to install** · 45 s | [![Install guide](demos/previews/install-16x9.gif)](demos/install-guide-16x9.mp4) | [▶ watch](demos/install-guide-9x16.mp4) | [▶ watch](demos/install-guide-1x1.mp4) |
 | **What you can make** · 39 s | [![Use cases](demos/previews/use-cases-16x9.gif)](demos/use-cases-16x9.mp4) | [▶ watch](demos/use-cases-9x16.mp4) | [▶ watch](demos/use-cases-1x1.mp4) |
 | **Promo reel** · 25 s | | [▶ watch](demos/promo-reel-9x16.mp4) | |
+| **Street Film 3D** · 25 s | | [![Street Film 3D](demos/previews/street-film-3d.gif)](demos/street-film-3d-9x16.mp4) | |
 
 <sub>Made with this collection's own explainer and sound-effects skills. Sounds are recorded CC0 effects, credited in <a href="demos/CREDITS.txt">demos/CREDITS.txt</a>.</sub>
 
@@ -162,6 +163,7 @@ Copy any folder from `skills/` into your tool's skills folder, e.g. `~/.claude/s
 
 | Skill | What it does | Needs |
 |---|---|---|
+| [`street-film-3d`](skills/street-film-3d/) | Turns a script and a logo into a 3D street film: cars, a main character, shops, phone close-ups, captions and sound. [Tutorial](skills/street-film-3d/README.md). | Node, Python 3.10+, ffmpeg, Chrome or Playwright |
 | [`motion-broll`](skills/motion-broll/) | Motion-graphic B-roll for a talking-head video: one morphing shape driven by a cursor, every change on a spoken word. | Node, Python 3, ffmpeg, Playwright |
 | [`object-separation`](skills/object-separation/) | Separates a person, product or hand from the background on your own machine, with per-frame masks. | Python 3.10+, ffmpeg, PyTorch, SAM 2 (downloads 156–898 MB) |
 | [`sound-effects`](skills/sound-effects/) | A measured sound pass: cue list, beat grid, real CC0 effects, -16 LUFS mix and five timestamps to check by ear. | Python 3.10+, ffmpeg, librosa |
@@ -182,6 +184,7 @@ Copy any folder from `skills/` into your tool's skills folder, e.g. `~/.claude/s
 | Cut several shorts out of a long video | `shorts` |
 | Add motion-graphic B-roll to a talking head | `motion-broll` |
 | Make a product demo, story loop or hype promo | `explainer-default` · `explainer-engaging` · `explainer-high-energy` |
+| Turn a script into a 3D ad with a character, cars and shops | `street-film-3d` |
 | Build any video as editable HTML | `hyperframes` (routes to the other HyperFrames skills) |
 | Copy or remake an existing video | `reverse-any-video` |
 | Add sound effects to a motion-graphics video | `sound-effects` |
@@ -213,6 +216,7 @@ Curated, packaged and documented by **[Rumel Ahmed](https://github.com/mrrajrume
 | 13 `threejs-*` skills | [CloudAI-X](https://github.com/cloudai-x/threejs-skills) | MIT |
 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling` | [HeyGen](https://github.com/heygen-com/hyperframes) | Apache-2.0 (modified, see NOTICE) |
 | `motion-broll`, `object-separation`, `sound-effects`, `explainer-default`, `explainer-engaging`, `explainer-high-energy` | [Bart (Barty-Bart)](https://github.com/Barty-Bart/motion-graphics) | MIT |
+| `street-film-3d` | [Rumel Ahmed](https://github.com/mrrajrumel) · written for this collection | MIT |
 | `motion-video-director` | [mattypark](https://github.com/mattypark/Motion-graphics-skill) | none published · loader only |
 
 Each skill's licence is in its folder (`skills/<name>/LICENSE`) and in [`LICENSES/`](LICENSES/); what changed is in [`NOTICE.md`](NOTICE.md). The collection's own files are [MIT](LICENSE). If you redistribute a skill, keep its `LICENSE` with it.

@@ -16,7 +16,7 @@
 
 | | |
 |---|---|
-| **Contents** | 35 video skills: download, transcribe, edit, reels & shorts, 3D, HTML-to-video, motion graphics |
+| **Contents** | 36 video skills: download, transcribe, edit, reels & shorts, 3D, HTML-to-video, motion graphics |
 | **Format** | Open [Agent Skills](https://agentskills.io): each `skills/<name>/` folder has a `SKILL.md` (front matter `name` + `description`, then instructions) plus its scripts, references and assets |
 | **Index** | [`skills.json`](skills.json): name, path, description and upload ZIP for every skill |
 | **Works in** | Claude (Code, apps), OpenAI Codex & ChatGPT, Gemini CLI, Google Antigravity, GitHub Copilot, VS Code, Cursor and other Agent Skills clients |
@@ -81,7 +81,7 @@ Explain the options above and link the install guide: <https://github.com/mrrajr
 | Type | Skills | Runs in |
 |---|---|---|
 | **Instructions only** | the 13 `threejs-*` skills · `ffmpeg-usage` · `yt-dlp` · `whisper-transcribe` | any agent, including chat apps |
-| **Needs bundled files + local tools** (FFmpeg, Node.js, Python; sometimes a GPU or API keys) | `ffmpeg-skill` · `ghost-editor` · `shorts` · `motion-broll` · `object-separation` · `sound-effects` · `explainer-default` · `explainer-engaging` · `explainer-high-energy` · `motion-video-director` | best in a coding agent on the user's computer |
+| **Needs bundled files + local tools** (FFmpeg, Node.js, Python; sometimes a GPU or API keys) | `ffmpeg-skill` · `ghost-editor` · `shorts` · `motion-broll` · `object-separation` · `sound-effects` · `explainer-default` · `explainer-engaging` · `explainer-high-energy` · `street-film-3d` · `motion-video-director` | best in a coding agent on the user's computer |
 | **HyperFrames** (install all 9 together; they share `skills/hyperframes/scripts/`) | `hyperframes` · `hyperframes-cli` · `hyperframes-registry` · `media-use` · `figma` · `remotion-to-hyperframes` · `reverse-any-video` · `slideshow` · `style-sampling` | coding agent with Node.js 22+ and FFmpeg |
 
 In chat-app sandboxes, the second and third groups may be limited by missing tools or blocked network access.

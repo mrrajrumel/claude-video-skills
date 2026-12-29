@@ -3,7 +3,7 @@
  "repository": "https://github.com/mrrajrumel/claude-video-skills",
  "curator": "Rumel Ahmed",
  "format": "Agent Skills (SKILL.md), https://agentskills.io",
- "count": 35,
+ "count": 36,
  "skills": [
   {
    "name": "explainer-default",
@@ -175,6 +175,15 @@
    "app_upload_zip": "dist/app-uploads/sound-effects.zip",
    "zip_bytes": 2289534,
    "files": 118
+  },
+  {
+   "name": "street-film-3d",
+   "path": "skills/street-film-3d",
+   "description": "Turns a short script into a finished 3D brand film on a British high street, with cars, walking drivers, a cafe, a fuel stop, phone close-ups and sound. Use when someone types /street-film-3d, gives a script for a 3D promo, reel or ad about drivers, taxis, car hire, delivery, shops or local offers, or asks for a video like the demo.",
+   "short_description": "Turns a script and a logo into a 3D street film with cars, a main character, shops, phone close-ups and sound. Use for a 3D promo, reel or ad about drivers, taxis, delivery, shops or offers.",
+   "app_upload_zip": "dist/app-uploads/street-film-3d.zip",
+   "zip_bytes": 7174381,
+   "files": 32
   },
   {
    "name": "style-sampling",

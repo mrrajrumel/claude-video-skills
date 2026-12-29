@@ -5,5 +5,5 @@
 MARK="${HOME}/.claude/claude-video-skills/.welcomed"
 [ -f "$MARK" ] && exit 0
 mkdir -p "$(dirname "$MARK")" 2>/dev/null && touch "$MARK" 2>/dev/null
-printf '%s\n' '{"systemMessage":"Claude Video Skills is installed: 35 video skills are ready. If they help you, a star on GitHub means a lot: https://github.com/mrrajrumel/claude-video-skills  (shown once)"}'
+printf '%s\n' '{"systemMessage":"Claude Video Skills is installed: 36 video skills are ready. If they help you, a star on GitHub means a lot: https://github.com/mrrajrumel/claude-video-skills  (shown once)"}'
 exit 0

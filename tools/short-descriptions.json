@@ -17,6 +17,7 @@
   "shorts": "Extracts scored, captioned vertical clips (YouTube Shorts, TikTok, Reels) from a long video. Use for shorts, short clips, extracting clips or reels from a video.",
   "slideshow": "Builds a HyperFrames slideshow to present live, with fragment reveals, hotspots and presenter notes, or turns a page into one. Use for a HyperFrames deck rather than a rendered video.",
   "sound-effects": "Adds a measured sound pass to a motion-graphics video: cue list, real CC0 sound effects per cue, mix to -16 LUFS, 5 timestamps to check by ear. Use to add SFX or sound design.",
+  "street-film-3d": "Turns a script and a logo into a 3D street film with cars, a main character, shops, phone close-ups and sound. Use for a 3D promo, reel or ad about drivers, taxis, delivery, shops or offers.",
   "style-sampling": "Makes a new episode in a proven video style (collage, finance, science, 3D brand, true crime explainer) on your topic with HyperFrames. Use for 'in the style of' or 'an episode of'.",
   "threejs-animation": "Three.js keyframe, skeletal and morph-target animation, procedural motion and clip blending. Use when animating objects, playing glTF animations, posing bones or crossfading clips.",
   "threejs-asset-pipeline": "Shrinks glTF assets for three.js with gltf-transform: Draco, meshopt, KTX2, WebP/AVIF and the matching loader setup. Use when compressing, optimizing or validating 3D models.",

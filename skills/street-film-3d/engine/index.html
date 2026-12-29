@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Street film</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url(PlusJakartaSans.woff2);font-weight:200 800}
+html,body{margin:0;height:100%;overflow:hidden;background:#14101c}#view{position:fixed;inset:0;width:100%;height:100%;display:block}#msg,#panel,#bar{display:none}
+#o{position:fixed;inset:0;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;font-weight:800;letter-spacing:-.035em;overflow:hidden}
+#o .l{overflow:hidden;line-height:1.08;padding:.05em .1em .14em 0}#o .l>div{white-space:nowrap;transform-origin:0 100%}
+#sh,#end{position:absolute;inset:0}#tx{position:absolute}#end{display:grid;place-content:center;justify-items:center;text-align:center}#end .m{overflow:hidden;line-height:1.35}#end svg{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body>
+<canvas id="view"></canvas><div id="msg"></div>
+<div id="panel"><button id="toggle"></button><button id="aon"></button><button id="aoff"></button><p id="none"></p><div id="list"></div></div>
+<div id="bar"><button id="play"></button></div>
+<script src="config.js"></script><script type="module" src="scene.js"></script></body></html>

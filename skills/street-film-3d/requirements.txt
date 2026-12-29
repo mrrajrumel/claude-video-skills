@@ -1,0 +1,7 @@
+numpy
+scipy
+pillow
+fonttools[woff]
+potracer
+cairosvg
+playwright
