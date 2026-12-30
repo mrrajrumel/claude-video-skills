@@ -6,7 +6,7 @@ launch   the car drives out of a giant phone, the day's offers float beside it
 nearby   the driver stands on a map, the road circles him, pins land on the shops
 total    the money saved as big glossy numbers, with the things he bought and falling coins
 """
-import json, math, random, sys
+import json, math, random, subprocess, sys
 from pathlib import Path
 
 import bpy
@@ -323,29 +323,42 @@ def car(scale=1, sign=True):
     return root, wheels
 
 
-def person(pose, height):
-    """The cut-out main character, standing up, with room to breathe and sway."""
-    p = HERE / "poses" / f"{pose}.png"
-    im = Image.open(p)
-    w, nx, nz = height * im.width / im.height, 12, 40
-    v = [((i / nx - .5) * w, 0, j / nz * height) for j in range(nz + 1) for i in range(nx + 1)]
-    f = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]
-    o = mesh("person", v, f, mat("person" + pose, "#ffffff", .75, img=p, alpha=True, glow=.36), [(i / nx, j / nz) for j in range(nz + 1) for i in range(nx + 1)])
-    o.shape_key_add(name="Basis")
-    a, b = o.shape_key_add(name="sway"), o.shape_key_add(name="breathe")
-    for i, (x, y, z) in enumerate(v):
-        k = z / height
-        a.data[i].co.x = x + .022 * height * smooth(k * 1.1) * k
-        b.data[i].co = (x * (1 + .022 * math.exp(-((k - .72) / .12) ** 2)), y, z + .006 * height * smooth((k - .55) / .3))
+PLAY = []
+
+
+def person(move, a, b, height, swing=False):
+    """The main character, playing one of his filmed moves from second a to b. Then he slows to a stop, or swings back."""
+    d = OUT / ("him-" + move)
+    if not (d / "ok").exists():
+        d.mkdir(exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(HERE / "poses" / f"{move}.mp4"), str(d / "%03d.png")], check=True)
+        (d / "ok").touch()
+    n = len(list(d.glob("[0-9]*.png")))
+    iw, ih = Image.open(d / "001.png").size
+    w = height * iw / (ih / 2)
+    height, low = height * 1.07, height * -.017
+    w *= 1.07
+
+    def frame(t):
+        k, x, y = t * 30, a * 30, min(n - 1, b * 30)
+        g = y - x
+        if swing:
+            k %= 2 * g
+            k = x + (2 * g - k if k > g else k)
+        else:
+            k = x + (k if k < g - 8 else g - 8 + 8 * (1 - math.exp(-(k - g + 8) / 8)))
+        k = max(0, min(n - 1, round(k)))
+        q = d / f"cut{k:03d}.png"
+        if not q.exists():
+            im = Image.open(d / f"{k + 1:03d}.png").convert("RGB")
+            c = im.crop((0, 0, iw, ih // 2))
+            c.putalpha(im.crop((0, ih // 2, iw, ih)).convert("L"))
+            c.save(q)
+        return q
+    m = mat("person" + move, "#ffffff", .75, img=frame(0), alpha=True, glow=.36)
+    o = mesh("person", [(-w / 2, 0, low), (w / 2, 0, low), (w / 2, 0, low + height), (-w / 2, 0, low + height)], [(0, 1, 2, 3)], m, [(0, 0), (1, 0), (1, 1), (0, 1)], True)
+    PLAY.append((next(q for q in m.node_tree.nodes if q.type == "TEX_IMAGE"), frame))
     return o
-
-
-def alive(o, t):
-    """Slight, slow movement: he shifts his weight and breathes."""
-    for v, f, p in (("sway", 1.7, 0), ("breathe", 3.1, 1)):
-        k = o.data.shape_keys.key_blocks[v]
-        k.value = .5 + .5 * math.sin(t * f + p)
-        k.keyframe_insert("value")
 
 
 def turn_to(o, eye):
@@ -444,7 +457,7 @@ if NAME == "launch":
     ribbon("road", path, 2.75, road_mat(), .06)
     cr, ws = car()
     cards = [(card("fuel", 2.25), (-1.5, -1.1, 5.2), .5), (card("id", 2.15), (1.5, -.9, 4.75), .66), (card("shop", 2.15), (1.62, -.9, 3.55), .82)]
-    guy = person("phone-turn", 3.75)
+    guy = person("phone-stand", .4, 1.75, 3.75)
     guy.location = (-2.35, -1.5, 0)
     MOVE += [cr, phone, guy, *ws, *[q[0] for q in cards]]
     cam.data.lens = 40
@@ -466,7 +479,7 @@ if NAME == "launch":
             c_.rotation_euler = (0, (-1) ** i * .05, (.26 if p[0] > 0 else -.26) * -1)
         cam.location = (-3.0 + 1.5 * k, -13.6 + 1.0 * k, 2.1 + .5 * k)
         aim.location = (-.3, -.6, 3.75 if TALL > 1.4 else 3)
-        turn_to(guy, cam.location), alive(guy, t)
+        turn_to(guy, cam.location)
 
 elif NAME == "nearby":
     studio(8)
@@ -480,7 +493,7 @@ elif NAME == "nearby":
     top.rotation_euler.x, top.location.z = -math.pi / 2, .202
     ring = [(1.55 * math.cos(a), 1.3 * math.sin(a) - .1, .25) for a in [math.radians(i * 3) for i in range(121)]]
     ribbon("road", ring, .56, road_mat(), .05)
-    guy = person("phone-stand", 3.5)
+    guy = person("phone-stand", 0, 2.0, 3.5)
     guy.location = (0, -.1, .2)
     cr, ws = car(.225)
     pins = [(pin("fuel", .72), (-1.45, 1.35, .22), .3), (pin("cup", .62), (1.62, 1.05, .22), .5), (pin("basket", .6), (-1.2, -1.75, .22), .7)]
@@ -494,7 +507,6 @@ elif NAME == "nearby":
         dx, dy = 1.55 * math.sin(a), -1.3 * math.cos(a)
         cr.rotation_euler = (0, 0, math.atan2(dy, dx) + math.pi / 2)
         wheels_turn(ws, k * 14)
-        alive(guy, t)
         for i, (p_, p, at) in enumerate(pins):
             b = clamp((t - at) / .32)
             hop = abs(math.sin(clamp((t - at - .32) / .3) * math.pi)) * .16
@@ -577,7 +589,7 @@ else:  # total
             g.parent, g.location, g.rotation_euler = r_, (0, s_ * .02, -.105), (math.pi / 2, 0, rot)
         coins.append((r_, random.uniform(-2.6, 2.6), random.uniform(-1.6, 1.2), random.uniform(0, 1.2), random.uniform(2, 6), random.uniform(0, 6)))
     things = [(can, (-1.45, -.95, .6), .30, .22), (cup, (.05, -1.35, .6), .45, -.1), (bag, (1.42, -.85, .6), .6, -.2)]
-    guy = person("phone-stand", 5.1)
+    guy = person("phone-stand", 0, .8, 5.1, True)
     guy.location = (0, 1.0, .6)
     MOVE += [guy, *glyphs, *[q[0] for q in things], *[q[0] for q in coins]]
     cam.data.lens = 46
@@ -602,7 +614,7 @@ else:  # total
         s_ = math.radians(-13 + 19 * k)
         cam.location = (12.6 * math.sin(s_), -12.6 * math.cos(s_), 3.7 - .6 * k)
         aim.location = (0, 0, 2.75 if TALL > 1.4 else 2)
-        turn_to(guy, cam.location), alive(guy, t)
+        turn_to(guy, cam.location)
 
 # ---------- motion and render ----------
 for n in range(-1, FRAMES + 1):
@@ -636,6 +648,8 @@ for n in todo:
     if p.exists():
         continue
     sc.frame_set(n + 1)
+    for node, frame in PLAY:
+        node.image = bpy.data.images.load(str(frame(n / FPS)), check_existing=True)
     sc.render.filepath = str(OUT / f"tmp{n:04d}.jpg")
     bpy.ops.render.render(write_still=True)
     Path(sc.render.filepath).replace(p)

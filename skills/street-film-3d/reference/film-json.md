@@ -13,7 +13,7 @@ Only `brand`, `logo` and `shots` are required.
 | `shots[]` | `shot` (camera move), `text` (0 to 2 lines, 22 characters each), `seconds` (1 to 6), `size` (type size, 1 = normal) |
 | `shots[].style` | how the words move: `soft`, `stack`, `notify`, `search`, `beat`, `list` |
 | `type` | the style for shots without one: `mix` (default), `soft` or `beat` |
-| `"shot": "clip"` | also `name` (`front`, `phone-close`, `phone-stand`, `phone-turn`, `phone-side`, `back`) and `place` (`pavement`, `street`, `station`, `shops`) |
+| `"shot": "clip"` | also `name` (`front`, `phone-close`, `phone-stand`, `phone-walk`, `walk`), `place` (`pavement`, `street`, `station`, `shops`) and `he` (which part of a move to play) |
 | `"shot": "hero"` | also `name` (`launch`, `nearby`, `total`). Needs Blender |
 | `"shot": "media"` | also `file` (photo or video), `fit` (`full` or `card`), `from` (start second) |
 | `"style": "list"` | also `items`: `["fuel", "id", "shop"]`, or your own `[["Name", 2.5]]` |

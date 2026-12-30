@@ -123,8 +123,12 @@ def build(f, out):
     import outlines
     outlines.write(logo, HERE / "assets" / "PlusJakartaSans.woff2", d / "art.js")
     f["poses"] = {k: {a: b for a, b in v.items() if a not in ("shows", "use", "keywords")} for k, v in POSES.items()}
-    for k in POSES:
-        shutil.copy(HERE / "poses" / f"{k}.png", d / f"pose-{k}.png")
+    need = {"front", "phone-stand", "phone-walk", "walk"} | {s["name"] for s in f["shots"] if s["shot"] in ("clip", "meet")}
+    for k in need:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(HERE / "poses" / f"{k}.mp4"), "-pix_fmt", "yuvj444p", "-q:v", "2", str(d / f"move-{k}-%03d.jpg")], check=True)
+        from PIL import Image
+        w, h = Image.open(d / f"move-{k}-001.jpg").size
+        f["poses"][k].update(ratio=round(w / (h / 2), 5), frames=len(list(d.glob(f"move-{k}-*.jpg"))))
     cfg = {k: v for k, v in f.items() if not k.startswith("_")}
     (d / "config.js").write_text("window.FILM=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";", encoding="utf-8")
     return d
@@ -338,7 +342,7 @@ def main():
     for i, s in enumerate(f["shots"]):
         final_shot = i == len(f["shots"]) - 1
         if s["shot"] == "hero":
-            src = hashlib.sha1((HERE / "scripts" / "hero.py").read_bytes() + (f["_dir"] / f["logo"]).read_bytes()).hexdigest()
+            src = hashlib.sha1((HERE / "scripts" / "hero.py").read_bytes() + (HERE / "poses" / "phone-stand.mp4").read_bytes() + (f["_dir"] / f["logo"]).read_bytes()).hexdigest()
             key = json.dumps([src, s["name"], f["brand"], f["app"], f["photo"], size, f["fps"], edges[i + 1] - edges[i]], sort_keys=True)
             names.append(f"hero-{s['name']}-{hashlib.sha1(key.encode()).hexdigest()[:10]}.mp4")
             continue

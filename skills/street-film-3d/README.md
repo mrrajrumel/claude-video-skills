@@ -23,7 +23,7 @@ You need Python 3.10+, Node.js, ffmpeg and Chrome. Without a graphics card a 20 
 | Kind | What you get |
 |---|---|
 | **Street** | cars, a fuel stop, a cafe, a till, phone close-ups |
-| **Character** | the same person in every scene, six poses |
+| **Character** | the same person in every scene, with real filmed moves: he looks, blinks, turns and walks |
 | **Photo-real** | the car drives out of a phone, a map with pins, the money saved in big 3D numbers |
 | **Yours** | any photo or video you own |
 
@@ -127,7 +127,7 @@ You get the same scenes with no words on them, only the shots with the main char
 | I want | Change |
 |---|---|
 | a square film for the feed | `"shape": "1:1"` |
-| a different driver | put your own cut-out pictures in `poses/` under the same names |
+| a different driver | `python3 scripts/newmove.py my-walk.gif walk`, for each of the five moves in `poses/` |
 | sharper photo-real shots | `"photo": { "scale": 1, "samples": 32 }` (much slower) |
 | my partner's shop on the street | `"shops": [{ "name": "Their Shop", "paint": "#22356f", "img": "their-logo.png" }]` (ask them first) |
 | another currency | `"app": { "currency": "€" }` |

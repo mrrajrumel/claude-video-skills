@@ -58,22 +58,21 @@ Amounts and shop names come from `app.savings`. Each shot takes 10 to 20 minutes
 
 ## The main character
 
-Every film follows the same person: loose black curls, black face mask, black hoodie, cargo trousers, white trainers. He is a set of cut-out pictures in `poses/`, placed in the street with its light and shadow. He breathes, shifts his weight, blinks and looks at his phone. The street shots pick the right pose by themselves. For a line with no place in it, choose one:
+Every film follows the same person: loose black curls, black face mask, black hoodie, cargo trousers, white trainers. He is a set of short filmed moves in `poses/`: he looks, blinks, turns, walks. Each scene plays the right move by itself, with the light and shadow of that place. For a line with no place in it, choose one:
 
 `{ "shot": "clip", "name": "phone-close", "text": ["Open the app."], "seconds": 1.6 }`
 
-| The line is about | `name` | What it shows |
-|---|---|---|
-| meeting him, a promise, speaking to the viewer | `front` | half body, looks at us |
-| opening the app, reading an offer | `phone-close` | close-up with the phone |
-| choosing, booking, waiting | `phone-stand` | full body with the phone |
-| on the way, following the map | `phone-turn` | full body, turned to the side |
-| showing the phone, paying | `phone-side` | full body, holds the phone out |
-| leaving, back to work | `back` | full body from behind |
+| The line is about | `name` | What he does | Best length |
+|---|---|---|---|
+| meeting him, a promise, speaking to the viewer | `front` | looks at us, blinks, turns to go | 1.6 to 2 s |
+| opening the app, reading an offer | `phone-close` | close-up, reads his phone, blinks | 1.4 to 1.8 s |
+| choosing, booking, showing the phone, paying | `phone-stand` | reads his phone, turns with it held out | 1.6 to 2.2 s |
+| on the way, following the map | `phone-walk` | walks towards us with the phone, turns away | 1.4 to 2.8 s |
+| leaving, arriving, back to work | `walk` | walks towards us, turns away | 1.4 to 2.6 s |
 
-Add `"place"` (`pavement`, `street`, `station` or `shops`) to move him. Never put two of these side by side, and use three or four in one film at most. When you show the shot list, name the pose chosen for each line, so it can be swapped.
+Add `"place"` (`pavement`, `street`, `station` or `shops`) to move him. To use another part of a move, add `"he": { "m": "walk", "a": 1, "b": 2.6, "end": "hold" }` (seconds; `swing` goes there and back). Never put two of these side by side, and use three or four in one film at most. When you show the shot list, name the move chosen for each line, so it can be swapped.
 
-Another character: save full-colour pictures with a transparent background in `poses/`, 1300 px tall or more, under the same file names, and adjust `poses/poses.json`.
+Another character: film or generate the same five moves, 2 to 3 seconds each on a plain backdrop, and run `python3 scripts/newmove.py walk.gif walk` for each name. Then check `poses/poses.json`: `height` is the height of the whole picture in metres, `base` lifts it off the ground, `step` is [turns right 1 or left -1, second he starts to turn, walking speed].
 
 ## Their photos and videos
 
